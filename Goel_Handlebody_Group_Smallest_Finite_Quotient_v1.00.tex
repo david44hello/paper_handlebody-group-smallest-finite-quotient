@@ -1,0 +1,1113 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{
+  pdftitle={The smallest non-abelian finite quotient of the handlebody group is PSL\textunderscore g(2)},
+  pdfauthor={Dave Goel}
+}
+
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\SAut}{SAut}
+\DeclareMathOperator{\SOut}{SOut}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Tw}{Tw}
+\DeclareMathOperator{\Homeo}{Homeo}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PSU}{PSU}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\GU}{GU}
+\DeclareMathOperator{\PSp}{PSp}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\PU}{PU}
+\DeclareMathOperator{\U}{U}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\charac}{char}
+\DeclareMathOperator{\Epi}{Epi}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Forget}{Forget}
+\DeclareMathOperator{\Push}{Push}
+\DeclareMathOperator{\id}{id}
+
+\newcommand{\POmega}{\mathrm{P}\Omega}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\bS}{\mathbf{S}}
+
+\title[Smallest finite quotients of handlebody groups]{The smallest non-abelian finite quotient of the handlebody group is \texorpdfstring{$\PSL_{\lowercase{g}}(2)$}{PSL\_g(2)}}
+
+\author{Dave Goel}
+\date{First version: December 8, 2026. This version: December 8, 2026.}
+
+\subjclass[2020]{Primary 57K20, 20F65; Secondary 20D06, 20E26, 20F38, 57K16}
+\keywords{Handlebody group, finite quotients, finite simple groups, twist group, minimal permutation degree, Fibonacci TQFT}
+
+\begin{document}
+
+\begin{abstract}
+For every genus $g \ge 1$, we determine the smallest non-abelian, non-nilpotent, and non-soluble finite quotients of the handlebody group in both orientation conventions, resolving the first part of Problem~24 of Andrew, Hensel, Hughes, and Wade. For $g \ge 3$, the commutator subgroup of the orientation-preserving handlebody group has index two (index four in the extended group) and is perfect, no non-abelian soluble quotient exists, and $\PSL_g(2)$ is the unique smallest non-abelian quotient; every surjection onto it kills all meridian twists and factors through the outer automorphism group of the fundamental group uniquely up to automorphisms of $\PSL_g(2)$. Genera one and two are settled completely, and the commutator subgroup has exponential minimal permutation degree. For $g \ge 3$ we classify all simple quotients factoring through boundary homology and prove universal rank obstructions whenever meridian twists act nontrivially; for every $g \ge 2$ we construct infinitely many Lie-type simple quotients on which meridian twists act nontrivially.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $V_g$ be a compact, connected, orientable $3$-dimensional handlebody of genus $g \ge 1$ with boundary surface $S_g = \partial V_g$. Its orientation-preserving mapping class group $\Mod^+(V_g) := \pi_0(\Homeo^+(V_g))$ and extended mapping class group $\Mod^\pm(V_g) := \pi_0(\Homeo(V_g))$ sit naturally between the surface mapping class group $\Mod^+(S_g)$ and the outer automorphism group $\Out(F_g)$ of the free group $F_g = \pi_1(V_g)$:
+\[
+\Out(F_g) \;\twoheadleftarrow\; \Mod^+(V_g) \;\hookrightarrow\; \Mod^+(S_g).
+\]
+Here the right-hand embedding restricts a homeomorphism of $V_g$ to $\partial V_g = S_g$, while the left-hand surjection records the induced outer action on $\pi_1(V_g) = F_g$. Its kernel is the \emph{twist group} $\Tw(V_g) := \ker(\Mod^+(V_g) \twoheadrightarrow \Out(F_g))$ (also denoted $\mathcal{L}_g$ in the literature), which by Luft's theorem~\cite{Luft1978} is generated by Dehn twists about meridian disks of $V_g$ and is infinitely generated for all $g \ge 2$~\cite{McCullough1985,Hensel2020}. Because $\Mod^+(S_g)$ is residually finite, so is $\Mod^+(V_g)$, raising the basic question of describing its finite quotients.
+
+In recent years, the smallest non-abelian finite quotients of the neighboring families in geometric group theory have been determined: Baumeister, Kielak, and Pierro~\cite{BKP2019} (extending Mecchia--Zimmermann~\cite{MZ2010} for $n=3,4$) proved that the smallest non-abelian quotient of $\Aut(F_n)$ and $\Out(F_n)$ ($n \ge 3$) is $\PSL_n(2)$; Kielak and Pierro~\cite{KP2020} (extending Zimmermann~\cite{Zim2012} for $g=3,4$) proved that the smallest nontrivial quotient of $\Mod^+(S_g)$ ($g \ge 3$) is $\Sp_{2g}(2)$; and Kolay~\cite{Kolay2023} (with surface analogues by Tan~\cite{Tan2024}) settled the braid groups $B_n$ with $\Sym(n)$. In \emph{Problems on handlebody groups}, Andrew, Hensel, Hughes, and Wade~\cite[Problem~24, \S5; preprint \S4.C]{AHHW2026} posed the missing handlebody problem:
+\begin{quote}\emergencystretch=1em
+\emph{What are the smallest non-abelian, non-nilpotent, and non-soluble quotients of $\Mod(V_g)$? Which finite simple groups are quotients of $\Mod(V_g)$? A natural guess for the smallest non-soluble quotient is $\PSL_g(2)$ obtained by the factorisation $\Mod(V_g) \twoheadrightarrow\allowbreak \Out(F_g) \twoheadrightarrow\allowbreak \PSL_g(2)$.}
+\end{quote}
+
+The central difficulty is the twist kernel $\Tw(V_g)$. We call a homomorphism or quotient of $\Mod^+(V_g)$ (or of a subgroup containing $\Tw(V_g)$) \emph{twist-nontrivial} if it does not kill $\Tw(V_g)$, and \emph{twist-trivial} otherwise. Any twist-trivial finite quotient factors through $\Out(F_g)$ and is already controlled by~\cite{BKP2019}, but $\Tw(V_g)$ is huge and infinitely generated, and nothing in the literature ruled out a smaller finite quotient---or even a non-abelian soluble quotient---on which meridian twists act nontrivially. Conversely, it was also unknown whether $\Mod^+(V_g)$ itself (without marked boundary points, and without passing to finite-index subgroups) admits infinitely many twist-nontrivial finite simple quotients.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig1_before_after.pdf}
+\caption{Before and after this paper for Problem~24 of Andrew, Hensel, Hughes, and Wade~\cite{AHHW2026} across genera $g$ and non-abelian finite quotient order $|Q|$ (for $\Mod^+(V_g)$; Theorem~\ref{thm:part1} also treats $\Mod^\pm(V_g)$). \emph{Left (BEFORE):} for $g \ge 3$, factoring through $\Out(F_g)$ gave the upper bound $|\PSL_g(2)|$ (dashed, \cite{BKP2019}) below the surface mapping class group minimum $|\Sp_{2g}(2)|$ (dotted, \cite{KP2020}), leaving the region below $|\PSL_g(2)|$ open to twist-nontrivial or soluble quotients, while $Q_8$ remained open at $g = 2$ and twist-nontrivial simple quotients were unknown in the Part~2 strip ($g \ge 2$). \emph{Right (AFTER):} Theorems~\ref{thm:perfection} and~\ref{thm:part1} rule out all non-abelian soluble quotients and all non-abelian quotients below $|\PSL_g(2)|$ for $g \ge 3$ (red hatching), establishing $\PSL_g(2)$ as the unique minimum (solid green) and excluding $Q_8$ at $g = 2$. In the Part~2 strip, Theorem~\ref{thm:tqft} constructs infinitely many twist-nontrivial Lie-type simple quotients for every $g \ge 2$ (stippled green), while Theorem~\ref{thm:obstructions} imposes rank obstructions for $g \ge 3$; the full list of finite simple quotients remains open.}
+\label{fig:before-after}
+\end{figure}
+
+In this paper we resolve the first part of Problem~24 completely for all genera $g \ge 1$ in both orientation conventions ($\Mod^+(V_g)$ and $\Mod^\pm(V_g)$), completing the minimal-quotient picture alongside $\Aut(F_n)$ and $\Mod^+(S_g)$, and we establish three structural theorems on the second part showing a sharp dichotomy: while every minimal quotient ($g \ge 3$) and every boundary-homology simple quotient kills all meridian twists, $\Mod^+(V_g)$ nevertheless admits infinitely many twist-nontrivial finite simple quotients of Lie type in every genus $g \ge 2$, bounded below for $g \ge 3$ by universal rank-$g$ commuting twist-torus obstructions. Figure~\ref{fig:before-after} and Table~\ref{tab:before-after} summarize the before-and-after picture. All proofs in Sections~\ref{sec:perfection}--\ref{sec:obstructions} and Appendix~\ref{app:cfsg} are completely computer-free.
+
+\subsection{Statements of the main theorems}
+
+For $b \in \{0, 1\}$, let $\Mod^+(V_g, b)$ denote the mapping class group of orientation-preserving homeomorphisms of $V_g$ fixing $b$ marked closed disks $B_1 \subset \partial V_g$ pointwise (so $\Mod^+(V_g, 0) = \Mod^+(V_g)$). The action on $\pi_1(V_g)$ (unbased for $b = 0$, based at $x_0 \in B_1$ for $b = 1$) gives short exact sequences
+\begin{align}
+1 \longrightarrow \Tw(V_g, 0) &\longrightarrow \Mod^+(V_g, 0) \xrightarrow{\;\Psi_0\;} \Out(F_g) \longrightarrow 1, \label{eq:ses0} \\
+1 \longrightarrow \Tw(V_g, 1) &\longrightarrow \Mod^+(V_g, 1) \xrightarrow{\;\Psi_1\;} \Aut(F_g) \longrightarrow 1, \label{eq:ses1}
+\end{align}
+where $\Tw(V_g) := \Tw(V_g, 0)$. Composing $\Psi_b$ with abelianization and determinant defines an epimorphism $\det : \Mod^+(V_g, b) \twoheadrightarrow \GL_g(\ZZ) \twoheadrightarrow \{\pm 1\}$. Set
+\[
+K_{g, b} := \ker\bigl(\det : \Mod^+(V_g, b) \twoheadrightarrow \{\pm 1\}\bigr),
+\]
+and let $\SAut(F_g) \le \Aut(F_g)$ and $\SOut(F_g) \le \Out(F_g)$ denote the corresponding index-$2$ determinant-$1$ subgroups.
+Let $D_1, \dots, D_g \subset V_g \setminus B_1$ be a standard complete cut system of pairwise disjoint non-separating meridian disks, and let $T_D$ denote the right-handed Dehn twist about a meridian disk $D$.
+
+\begin{theorem}[Perfection and absence of non-abelian soluble quotients]\label{thm:perfection}
+For every $g \ge 3$ and $b \in \{0, 1\}$, the twist group $\Tw(V_g, b)$ is normally generated in $K_{g, b}$ by a single non-separating meridian twist $T_{D_1}$, so that $\Tw(V_g, b) = \langle\!\langle T_{D_1} \rangle\!\rangle_{K_{g, b}} \le [K_{g, b}, K_{g, b}]$. Moreover, $K_{g, b} = [\Mod^+(V_g, b), \Mod^+(V_g, b)]$ is perfect of index $2$, $H_1(\Mod^+(V_g, b); \ZZ) \cong \ZZ/2\ZZ$, and both $\Mod^+(V_g)$ and $\Mod^\pm(V_g)$ admit no non-abelian finite soluble quotients. In particular, for every $g \ge 3$, the smallest non-abelian, smallest non-nilpotent, and smallest non-soluble finite quotients of $\Mod^+(V_g)$ (and of $\Mod^\pm(V_g)$) coincide.
+\end{theorem}
+
+\begin{theorem}[Complete resolution of Problem~24, Part~1]\label{thm:part1}
+The smallest finite quotients of $\Mod^+(V_g)$ and $\Mod^\pm(V_g)$ are determined for every genus $g \ge 1$ as follows:
+\begin{enumerate}
+\item \emph{Genus $g \ge 3$ (unique minimality of $\PSL_g(2)$):} For every $g \ge 3$ and $b \in \{0, 1\}$, every nontrivial finite quotient $Q$ of $K_{g, b}$ satisfies $|Q| \ge |\PSL_g(2)|$, with equality if and only if $Q \cong \PSL_g(2)$, in which case the surjection kills $\Tw(V_g, b)$ and factors uniquely (up to $\Aut(\PSL_g(2))$) through $\SAut(F_g) \twoheadrightarrow \PSL_g(2)$ (or $\SOut(F_g) \twoheadrightarrow \PSL_g(2)$). Consequently, for every $g \ge 3$, $\PSL_g(2)$ is the unique smallest non-abelian, smallest non-nilpotent, and smallest non-soluble finite quotient of both $\Mod^+(V_g)$ and $\Mod^\pm(V_g)$; every surjection onto $\PSL_g(2)$ kills $\Tw(V_g)$ (and orientation-reversing planar reflection in $\Mod^\pm(V_g)$) and factors uniquely through $\Out(F_g)$ up to $\Aut(\PSL_g(2))$.
+\item \emph{Genus $g = 1$:} $\Mod^+(V_1) \cong \ZZ \times \ZZ/2\ZZ$ is abelian and has no non-abelian finite quotients. $\Mod^\pm(V_1) \cong D_\infty \times \ZZ/2\ZZ$ has unique smallest non-abelian and non-nilpotent finite quotient $S_3$ (order $6$), unique smallest non-abelian nilpotent quotient $D_8$ (order $8$; $Q_8$ does not occur), and no non-soluble finite quotients.
+\item \emph{Genus $g = 2$:} Both $\Mod^+(V_2)$ and $\Mod^\pm(V_2)$ have unique smallest non-abelian quotient $S_3 \cong \PSL_2(2)$ (order $6$), unique smallest non-nilpotent quotient $S_3$ (order $6$), unique smallest non-abelian nilpotent quotient $D_8$ (order $8$; neither group surjects onto $Q_8$), and unique smallest non-soluble quotient $A_5$ (order $60$).
+\end{enumerate}
+\end{theorem}
+
+A key ingredient in eliminating alternating quotients in Theorem~\ref{thm:part1} is a sharp control of the minimal permutation degree of $K_{g, b}$, parallel to~\cite[Theorem~1.2]{BKP2019} for $\SAut(F_g)$ and Berrick--Gebhardt--Paris~\cite{BGP2014} for $\Mod^+(S_g)$.
+
+\begin{theorem}[Minimal permutation degree]\label{thm:perm-deg}
+For $g \ge 3$ and $b \in \{0, 1\}$, let $M_b(g)$ be the minimum cardinality of a finite set $\Omega$ admitting a nontrivial action $K_{g, b} \to \Sym(\Omega)$ (so $M_1(g) \le M_0(g)$). Define $b(3) = 7$, $b(4) = 8$, $b(5) = 12$, $b(6) = 14$, $b(7) = 21$, $b(8) = 28$, $b(9) = 28$, and $b(g) = \binom{g}{2}$ for $g \ge 10$. Then:
+\begin{enumerate}
+\item $M_b(3) = 7$ and $M_b(4) = 8$ (exact) for both $b \in \{0, 1\}$;
+\item for every $g \ge 4$, every twist-nontrivial action $\varphi : K_{g, b} \to \Sym(\Omega)$ (with $\varphi(T_{D_1}) \neq 1$) satisfies $|\Omega| \ge 2 M_1(g - 1)$;
+\item for every $g \ge 4$, $M_b(g) \ge M_1(g) \ge \min\bigl(k(g),\, 2 M_1(g - 1)\bigr) \ge b(g)$, where $k(g)$ is the Baumeister--Kielak--Pierro lower bound on the minimal permutation degree of $\SAut(F_g)$, and for every $g \ge 3$, $M_b(g) \ge b(g)$ and $M_b(g) \ge 2^{\lfloor (g - 1)/2 \rfloor}$.
+\end{enumerate}
+\end{theorem}
+
+\noindent (As noted in Remark~\ref{rem:perm-sharp}, combining~\cite[Corollary~3.16]{BKP2019} and Spector~\cite{Spector2021} further upgrades the lower bounds to $M_b(5) \ge 16$, $M_b(6) \ge 18$, and $M_b(9) \ge 36$.)
+
+We now turn to the second half of Problem~24: which finite simple groups are quotients of $\Mod(V_g)$? First, every simple quotient coming from boundary homology---or even from boundary homology of any characteristic handlebody cover---kills $\Tw(V_g)$ and is completely classified.
+
+\begin{theorem}[Boundary-homology finite simple quotients]\label{thm:hom}
+Let $g \ge 3$, and let $\rho_{\mathrm{hom}} : \Mod^+(V_g) \to \Sp_{2g}(\ZZ)$ and $\rho_{\mathrm{hom}}^\pm : \Mod^\pm(V_g) \to \GSp_{2g}^\pm(\ZZ)$ (integer matrices preserving the symplectic form up to sign) be the actions on $H_1(\partial V_g; \ZZ) \cong \ZZ^{2g}$. A finite non-abelian simple group $Q$ is a quotient of $K_{g, 0}$ (resp.\ $\Mod^+(V_g)$ or $\Mod^\pm(V_g)$) factoring through boundary homology if and only if $Q \cong \PSL_g(\FF_p)$ for a prime $p$ that is arbitrary for $K_{g, 0}$, and for $\Mod^+(V_g)$ and $\Mod^\pm(V_g)$ satisfies:
+\begin{itemize}
+\item $p$ arbitrary when $g \ge 3$ is odd;
+\item $p = 2$ or $p \equiv 1 \pmod{2^{v_2(g) + 1}}$ when $g \ge 4$ is even.
+\end{itemize}
+Furthermore, no finite-sheeted regular characteristic handlebody cover produces a twist-nontrivial simple quotient via boundary homology (Proposition~\ref{prop:char-cover}), and at $g = 2$ every finite simple quotient of $\Out(F_2) \cong \GL_2(\ZZ)$ is generated by an involution $x$ and an order-$3$ element $y$ with $xy$ conjugate to $(xy)^{-1}$, excluding $A_6$, $\PSL_2(7)$, $\PSp_4(3)$, $\PSU_3(3)$, $M_{11}$, and $\PSp_4(2^k)$ for $k \ge 2$ (Proposition~\ref{prop:outf2}).
+\end{theorem}
+
+Despite Theorem~\ref{thm:part1} and Theorem~\ref{thm:hom}, handlebody groups are \emph{not} merely $\Out(F_g)$ in disguise on finite simple quotients. By normalizing the Fibonacci ($p = 5$) $\SO(3)$-TQFT of Blanchet--Habegger--Masbaum--Vogel~\cite{BHMV1995} on the handlebody vacuum vector $v_0 = Z_5(V_g)$ inside the TQFT vector space $V_5(S_g)$, we eliminate the projective framing cocycle and construct genuine twist-nontrivial simple quotients of $\Mod^+(V_g)$ itself in every genus $g \ge 2$.
+
+\begin{theorem}[Infinitely many twist-nontrivial simple quotients]\label{thm:tqft}
+For every genus $g \ge 2$, $\Mod^+(V_g)$ admits infinitely many pairwise non-isomorphic finite simple quotients $Q$ of Lie type via surjections $\varphi : \Mod^+(V_g) \twoheadrightarrow Q$ with $\varphi(\Tw(V_g)) \neq 1$ (and $\varphi(\Tw(V_g)) = Q$ for all $g \ge 3$). Specifically:
+\begin{enumerate}
+\item For every $g \ge 3$, let $K := \QQ(\zeta_5, \sqrt{\phi})$ ($\phi = \frac{1+\sqrt{5}}{2}$) with ring of integers $\cO_K$. The vacuum-normalized Fibonacci representation $\tilde{\rho}_5 : \Mod^+(V_g) \to \U(N_g, \cO_K)$ on $v_0^\perp \subset V_5(S_g)$ of dimension $N_g = 5^{(g-1)/2}(\phi^{g-1} + \phi^{1-g}) - 1$ has projective image $\bar{\rho}_5(K_{g, 0}) \le \PGL_{N_g}$ whose Zariski closure $\bS$ is connected, adjoint, and absolutely simple of non-self-dual type $A_n$ ($n \ge 2$), $D_{2k+1}$ ($k \ge 2$), or $E_6$; descending over its adjoint trace field $K_0 \supseteq \QQ(\sqrt{5})$ to $\bS_0$, it yields twist-nontrivial surjections $\Mod^+(V_g) \twoheadrightarrow Q_{\mathfrak{q}_0} := [\bS_0(\FF_{\mathfrak{q}_0}), \bS_0(\FF_{\mathfrak{q}_0})]$ for infinitely many prime ideals $\mathfrak{q}_0$ of $\cO_{K_0}$ of unbounded residue characteristic.
+\item For $g = 2$, a diagonal rescaling places $\hat{\rho}_5(\Mod^+(V_2))$ inside $\GL_4(\ZZ[\zeta_5])$ and gives a completely elementary proof (requiring no Strong Approximation) that $[\Mod^+(V_2), \Mod^+(V_2)] \twoheadrightarrow \PSL_4(\FF_p)$ for \emph{every} prime $p \equiv 1 \pmod 5$ and $\Mod^+(V_2) \twoheadrightarrow \PSL_4(\FF_p)$ twist-nontrivially for \emph{every} prime $p \equiv 1 \pmod{40}$ ($p = 41, 241, 281, 401, \dots$).
+\item For every $g \ge 2$, orientation-reversing planar reflection induces purely algebraic inverse-transpose duality $\tau_{\mathrm{dual}}$, yielding surjections from $\Mod^\pm(V_g)$ onto the index-$2$ almost-simple duality extensions $Q_{\mathfrak{q}_0} \rtimes \langle \tau_{\mathrm{dual}} \rangle$ (and $\PSL_4(\FF_p) \rtimes \langle \tau_{\mathrm{dual}} \rangle$ for all $p \equiv 1 \pmod{40}$ at $g = 2$).
+\end{enumerate}
+\end{theorem}
+
+Finally, every twist-nontrivial simple quotient of $\Mod^+(V_g)$ ($g \ge 3$) faces sharp universal rank and centralizer obstructions.
+
+\begin{theorem}[Universal twist-torus and $p$-rank obstructions]\label{thm:obstructions}
+Let $g \ge 3$, $b \in \{0, 1\}$, and let $\varphi : K_{g, b} \twoheadrightarrow Q$ be any twist-nontrivial surjection onto a finite non-abelian simple group $Q$. For any cut system $\{D_1, \dots, D_g\}$ of disjoint non-separating meridians in $V_g \setminus B_1$, set $x_i := \varphi(T_{D_i})$ and $m := \ord(x_1) \ge 2$. Then:
+\begin{enumerate}
+\item $\langle x_1, \dots, x_g \rangle \cong (\ZZ/m\ZZ)^g$, forcing the maximum $p$-rank $m(Q) := \max_{p\text{ prime}} m_p(Q)$ (where $m_p(Q)$ is the maximum rank of an elementary abelian $p$-subgroup of $Q$) to satisfy $m(Q) \ge g$;
+\item $C_Q(x_1)$ contains an abelian subgroup with at least $3g - 3$ pairwise distinct conjugates of $x_1$, and $C_Q(x_1)$ is neither abelian nor dihedral;
+\item consequently, $\Mod^+(V_g)$ admits no twist-nontrivial surjection onto $\PSL_2(q)$ ($q \ge 4$), $\PSL_3(\FF_p)$ ($p$ prime), $\PSU_3(\FF_p)$ ($p$ odd prime, as $\PSU_3(\FF_2)$ is soluble), $A_n$ ($n < 2g$), or any simple group with $m(Q) < g$---in particular excluding $M_{11}$ ($g \ge 3$), $M_{12}, J_1$ ($g \ge 4$), $M_{22}, J_2, J_3, M_{23}, HS, McL$ ($g \ge 5$), and $M_{24}$ ($g \ge 7$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth} @{}}
+\toprule
+\textbf{Question (Problem~24 \cite{AHHW2026})} & \textbf{Best result before this paper} & \textbf{New result in this paper} \\
+\midrule
+Perfection \& soluble quotients ($g \ge 3$) &
+$H_1(\Mod^+(V_g);\ZZ) \cong \ZZ/2\ZZ$ known~\cite{Wajnryb1998}; perfection of $K_{g,b}$ and exclusion of non-abelian soluble quotients unestablished. &
+\textbf{Theorem~\ref{thm:perfection}:} $K_{g,b}$ is perfect, $\Tw(V_g,b) = \langle\!\langle T_{D_1}\rangle\!\rangle_{K_{g,b}} \le [K_{g,b},K_{g,b}]$; no non-abelian soluble quotients for $\Mod^+$ or $\Mod^\pm$. \\
+\addlinespace[3pt]
+Part~1: Smallest finite quotients ($g \ge 3$) &
+Open; $\PSL_g(2)$ conjectured via $\Out(F_g)$~\cite{AHHW2026} (parallel to~\cite{BKP2019,KP2020}), but twist-nontrivial quotients uncontrolled. &
+\textbf{Theorem~\ref{thm:part1}(1) (settled in full):} $\PSL_g(2)$ is the unique smallest non-abelian, non-nilpotent, and non-soluble quotient of $\Mod^+(V_g)$ and $\Mod^\pm(V_g)$, killing $\Tw(V_g)$ and planar reflection. \\
+\addlinespace[3pt]
+Part~1: Low genera ($g = 1, 2$) &
+$H_1(\Mod^+(V_2)) \cong \ZZ \oplus (\ZZ/2\ZZ)^2$~\cite{IshidaSato2017}; $S_3, D_8, A_5$ via $\Out(F_2) \cong \GL_2(\ZZ)$, but $Q_8$ exclusion open. &
+\textbf{Theorem~\ref{thm:part1}(2)--(3) (settled in full):} $g=1$: $\Mod^+$ abelian, $\Mod^\pm$: $S_3, D_8$; $g=2$ ($\Mod^+$ \& $\Mod^\pm$): $S_3$ (6), $D_8$ (8; $Q_8$ excluded), $A_5$ (60). \\
+\addlinespace[3pt]
+Minimal permutation degree $M_b(g)$ &
+Exact for $g = 3, 4$ and lower bounds known for $\SAut(F_g)$~\cite{BKP2019,Spector2021}; open for $K_{g,b}$. &
+\textbf{Theorem~\ref{thm:perm-deg}:} Exact $M_b(3)=7$, $M_b(4)=8$; twist-nontrivial doubling $|\Omega| \ge 2 M_1(g-1)$ ($g \ge 4$); $M_b(g) \ge 2^{\lfloor (g-1)/2\rfloor}$. \\
+\addlinespace[3pt]
+Part~2a: Boundary-homology simple quotients ($g \ge 3$) &
+Image is Siegel parabolic $\Sym_g(\ZZ) \rtimes \GL_g(\ZZ)$ (symmetric matrices $\Sym_g(\ZZ)$); $K_{g,0}$ case follows from~\cite{BMS1967}; $\Mod^+, \Mod^\pm$ criterion and cover obstruction not previously recorded. &
+\textbf{Theorem~\ref{thm:hom}:} Exact classification: $\PSL_g(\FF_p)$ ($p$ arbitrary on $K_{g,0}$ and odd $g$; $p=2$ or $p \equiv 1 \pmod{2^{v_2(g)+1}}$ on $\Mod^+/\Mod^\pm$ for even $g$), plus characteristic-cover and $\Out(F_2)$ obstructions. \\
+\addlinespace[3pt]
+Part~2b: Twist-nontrivial simple quotients &
+Funar~\cite{Funar2021} gave infinite simple quotients for once-marked handlebodies; Roberts~\cite{Roberts2001} \& Larsen--Wang~\cite{LarsenWang2005} treated $\Mod^+(S_g)$; Bader~\cite{Bader2024} gave virtual Prym quotients. &
+\textbf{Theorem~\ref{thm:tqft}:} Infinitely many twist-nontrivial Lie-type simple quotients of unmarked $\Mod^+(V_g)$ for every $g \ge 2$ (elementary $\PSL_4(\FF_p)$ for all $p \equiv 1 \pmod{40}$ at $g=2$), plus duality extensions for $\Mod^\pm(V_g)$. \\
+\addlinespace[3pt]
+Part~2c: Twist-nontrivial obstructions ($g \ge 3$) &
+No general finite simple group obstructions known for twist-nontrivial quotients. &
+\textbf{Theorem~\ref{thm:obstructions}:} Rank-$g$ twist torus $(\ZZ/m\ZZ)^g$ ($m(Q) \ge g$), $3g-3$ commuting conjugates; rules out $\PSL_2(q), \PSL_3(\FF_p), \PSU_3(\FF_p)$ ($p$ odd), $A_{<2g}$, and ten sporadics. \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{Comparison of prior knowledge and the results proved in this paper for Problem~24 of~\cite{AHHW2026}. Part~1 is settled completely for all $g \ge 1$; on Part~2, the exhaustive list of all finite simple quotients remains open.}
+\label{tab:before-after}
+\end{table}
+
+\subsection{Relation to prior work and scope}
+
+We emphasize the exact scope of our resolution. Part~1 of Problem~24 is settled completely for every genus $g \ge 1$ in both orientation conventions. On Part~2---asking which finite simple groups are quotients of $\Mod(V_g)$, a question that remains open even for $\Out(F_g)$ and $\Mod(S_g)$---Theorems~\ref{thm:hom}, \ref{thm:tqft}, and~\ref{thm:obstructions} deliver the exact boundary-homology classification, infinite families of direct twist-nontrivial Lie-type quotients in every genus $g \ge 2$, and sharp rank and centralizer obstructions, while an exhaustive classification of all finite simple quotients remains open.
+
+In connection with Theorem~\ref{thm:tqft}, we distinguish carefully from four prior quantum and arithmetic results: Funar~\cite[Propositions~2.5--2.6]{Funar2021} proved Zariski density and surjections onto infinitely many finite non-abelian simple groups for \emph{once-marked} handlebody and twist groups, where the point-pushing subgroup prevents descent to unmarked $\Mod^+(V_g)$ and the invariant vacuum line obstructs irreducibility; Roberts~\cite{Roberts2001} proved irreducibility and Larsen--Wang~\cite{LarsenWang2005} proved density of $\SO(3)$-TQFT representations for the full surface mapping class group $\Mod^+(S_g)$, which does not automatically descend with density to the infinite-index subgroup $\Mod^+(V_g)$; and Bader~\cite{Bader2024} constructed \emph{virtual} arithmetic Prym quotients on finite-index liftable subgroups of $\Mod^+(V_g)$ rather than direct quotients of $\Mod^+(V_g)$ itself.
+
+\subsection{Organization of the paper}
+
+Section~\ref{sec:perfection} proves Theorem~\ref{thm:perfection} via an all-non-separating $7$-meridian lantern and resolves the low genera $g = 1, 2$ (Theorem~\ref{thm:part1}(2)--(3)), including the $Q_8$ exclusion via Popescu's presentation~\cite{Popescu2008}. Section~\ref{sec:engines} builds the structural centralizer engine for twist-nontrivial quotients, proves Theorem~\ref{thm:perm-deg}, and establishes a lantern codimension-$1$ obstruction for odd orthogonal reflections. Section~\ref{sec:minimality} proves Theorem~\ref{thm:part1}(1) by induction on $g \ge 3$ across all four CFSG families, deferring the sporadic and exceptional centralizer verification tables to Appendix~\ref{app:cfsg}. Section~\ref{sec:homology} proves Theorem~\ref{thm:hom}, the characteristic-cover obstruction, and the $\Out(F_2)$ obstruction. Section~\ref{sec:tqft} constructs the vacuum-normalized Fibonacci TQFT quotients and proves Theorem~\ref{thm:tqft}, with explicit integral genus-$2$ generator matrices recorded in Appendix~\ref{app:genus2-matrices}. Section~\ref{sec:obstructions} proves Theorem~\ref{thm:obstructions}, and Section~\ref{sec:discussion} discusses open problems and a natural conjecture.
+
+\FloatBarrier
+\section{Perfection, normal generation of the twist group, and low genera}\label{sec:perfection}
+
+Fix $g \ge 3$ and $b \in \{0, 1\}$, and choose a standard complete cut system of $g$ pairwise disjoint non-separating meridian disks $D_1, \dots, D_g \subset V_g$ disjoint from the marked boundary disk $B_1$ (when $b = 1$). Cutting $V_g$ along $D_1 \cup \dots \cup D_g$ produces a $3$-ball $B^3$ whose boundary sphere $S^2 = \partial B^3$ carries $2g$ pairwise disjoint disk scars $1^\pm, \dots, g^\pm$ (and $B_1$ disjoint from all scars when $b = 1$). Every simple closed curve $\gamma \subset S^2 \setminus \bigl(\bigcup_{i=1}^g (i^+ \cup i^-) \cup B_1\bigr)$ bounds a unique isotopy class of meridian disks in $V_g \setminus B_1$; this disk is non-separating in $V_g$ if and only if at least one handle $i \in \{1, \dots, g\}$ has $i^+$ and $i^-$ in different components of $S^2 \setminus \gamma$.
+
+In the exact sequences~\eqref{eq:ses0}--\eqref{eq:ses1}, $\Psi_b$ is surjective because every elementary Nielsen automorphism of $F_g$ is realized by a handle slide, handle swap, or $180^\circ$ handle flip fixing $B_1$ pointwise. Recall $K_{g, b} := \ker(\det : \Mod^+(V_g, b) \twoheadrightarrow \{\pm 1\})$.
+
+\begin{lemma}[Transitivity, single-twist normal generation, and perfection]\label{lem:perfection}
+For every $g \ge 3$ and $b \in \{0, 1\}$:
+\begin{enumerate}
+\item $K_{g, b}$ acts transitively on isotopy classes of non-separating meridian disks disjoint from $B_1$, and also transitively on ordered pairs $(D, D')$ of disjoint non-separating meridian disks disjoint from $B_1$ whose complement $V_g \setminus (D \cup D')$ is connected.
+\item $T_{D_1} \in [K_{g, b}, K_{g, b}]$.
+\item $\Tw(V_g, b) = \langle\!\langle T_{D_1} \rangle\!\rangle_{K_{g, b}} = \langle\!\langle T_{D_1} \rangle\!\rangle_{\Mod^+(V_g, b)} \le [K_{g, b}, K_{g, b}]$.
+\item $K_{g, b}$ is perfect, $K_{g, b} = [\Mod^+(V_g, b), \Mod^+(V_g, b)]$ is the unique index-$2$ subgroup of $\Mod^+(V_g, b)$, $H_1(\Mod^+(V_g, b); \ZZ) \cong \ZZ/2\ZZ$, and
+\[
+K_{g, 0}/\Tw(V_g, 0) \cong \SOut(F_g), \qquad K_{g, 1}/\Tw(V_g, 1) \cong \SAut(F_g).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.92\textwidth]{fig2_lantern.pdf}
+\caption{The all-non-separating $7$-meridian lantern on the planar $4$-holed sphere $P = \Delta \setminus \operatorname{int}(1^+ \cup 2^+ \cup 3^+) \subset S^2 \setminus \bigcup_{i=1}^g i^\pm$. Because all opposite scars $1^-, 2^-, 3^-$ (and $B_1$ when $b = 1$) lie outside $\Delta$, all seven curves $a, b', c, d, x, y, z$ bound non-separating meridian disks in $V_g \setminus B_1$ and are mutually conjugate in $K_{g, b}$.}
+\label{fig:lantern}
+\end{figure}
+
+\begin{proof}
+(1) \emph{Transitivity.} Let $D, D' \subset V_g \setminus B_1$ be non-separating meridians. Cutting $V_g$ along $D$ (resp.\ $D'$) gives a connected genus-$(g-1)$ handlebody with two boundary scars (and $B_1$ in the complement when $b = 1$), so there exists $h \in \Mod^+(V_g, b)$ with $h(D) = D'$. If $\det(h) = -1$, choose a genus-$1$ handle summand $V_1 \subset V_g$ disjoint from $D'$ and $B_1$ (possible since $g - 1 \ge 2$) and let $s \in \Mod^+(V_g, b)$ be the $180^\circ$ orientation-preserving handle flip supported in $V_1$; then $s$ fixes $D'$ and $B_1$ pointwise with $\det(s) = -1$, so $s \circ h \in K_{g, b}$ sends $D \mapsto D'$. Similarly, for any ordered pair $(D_a, D_b)$ of disjoint non-separating meridians in $V_g \setminus B_1$ with $V_g \setminus (D_a \cup D_b)$ connected, cutting yields a connected genus-$(g-2)$ handlebody with four boundary scars (and $B_1$); since $g - 2 \ge 1$, a disjoint genus-$1$ summand still exists to correct $\det = -1$ via a handle flip.
+
+(2) \emph{All-non-separating $7$-meridian lantern.} Identify $S^2 \setminus \{\infty\}$ with $\RR^2$ so that $B_1$ (when $b = 1$) and the scars $\{1^-, \dots, g^-, 4^+, \dots, g^+\}$ lie outside a closed round disk $\Delta \subset \RR^2$, while $1^+, 2^+, 3^+$ lie in $\operatorname{int}(\Delta)$ centered at the vertices of an equilateral triangle (Figure~\ref{fig:lantern}). Then $P := \Delta \setminus \operatorname{int}(1^+ \cup 2^+ \cup 3^+)$ is an embedded $4$-holed sphere in $\partial V_g \setminus B_1$ with boundary curves $a = \partial(1^+)$, $b' = \partial(2^+)$, $c = \partial(3^+)$, and $d = \partial\Delta$. Let $x, y, z \subset \operatorname{int}(P)$ be the three standard convex-hull simple closed curves enclosing $\{1^+, 2^+\}$, $\{2^+, 3^+\}$, and $\{1^+, 3^+\}$, respectively. Every one of $a, b', c, d, x, y, z$ encloses a nonempty subset of $\{1^+, 2^+, 3^+\}$ and excludes $\{1^-, 2^-, 3^-\}$, so all seven bound non-separating meridian disks disjoint from $B_1$. Pushing forward the lantern relation in $\Mod^+(P)$ yields
+\begin{equation}\label{eq:lantern}
+T_a T_{b'} T_c T_d \;=\; T_x T_y T_z
+\end{equation}
+in $\Tw(V_g, b) \le K_{g, b}$. All seven twists are conjugate in $K_{g, b}$ by~(1). Projecting~\eqref{eq:lantern} to $K_{g, b}/[K_{g, b}, K_{g, b}]$ gives $[T_{D_1}]^4 = [T_{D_1}]^3$, whence $T_{D_1} \in [K_{g, b}, K_{g, b}]$.
+
+(3) \emph{Normal generation of $\Tw(V_g, b)$.} First let $E \subset V_g \setminus B_1$ be any separating meridian disk, splitting $V_g = V_k \natural V_{g-k}$ ($1 \le k \le g - 1$). Since $g \ge 3$, at least one side has genus $m := \max(k, g - k) \ge 2$. Realize $V_m$ as two $3$-balls $B_0, B'$ joined by three tubes (giving genus $2$) together with $m - 2$ additional $1$-handles attached strictly to $B'$, placing the attaching disk $E$ on $\partial B_0$ disjoint from the three tube openings $1^+, 2^+, 3^+$ and placing $B_1$ on $\partial B'$ if $B_1 \subset V_m$ (or inside $V_{g-m}$ otherwise). Identifying $\partial B_0 \setminus \operatorname{int}(E)$ with a closed planar disk $\Delta_E \subset \RR^2$ containing $1^+, 2^+, 3^+$ at the vertices of an equilateral triangle, the $4$-holed sphere $P_E := \Delta_E \setminus \operatorname{int}(1^+ \cup 2^+ \cup 3^+) \subset \partial V_g \setminus B_1$ gives the lantern relation
+\[
+T_E T_{1^+} T_{2^+} T_{3^+} \;=\; T_x T_y T_z,
+\]
+where all six curves $1^+, 2^+, 3^+, x, y, z$ are non-separating meridians in $V_g \setminus B_1$ (each separates a nonempty proper subset of $\{1^+, 2^+, 3^+\}$ from $\{1^-, 2^-, 3^-\}$ on $B'$, while the remaining tube keeps $V_g$ connected). Thus $T_E \in \langle\!\langle T_{D_1} \rangle\!\rangle_{K_{g, b}}$ for every separating meridian $E$.
+
+When $b = 0$, Luft's theorem~\cite[Corollary~2.2]{Luft1978} states that $\Tw(V_g, 0)$ is generated by Dehn twists about meridian disks (separating and non-separating), so $\Tw(V_g, 0) = \langle\!\langle T_{D_1} \rangle\!\rangle_{K_{g, 0}}$.
+
+When $b = 1$, isotopy extension on $\partial V_g$ yields the Birman exact sequence restricted to the handlebody group:
+\[
+1 \longrightarrow \pi_1(UT \partial V_g, \tilde{x}_0) \xrightarrow{\;\Push\;} \Mod^+(V_g, 1) \xrightarrow{\;\Forget\;} \Mod^+(V_g, 0) \longrightarrow 1.
+\]
+Every element of $\Tw(V_g, 0)$ lifts to a product of meridian twists disjoint from $B_1$, which already lies in $\langle\!\langle T_{D_1} \rangle\!\rangle_{K_{g, 1}}$. It remains to check $\ker(\Psi_1) \cap \Push(\pi_1(UT \partial V_g, \tilde{x}_0)) \le \langle\!\langle T_{D_1} \rangle\!\rangle_{K_{g, 1}}$. First, the fiber generator is the boundary twist $T_{\partial B_1}$; applying the same planar lantern construction to the $4$-holed sphere with boundary curves $\partial B_1, 1^+, 2^+, \partial(B_1 \cup 1^+ \cup 2^+)$ expresses $T_{\partial B_1}$ in terms of six non-separating meridian twists disjoint from $B_1$, so $T_{\partial B_1} \in \langle\!\langle T_{D_1} \rangle\!\rangle_{K_{g, 1}}$. Second, for any $\tilde{\gamma} \in \pi_1(UT \partial V_g, \tilde{x}_0)$ projecting to $\gamma \in \pi_1(\partial V_g, x_0)$, $\Psi_1(\Push(\tilde{\gamma}))$ is inner conjugation by $i_*(\gamma) \in \pi_1(V_g, x_0) = F_g$, so $\Push(\tilde{\gamma}) \in K_{g, 1}$. Because $Z(F_g) = 1$, $\Push(\tilde{\gamma}) \in \ker(\Psi_1)$ iff $\gamma \in \ker(i_* : \pi_1(\partial V_g, x_0) \twoheadrightarrow F_g)$. In standard meridian--longitude generators $\pi_1(\partial V_g, x_0) = \langle a_1, b_1, \dots, a_g, b_g \mid \prod_{i=1}^g [a_i, b_i] = 1 \rangle$ (with $a_j = \partial D_j$ joined to $x_0$), killing $\langle\!\langle a_1, \dots, a_g \rangle\!\rangle$ leaves the free group on $b_1, \dots, b_g$, so $\ker(i_*) = \langle\!\langle a_1, \dots, a_g \rangle\!\rangle_{\pi_1(\partial V_g, x_0)}$. Each framed meridian push satisfies $\Push(\tilde{a}_j) = T_{a_{j,+}} T_{a_{j,-}}^{-1} T_{\partial B_1}^k$ ($k \in \ZZ$) for parallel non-separating meridians $a_{j,\pm}$ disjoint from $B_1$, whence $\Push(\tilde{a}_j) \in \langle\!\langle T_{D_1} \rangle\!\rangle_{K_{g, 1}}$, and conjugating by $\Push(\tilde{w}) \in K_{g, 1}$ proves $\Tw(V_g, 1) = \langle\!\langle T_{D_1} \rangle\!\rangle_{K_{g, 1}}$.
+
+(4) \emph{Perfection of $K_{g, b}$.} For $g \ge 3$, $\SAut(F_g)$ is generated by right and left Nielsen transvections $R_{ij}, L_{ij}$ ($i \neq j$: $R_{ij}(x_i) = x_i x_j$, $L_{ij}(x_i) = x_j x_i$, fixing $x_\ell$ for $\ell \neq i$) together with double-inversions $\sigma_i \sigma_j$ ($i \neq j$: $x_i \mapsto x_i^{-1}$, $x_j \mapsto x_j^{-1}$). Composing right-to-left with $[a, b] := aba^{-1}b^{-1}$, for pairwise distinct $i, j, k$ direct evaluation on $\{x_1, \dots, x_g\}$ gives
+\[
+R_{ij} = [R_{kj}^{-1}, R_{ik}^{-1}], \qquad L_{ij} = [L_{kj}^{-1}, L_{ik}^{-1}],
+\]
+and setting $U_{ij} := L_{ji}^{-1} R_{ij} R_{ji}^{-1} \in [\SAut(F_g), \SAut(F_g)]$ yields $U_{ij}(x_i) = x_j$, $U_{ij}(x_j) = x_i^{-1}$, so $U_{ij}^2 = \sigma_i \sigma_j \in [\SAut(F_g), \SAut(F_g)]$. Hence $\SAut(F_g)$ and its quotient $\SOut(F_g)$ are perfect for all $g \ge 3$. Since $K_{g, b}/\Tw(V_g, b)$ is perfect and $\Tw(V_g, b) \le [K_{g, b}, K_{g, b}]$ by~(2)--(3), $K_{g, b}$ is perfect. Because $[\Mod^+(V_g, b) : K_{g, b}] = 2$, $K_{g, b} = [\Mod^+(V_g, b), \Mod^+(V_g, b)]$ is the unique index-$2$ subgroup and $H_1(\Mod^+(V_g, b); \ZZ) \cong \ZZ/2\ZZ$.
+\end{proof}
+
+\begin{corollary}[Zero non-abelian soluble quotients and reduction to $K_{g, 0}$]\label{cor:soluble-reduction}
+Let $g \ge 3$. Embed $V_g \subset \RR^3$ symmetrically across $\{z = 0\}$ with core bouquet $\Gamma \subset \{z = 0\}$, and let $\rho \in \Mod^\pm(V_g)$ be reflection across $\{z = 0\}$, so that $\Mod^\pm(V_g) = \Mod^+(V_g) \rtimes \langle \rho \rangle$ and $\Psi_0$ extends to $\Psi_0^\pm : \Mod^\pm(V_g) \twoheadrightarrow \Out(F_g)$ with $\Psi_0^\pm(\rho) = 1$. Then:
+\begin{enumerate}
+\item Both $\Mod^+(V_g)$ and $\Mod^\pm(V_g)$ admit no non-abelian finite soluble quotients (in particular, no non-abelian nilpotent or non-nilpotent soluble quotients).
+\item Every non-abelian finite quotient $\bar{Q}$ of $\Mod^+(V_g)$ or $\Mod^\pm(V_g)$ maps $K_{g, 0}$ onto a nontrivial perfect normal subgroup $N \trianglelefteq \bar{Q}$ of index dividing $2$ (for $\Mod^+$) or $4$ (for $\Mod^\pm$). Taking a maximal proper normal subgroup $M \triangleleft N$ yields a finite non-abelian simple quotient $S := N/M$ of $K_{g, 0}$ occurring as a section of $\bar{Q}$ with $|S| \le |N| \le |\bar{Q}|$, with equality $|\bar{Q}| = |S|$ iff $\bar{Q} = N = S$.
+\item If every nontrivial finite simple quotient $S$ of $K_{g, 0}$ satisfies $|S| \ge |\PSL_g(2)|$, with equality iff $S \cong \PSL_g(2)$ and $\Tw(V_g) \le \ker$, then $\PSL_g(2)$ is the unique smallest non-abelian, non-nilpotent, and non-soluble finite quotient of both $\Mod^+(V_g)$ and $\Mod^\pm(V_g)$, and every surjection onto $\PSL_g(2)$ kills $\Tw(V_g)$ (and $\rho$) and factors uniquely through $\Out(F_g)$ up to $\Aut(\PSL_g(2))$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Since $K_{g, 0}$ is characteristic in $\Mod^+(V_g)$, it is normal in $\Mod^\pm(V_g)$ with abelian quotient $\Mod^\pm(V_g)/K_{g, 0} \cong \ZZ/2\ZZ \times \ZZ/2\ZZ$ (because $\rho$ fixes $\Gamma$ pointwise and therefore commutes with $\det$). For any homomorphism $\bar{\varphi}$ from $\Mod^+(V_g)$ or $\Mod^\pm(V_g)$ onto a finite soluble group $\bar{Q}$, the image $\bar{\varphi}(K_{g, 0})$ is finite, perfect, and soluble, hence trivial, forcing $\bar{Q}$ to be abelian. For any non-abelian finite quotient $\bar{Q}$, $N := \bar{\varphi}(K_{g, 0}) \neq 1$ is perfect and normal in $\bar{Q}$; for any maximal proper normal subgroup $M \triangleleft N$, $S := N/M$ is a non-abelian finite simple quotient of $K_{g, 0}$ with $|S| \le |N| \le |\bar{Q}|$, and $|S| = |\bar{Q}|$ iff $M = 1$ and $N = \bar{Q}$. Under the hypothesis of~(3), $|\bar{Q}| = |\PSL_g(2)|$ forces $\bar{Q} = N = S \cong \PSL_g(2)$ with $\Tw(V_g) \le \ker(\bar{\varphi})$. In $\Mod^\pm(V_g)$, because $\rho$ acts trivially on $\pi_1(V_g) = F_g$, we have $[\rho, \Mod^+(V_g)] \subseteq \Tw(V_g) \le \ker(\bar{\varphi})$, so $\bar{\varphi}(\rho) \in Z(\PSL_g(2)) = 1$, and $\bar{\varphi}$ factors uniquely through $\Psi_0^\pm$.
+\end{proof}
+
+Lemma~\ref{lem:perfection} and Corollary~\ref{cor:soluble-reduction} prove Theorem~\ref{thm:perfection}. We next settle the low genera $g = 1$ and $g = 2$, proving parts~(2) and~(3) of Theorem~\ref{thm:part1}.
+
+\begin{theorem}[Exact smallest finite quotients for $g = 1$ and $g = 2$]\label{thm:low-genus}
+\leavevmode
+\begin{enumerate}
+\item For $g = 1$, $\Mod^+(V_1) \cong \ZZ \times \ZZ/2\ZZ$ is abelian, while $\Mod^\pm(V_1) \cong D_\infty \times \ZZ/2\ZZ$ has unique smallest non-abelian and non-nilpotent finite quotient $S_3$ (order $6$), unique smallest non-abelian nilpotent quotient $D_8$ (order $8$; $Q_8$ excluded), and no non-soluble finite quotients.
+\item For $g = 2$, both $\Mod^+(V_2)$ and $\Mod^\pm(V_2)$ have unique smallest non-abelian quotient $S_3$ (order $6$), unique smallest non-nilpotent quotient $S_3$ (order $6$), unique smallest non-abelian nilpotent quotient $D_8$ (order $8$; neither surjects onto $Q_8$), and unique smallest non-soluble quotient $A_5$ (order $60$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The orders $6, 6, 8, 60$ are the absolute minimum orders of any finite non-abelian, non-nilpotent, non-abelian nilpotent, and non-soluble group, respectively; $S_3$ and $A_5$ are the unique non-abelian group of order $6$ and non-soluble group of order $60$, while $D_8$ and $Q_8$ are the only non-abelian groups of order $8$.
+
+For $g = 1$, $\Mod^+(V_1) = \langle T_{D_1} \rangle \times \langle s_1 \rangle \cong \ZZ \times \ZZ/2\ZZ$ (meridian twist and commuting $180^\circ$ flip) is abelian, and planar reflection $\rho$ inverts $T_{D_1}$ and commutes with $s_1$, giving $\Mod^\pm(V_1) \cong D_\infty \times \ZZ/2\ZZ$, which is metabelian (hence has no non-soluble quotients) and surjects onto $D_6 \cong S_3$ and $D_8$. Since $D_\infty$ is generated by two involutions while every involution of $Q_8$ lies in $Z(Q_8) = \{\pm 1\}$, $\Mod^\pm(V_1)$ does not surject onto $Q_8$.
+
+For $g = 2$, recall $H_1(\Mod^+(V_2); \ZZ) \cong \ZZ \oplus (\ZZ/2\ZZ)^2$~\cite[Lemma~2.4]{IshidaSato2017} (correcting~\cite{Wajnryb1998}). For realization, use $\Psi_0^\pm : \Mod^\pm(V_2) \twoheadrightarrow \Out(F_2) \cong \GL_2(\ZZ)$, which restricts surjectively to $\Mod^+(V_2)$:
+\begin{itemize}
+\item Reduction modulo $2$ gives $\GL_2(\ZZ) \twoheadrightarrow \GL_2(\FF_2) \cong S_3$.
+\item Put $S := \begin{psmallmatrix} 0 & -1 \\ 1 & 0 \end{psmallmatrix}$ (order $4$), $U := \begin{psmallmatrix} 0 & -1 \\ 1 & 1 \end{psmallmatrix}$ (order $6$), and $J := \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix}$ (order $2$, $\det J = -1$). Direct multiplication gives $JSJ^{-1} = S^{-1}$ and $JUJ^{-1} = U^{-1}$, so $\langle S, J \rangle \cong D_8$ and $\langle U, J \rangle \cong D_{12}$ intersect in $V_4 := \langle -I, J \rangle$ and yield the classical amalgamated product $\GL_2(\ZZ) \cong D_8 *_{V_4} D_{12}$ (as $S^{-1}U = \begin{psmallmatrix} 1 & 1 \\ 0 & 1 \end{psmallmatrix}$ and $S$ generate $\SL_2(\ZZ)$). Retracting $D_{12} = \langle U^2 \rangle \rtimes V_4$ onto $V_4$ gives $\GL_2(\ZZ) \twoheadrightarrow D_8$.
+\item Reducing modulo $5$ yields $\GL_2(\ZZ) \to \PGL_2(\FF_5)$, with $\SL_2(\ZZ)$ mapping onto $\PSL_2(\FF_5) \cong A_5$. Since $-1 \equiv 2^2 \pmod 5$, $\diag(1, -1) \equiv 2 \cdot \diag(3, 2) \pmod 5$ with $\det(\diag(3,2)) = 6 \equiv 1 \pmod 5$, so $[\diag(1, -1)] \in \PSL_2(\FF_5)$ and $\GL_2(\ZZ) \twoheadrightarrow \PSL_2(\FF_5) \cong A_5$.
+\end{itemize}
+
+It remains to exclude $Q_8$ at $g = 2$. Let $\varphi : \Mod^+(V_2) \to Q_8$ be any homomorphism, and write $\bar{x} := \varphi(x)$ on Popescu's presentation of $\Mod^+(V_2)$~\cite[Theorem~6]{Popescu2008}, generated by $a_1, a_2, d, o, t, r$ with relations including
+\[
+rtr = trt, \qquad ra_1 = a_1 r, \qquad ta_1 t^{-1} = a_2, \qquad ra_2 r^{-1} = d, \qquad oa_1 = a_1 o, \qquad t^2 = d^2 a_1^{-2} a_2^{-2}.
+\]
+Because $Q_8/Z(Q_8) \cong V_4$ is abelian with $Z(Q_8) = \{\pm 1\}$, the braid relation $\bar{r}\bar{t}\bar{r} = \bar{t}\bar{r}\bar{t}$ forces $\bar{r} \equiv \bar{t} \pmod{Z(Q_8)}$; hence $\bar{r}$ and $\bar{t}$ commute, and canceling $\bar{r}\bar{t}$ gives $\bar{r} = \bar{t}$. Then $\bar{t} = \bar{r}$ commutes with $\bar{a}_1$, so $\bar{a}_2 = \bar{t}\bar{a}_1\bar{t}^{-1} = \bar{a}_1$ and $\bar{d} = \bar{r}\bar{a}_2\bar{r}^{-1} = \bar{a}_1$. Put $\bar{a} := \bar{a}_1 = \bar{a}_2 = \bar{d}$; since $o$ commutes with $a_1$, $\bar{a}$ commutes with all six generators. If $\varphi$ were surjective onto $Q_8$, then $\bar{a} \in Z(Q_8) = \{\pm 1\}$, so $\bar{a}^2 = 1$; substituting into $t^2 = d^2 a_1^{-2} a_2^{-2}$ yields $\bar{t}^2 = \bar{a}^{-2} = 1$, forcing $\bar{t} = \bar{r} \in Z(Q_8)$ (the only elements of $Q_8$ of order dividing $2$). Then $\im(\varphi) = \langle \pm 1, \bar{o} \rangle$ is cyclic, a contradiction. Since every proper subgroup of $Q_8$ is cyclic, every homomorphism $\Mod^+(V_2) \to Q_8$ has image $H \le C_4 < Q_8$. For any homomorphism $\tilde{\varphi} : \Mod^\pm(V_2) = \Mod^+(V_2) \rtimes \langle \rho \rangle \to Q_8$, $\rho^2 = 1$ forces $\tilde{\varphi}(\rho) \in \{\pm 1\} \le C_4$, so $\im(\tilde{\varphi}) \le C_4 \neq Q_8$.
+\end{proof}
+
+\FloatBarrier
+\section{Centralizer engine, minimal permutation degree, and orthogonal reflections}\label{sec:engines}
+
+Throughout Sections~\ref{sec:engines}, \ref{sec:minimality}, and~\ref{sec:obstructions}, we work with the perfect commutator subgroup $K_{g, b} = [\Mod^+(V_g, b), \Mod^+(V_g, b)]$ ($g \ge 3$, $b \in \{0, 1\}$).
+
+\begin{lemma}[Lantern distinctness, commuting conjugates, and inductive centralizer]\label{lem:centralizer-engine}
+Let $g \ge 3$, $b \in \{0, 1\}$, and $\varphi : K_{g, b} \twoheadrightarrow Q$ be a surjection onto a finite non-abelian simple group $Q$ with $x_1 := \varphi(T_{D_1}) \neq 1$.
+\begin{enumerate}
+\item \emph{(Lantern distinctness)} For any pair $(D, D')$ of disjoint non-separating meridians in $V_g \setminus B_1$ with $V_g \setminus (D \cup D')$ connected, $\varphi(T_D) \neq \varphi(T_{D'})$.
+\item \emph{($3g - 3$ commuting conjugates)} $Q$ contains an abelian subgroup $A \le C_Q(x_1)$ containing at least $3g - 3$ pairwise distinct conjugates of $x_1$ (hence $|A| \ge 3g - 2$).
+\item \emph{(Non-abelian and non-dihedral centralizer)} $C_Q(x_1)$ is neither abelian nor dihedral ($D_{2m}$, $m \ge 3$). Consequently, for every $g \ge 3$ and prime power $q \ge 4$, $K_{g, b}$ admits no twist-nontrivial surjection onto $\PSL_2(q)$.
+\item \emph{(Self-closed inductive centralizer, $g \ge 4$)} For any prime-order element $y \in \langle x_1 \rangle \setminus \{1\}$ and for both proper subgroups $C \in \{C_Q(x_1),\, C_Q(y)\}$, the quotient $C/\langle y \rangle$ possesses a non-abelian finite simple composition factor $T$ such that some finite non-abelian simple quotient $S$ of $K_{g-1, 1}$ occurs as a section of $T$. In particular,
+\[
+|T| \;\ge\; |S|, \qquad |C| \;\ge\; \ord(y)\cdot |T| \;\ge\; 2|T| \;\ge\; 2|S|.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.92\textwidth]{fig3_pants_P4.pdf}
+\caption{The maximal pants decomposition $\cP_g$ of $3g - 3$ pairwise disjoint non-separating meridians on $S^2 \setminus \bigcup_{i=1}^g i^\pm$, illustrated at $g = 4$ ($9$ curves). Every pair $\{M, M'\} \subset \cP_g$ has connected complement $V_g \setminus (M \cup M')$, so Lemma~\ref{lem:centralizer-engine}(1) forces the $3g - 3$ commuting twists $\{\varphi(T_M) : M \in \cP_g\}$ to be pairwise distinct.}
+\label{fig:pants}
+\end{figure}
+
+\begin{proof}
+(1) Suppose $\varphi(T_D) = \varphi(T_{D'})$. By Lemma~\ref{lem:perfection}(1), every connected pair of disjoint non-separating meridians in $V_g \setminus B_1$ is $K_{g, b}$-conjugate to $(D, D')$. In the all-non-separating lantern~\eqref{eq:lantern}, every curve $u \in \{b', c, d, x, y, z\}$ is disjoint from $a = D_1$ with $V_g \setminus (a \cup u)$ connected (indeed, cutting along $a = \partial(1^+)$ severs handle $1$; for $u \in \{x, z, d\}$ the component of $S^2 \setminus u$ containing $1^+$ also contains $2^+$ or $3^+$ and connects via handle $2$ or $3$ to $\{2^-, 3^-\}$ outside $u$, while for $u \in \{b', c, y\}$ the disk bounded by $u$ encloses $2^+$ or $3^+$ and likewise connects via handle $2$ or $3$ to $\{2^-, 3^-\}$ outside $u$). Hence $\varphi(T_u) = x_1$ for all seven curves, forcing $x_1^4 = x_1^3$ and $x_1 = 1$, a contradiction.
+
+(2) On $S^2 = \partial B^3$ (with scars $1^\pm, \dots, g^\pm$ and $B_1$ in the outer region containing $1^-$), define the maximal pants decomposition $\cP_g$ of $3g - 3$ pairwise disjoint non-separating meridians (Figure~\ref{fig:pants}):
+\begin{align*}
+D_i &= \partial(i^+) \quad (1 \le i \le g), \qquad
+C_r^+ = \partial(1^+ \cup \dots \cup r^+) \quad (2 \le r \le g), \\
+C_s^- &= \partial(2^- \cup \dots \cup (s+1)^-) \quad (2 \le s \le g - 1).
+\end{align*}
+We verify directly that $V_g \setminus (M \cup M')$ is connected for every pair $\{M, M'\} \subset \cP_g$:
+\begin{itemize}
+\item $(D_i, D_j)$ ($i \neq j$): cutting $V_g$ along two handle meridians leaves a connected genus-$(g-2)$ handlebody.
+\item $(D_i, C_r^+)$ ($2 \le r \le g$): cutting $B^3$ along $C_r^+$ splits it into $B_{\mathrm{in}}$ (carrying $\{1^+, \dots, r^+\}$) and $B_{\mathrm{out}}$ (carrying $\{(r+1)^+, \dots, g^+, 1^-, \dots, g^-\}$). Since $r \ge 2$, some $j \in \{1, \dots, r\} \setminus \{i\}$ survives uncut and connects $B_{\mathrm{in}}$ to $B_{\mathrm{out}}$.
+\item $(D_i, C_s^-)$ ($2 \le s \le g - 1$): symmetrically, some $j \in \{2, \dots, s+1\} \setminus \{i\}$ connects the interior ball carrying $\{2^-, \dots, (s+1)^-\}$ to the exterior ball.
+\item $(C_r^+, C_{r'}^+)$ ($2 \le r < r' \le g$): cutting $B^3$ along both yields three $3$-balls carrying $\{1^+, \dots, r^+\}$, $\{(r+1)^+, \dots, r'^+\}$, and all minus scars; handles $1$ and $r'$ connect the first two balls to the third. Symmetrically $(C_s^-, C_{s'}^-)$ connects via handles $2$ and $s' + 1$.
+\item $(C_r^+, C_s^-)$ ($2 \le r \le g$, $2 \le s \le g - 1$): cutting $B^3$ yields three $3$-balls $U_1$ ($\{1^+, \dots, r^+\}$), $U_2$ ($\{2^-, \dots, (s+1)^-\}$), and $U_3$ (containing $1^-$); handle $1$ joins $U_1 \leftrightarrow U_3$ and handle $2$ joins $U_2 \leftrightarrow U_1$.
+\end{itemize}
+By~(1), $\{\varphi(T_M) : M \in \cP_g\}$ gives $3g - 3$ pairwise distinct commuting conjugates of $x_1$.
+
+(3) Decompose $V_g = V_1 \natural V_{g-1}$ with $D_1 \subset V_1$ and $B_1 \subset V_1 \setminus D_1$ (if $b = 1$), giving an embedding $\iota : K_{g-1, 1} \hookrightarrow C_{K_{g, b}}(T_{D_1})$. Inside handles $2, 3$ of $V_{g-1}$, let $\tau$ swap handles $2 \leftrightarrow 3$ and $\sigma_2$ be the $180^\circ$ flip of handle $2$ (preserving $D_2$); then $h := \iota(\sigma_2 \tau) \in K_{g, b} \cap C_{K_{g, b}}(T_{D_1})$ ($\det = (-1)(-1) = +1$) satisfies $h T_{D_2} h^{-1} = T_{D_3}$. If $C_Q(x_1)$ were abelian, $\varphi(h)$ would commute with $\varphi(T_{D_2})$, forcing $\varphi(T_{D_3}) = \varphi(T_{D_2})$, contradicting~(1).
+
+If $C_Q(x_1) \cong D_{2m}$ ($m \ge 3$), then $x_1 \in Z(D_{2m})$ forces $m$ to be even and $x_1$ to be the unique central involution of $D_{2m}$. By~(1), the four pairwise disjoint curves $D_1, D_2, D_3, \partial(1^+ \cup 2^+ \cup 3^+)$ map to four pairwise distinct mutually commuting involutions in $D_{2m}$, impossible because the centralizer of any non-central involution $z \in D_{2m}$ is $V_4 = \{1, x_1, z, x_1 z\}$, containing only three involutions. Since every non-identity centralizer in $\PSL_2(q)$ ($q \ge 4$) is abelian or dihedral, $\PSL_2(q)$ cannot occur.
+
+(4) For $g \ge 4$, $H := \varphi(\iota(K_{g-1, 1}))$ contains $\varphi(T_{D_2}) \neq 1$ and is a nontrivial perfect subgroup of $C_Q(x_1) \le C_Q(y) < Q$ ($C_Q(y) \neq Q$ as $Z(Q) = 1$). For either $C \in \{C_Q(x_1), C_Q(y)\}$, refine $1 \triangleleft \langle y \rangle \trianglelefteq C$ to a composition series $1 = G_0 \triangleleft G_1 = \langle y \rangle \triangleleft G_2 \triangleleft \dots \triangleleft G_r = C$, and choose $i$ minimal with $H \le G_i$. Because $H$ is nontrivial and perfect while $G_1 = \langle y \rangle$ is abelian, $i \ge 2$ and $H \not\le G_{i-1}$. Hence $H/(H \cap G_{i-1}) \cong H G_{i-1}/G_{i-1} \le G_i/G_{i-1} =: T$ is a nontrivial perfect subgroup of the composition factor $T$ of $C/\langle y \rangle$. Therefore $T$ is non-abelian finite simple, and a maximal proper normal subgroup of $H/(H \cap G_{i-1})$ gives a finite non-abelian simple quotient $S$ of $K_{g-1, 1}$ occurring as a section of $T$, yielding $|T| \ge |S|$ and $|C| = \ord(y)\cdot |C/\langle y \rangle| \ge \ord(y)\cdot |T| \ge 2|T| \ge 2|S|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:perm-deg}]
+(1) \emph{Base case $g = 3$ ($M_b(3) = 7$).} Suppose $\varphi : K_{3, b} \to \Sym(\Omega)$ is nontrivial with $|\Omega| \le 6$. Because $K_{3, b}$ is perfect, $P := \varphi(K_{3, b})$ is a nontrivial perfect subgroup of $A_6$. Since $A_6$ is simple of order $360 > |S_5|$, every proper subgroup $H < A_6$ has index at least $6$, so $|H| \le 60$; as every group of order $< 60$ is soluble and the unique non-soluble group of order $60$ is $A_5$, $P$ is itself simple, isomorphic to $A_5 \cong \PSL_2(5)$ or $A_6 \cong \PSL_2(9)$. By Lemma~\ref{lem:centralizer-engine}(3), $\varphi(T_{D_1}) = 1$, so $\varphi$ factors through $K_{3, b}/\Tw(V_3, b) \cong \SAut(F_3)$ (or $\SOut(F_3)$), contradicting Baumeister--Kielak--Pierro~\cite[Lemma~3.1, Theorem~1.2]{BKP2019} ($k(3) = 7 > 6$). Thus $M_b(3) \ge 7$, and equality holds via $K_{3, b} \twoheadrightarrow \PSL_3(2) \hookrightarrow A_7$.
+
+(2) \emph{Twist-nontrivial doubling ($g \ge 4$).} Let $\varphi : K_{g, b} \to \Sym(\Omega)$ satisfy $x_1 := \varphi(T_{D_1}) \neq 1$, and put $s := |\supp(x_1)| \ge 2$. We first show $\supp(x_1) \cap \supp(x_2) \neq \emptyset$. Otherwise, by Lemma~\ref{lem:perfection}(1), the four pairwise disjoint boundary curves $a, b', c, d$ of the $7$-meridian lantern~\eqref{eq:lantern} have pairwise disjoint supports of size $s$, giving $|\supp(x_a x_{b'} x_c x_d)| = 4s$, whereas $|\supp(x_x x_y x_z)| \le |\supp(x_x)| + |\supp(x_y)| + |\supp(x_z)| = 3s < 4s$, contradicting $x_a x_{b'} x_c x_d = x_x x_y x_z$.
+
+Next, $\iota(K_{g-1, 1})$ commutes with $x_1$, so it preserves each cycle-length stratum $\Sigma_\ell := \{\omega \in \supp(x_1) : \text{the } x_1\text{-cycle of } \omega \text{ has length } \ell\}$ ($\ell \ge 2$) and acts on the set $\cO_\ell$ of $x_1$-cycles of length $\ell$ ($|\Sigma_\ell| = \ell |\cO_\ell|$). If $K_{g-1, 1}$ acted trivially on $\cO_\ell$ for every $\ell \ge 2$, then $\varphi(\iota(K_{g-1, 1}))|_{\supp(x_1)}$ would preserve every individual $x_1$-cycle $C$ while commuting with $x_1|_C$, embedding in the abelian group $\prod_{\ell \ge 2,\, C \in \cO_\ell} \ZZ/\ell\ZZ$. Since $K_{g-1, 1}$ is perfect ($g - 1 \ge 3$), this forces $\varphi(\iota(K_{g-1, 1}))|_{\supp(x_1)} = \{\id\}$, contradicting $x_2 \in \varphi(\iota(K_{g-1, 1}))$ and $\supp(x_1) \cap \supp(x_2) \neq \emptyset$. Therefore $K_{g-1, 1}$ acts nontrivially on $\cO_\ell$ for some $\ell \ge 2$, giving $|\cO_\ell| \ge M_1(g - 1)$ and hence $|\Omega| \ge |\Sigma_\ell| = \ell |\cO_\ell| \ge 2 M_1(g - 1)$.
+
+In particular, at $g = 4$, any twist-nontrivial action satisfies $|\Omega| \ge 2 M_1(3) = 14$, while any twist-trivial action factors through $\SAut(F_4)$ and satisfies $|\Omega| \ge k(4) = 8$~\cite[Lemma~3.5, Theorem~1.2]{BKP2019}. Equality $M_b(4) = 8$ is achieved by $K_{4, b} \twoheadrightarrow \PSL_4(2) \cong A_8$.
+
+(3) \emph{Comparison with $b(g)$ and exponential growth.} For any twist-trivial action of $K_{g, b}$, $\varphi$ factors through $\SAut(F_g)$, where Baumeister--Kielak--Pierro~\cite[Theorem~1.2, Section~3]{BKP2019} establish $k(3) \ge 7$, $k(4) \ge 8$, $k(5) \ge 12$, $k(6) \ge 14$, $k(7) \ge \binom{7}{2} = 21$, $k(8) \ge \binom{8}{2} = 28$, and for all $g \ge 10$ (taking $r = 2 \le \frac{g}{2} - 3$ in~\cite[Theorem~1.2]{BKP2019}, where $p(g) \in \{0, 1\}$ denotes the parity indicator $p(g) = 0$ for odd $g$ and $p(g) = 1$ for even $g$, noting $2^{g - 2 - p(g)} \ge 2^{g - 3} > \binom{g}{2}$ for $g \ge 8$) $k(g) \ge \binom{g}{2}$. At $g = 9$, since every transvection $R_{ij}, L_{ij}$ is conjugate in $\SAut(F_9)$ to $R_{12}^{\pm 1} \in \SAut(F_8)$ and $U_{ij}^2 = \sigma_i \sigma_j$ is built from transvections (Lemma~\ref{lem:perfection}(4)), we have $\SAut(F_9) = \langle\!\langle R_{12} \rangle\!\rangle_{\SAut(F_9)}$, forcing any nontrivial action of $\SAut(F_9)$ to restrict nontrivially to $\SAut(F_8)$ and giving $k(9) \ge k(8) \ge 28$.
+
+For every $g \ge 4$, direct verification gives $2 b(g - 1) > b(g)$: $14 > 8$, $16 > 12$, $24 > 14$, $28 > 21$, $42 > 28$, $56 > 28$, $56 > 45 = \binom{10}{2}$, and $2\binom{g-1}{2} = (g-1)(g-2) > \binom{g}{2}$ for all $g \ge 11$. Induction on $g \ge 4$ yields $M_b(g) \ge M_1(g) \ge \min(k(g), 2 M_1(g - 1)) \ge b(g)$.
+
+For the exponential bound $M_b(g) \ge 2^{\lfloor (g - 1)/2 \rfloor}$: for $3 \le g \le 14$, direct checking confirms $b(g) \ge 2^{\lfloor (g - 1)/2 \rfloor}$ ($7 \ge 2$, $8 \ge 2$, $12 \ge 4$, $14 \ge 4$, $21 \ge 8$, $28 \ge 8$, $28 \ge 16$, $45 \ge 16$, $55 \ge 32$, $66 \ge 32$, $78 \ge 64$, $91 \ge 64$). For $g \ge 15$, taking $r = \lfloor g/2 \rfloor - 3 \ge 4$ in~\cite[Theorem~1.2]{BKP2019} gives $g - r - p(g) \ge \lceil g/2 \rceil + 2 > \lfloor (g - 1)/2 \rfloor$ and $\binom{g}{r} \ge 2^{\lfloor (g - 1)/2 \rfloor}$ (at $g = 15$, $\binom{15}{4} = 1{,}365 > 128$, and at $g = 16$, $\binom{16}{5} = 4{,}368 > 128$; stepping $g \mapsto g + 2$, $r \mapsto r + 1$ multiplies $\binom{g}{r}$ by $\frac{(g+2)(g+1)}{(r+1)(g+1-r)} \ge \frac{4(g+1)}{g+2} > 3 > 2$ by AM--GM), while $2 \cdot 2^{\lfloor (g - 2)/2 \rfloor} \ge 2^{\lfloor (g - 1)/2 \rfloor}$ preserves the bound in the twist-nontrivial case.
+\end{proof}
+
+\begin{remark}\label{rem:perm-sharp}
+In~\cite[Corollary~3.16]{BKP2019}, one also has $k(9) \ge \binom{9}{2} = 36$, upgrading $b(9) = 36$. Moreover, Spector~\cite[Theorem~3.10, Corollary~3.12]{Spector2021} proved $k(g) \ge 18$ for all $g \ge 5$, which combined with Theorem~\ref{thm:perm-deg}(2) immediately gives $M_b(5) \ge \min(18, 2 M_1(4)) = 16$ and $M_b(6) \ge 18$.
+\end{remark}
+
+We record one further lantern obstruction that closes the sole reflection-centralizer exception in odd orthogonal groups in Section~\ref{sec:minimality}.
+
+\begin{lemma}[Lantern codimension-$1$ obstruction for odd orthogonal reflections]\label{lem:codim1-kill}
+Let $N \ge 8$, let $\FF$ be a field of odd characteristic, and let $\rho : K_{g, b} \to \SO_N(\FF)$ ($g \ge 3$) be a homomorphism. Then $x_1 := \rho(T_{D_1})$ cannot be an involution with $(+1)$-eigenspace of dimension $1$ and $(-1)$-eigenspace of dimension $N - 1$.
+\end{lemma}
+
+\begin{proof}
+Suppose $x_1$ has eigenvalues $(+1, (-1)^{N-1})$, and set $r_1 := -x_1 \in \mathrm{O}_N(\FF)$, so $\rk(r_1 - I) = 1$. Every $K_{g, b}$-conjugate $x_\bullet$ of $x_1$ likewise writes $x_\bullet = -r_\bullet$ with $\rk(r_\bullet - I) = 1$. Substituting into the $7$-meridian lantern relation~\eqref{eq:lantern} yields
+\[
+M := r_a r_{b'} r_c r_d \;=\; - r_x r_y r_z.
+\]
+By subadditivity of $\rk(A - I)$, we have $\rk(M - I) \le 4 \implies \dim\ker(M - I) \ge N - 4$ and $\rk(M + I) = \rk(r_x r_y r_z - I) \le 3 \implies \dim\ker(M + I) \ge N - 3$. Since $\charac(\FF) \neq 2$, $\ker(M - I) \cap \ker(M + I) = \{0\}$, forcing $(N - 4) + (N - 3) \le N$, i.e.\ $N \le 7$, contradicting $N \ge 8$.
+\end{proof}
+
+\section{Unique minimality of \texorpdfstring{$\PSL_{\lowercase{g}}(2)$}{PSL\_g(2)} for all \texorpdfstring{$g \ge 3$}{g >= 3}}\label{sec:minimality}
+
+By Corollary~\ref{cor:soluble-reduction}(3), Theorem~\ref{thm:part1}(1) reduces to the following statement for finite non-abelian simple quotients of $K_{g, b}$.
+
+\begin{theorem}\label{thm:main-minimality}
+For every $g \ge 3$ and $b \in \{0, 1\}$, let $\varphi : K_{g, b} \twoheadrightarrow Q$ be a surjection onto a finite non-abelian simple group $Q$ with $|Q| \le |\PSL_g(2)|$. Then $\varphi(T_{D_1}) = 1$, $Q \cong \PSL_g(2)$, and $\varphi$ factors through $\SAut(F_g) \twoheadrightarrow \PSL_g(2)$ (or $\SOut(F_g) \twoheadrightarrow \PSL_g(2)$) uniquely up to $\Aut(\PSL_g(2))$.
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on $g \ge 3$.
+
+In \textbf{Case~A} ($\varphi(T_{D_1}) = 1$), Lemma~\ref{lem:perfection}(3)--(4) implies that $\varphi$ kills $\Tw(V_g, b)$ and factors through $\SAut(F_g)$ (or $\SOut(F_g)$). By Baumeister--Kielak--Pierro~\cite[Theorem~1.1]{BKP2019}, $|Q| \ge |\PSL_g(2)|$, with equality if and only if $Q \cong \PSL_g(2)$ and the surjection is the natural reduction modulo $2$ up to $\Aut(\PSL_g(2))$.
+
+We show that \textbf{Case~B} ($\varphi(T_{D_1}) \neq 1$) is impossible whenever $|Q| \le |\PSL_g(2)|$.
+
+\subsection{Base cases \texorpdfstring{$g = 3$}{g = 3} and \texorpdfstring{$g = 4$}{g = 4}}
+\begin{itemize}
+\item \emph{$g = 3$ ($|\PSL_3(2)| = 168$):} The only finite non-abelian simple groups of order at most $168$ are $A_5 \cong \PSL_2(5)$ ($60$) and $\PSL_3(2) \cong \PSL_2(7)$ ($168$). Both are ruled out immediately by Lemma~\ref{lem:centralizer-engine}(3).
+\item \emph{$g = 4$ ($|\PSL_4(2)| = 20{,}160$):} By Lemma~\ref{lem:centralizer-engine}(4) and the $g = 3$ base case, any Case-B simple quotient $Q$ with $|Q| \le 20{,}160$ must contain a prime-order element $y$ such that $C_Q(y)/\langle y \rangle$ has a non-abelian simple composition factor $T$ containing a simple quotient $S$ of $K_{3, 1}$ as a section, forcing $|T| \ge |S| \ge |\PSL_3(2)| = 168$. Checking all $20$ finite non-abelian simple groups of order at most $20{,}160$~\cite{ATLAS}:
+\begin{itemize}
+\item All $14$ groups $\PSL_2(q)$ ($q \in \{4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31\}$, counting $A_5 = \PSL_2(4) = \PSL_2(5)$ and $A_6 = \PSL_2(9)$) are ruled out by Lemma~\ref{lem:centralizer-engine}(3).
+\item $A_7$ ($2{,}520$), $\PSL_3(3)$ ($5{,}616$), $\PSU_3(3)$ ($6{,}048$), $M_{11}$ ($7{,}920$), and $\PSL_3(4)$ ($20{,}160$) have exclusively soluble non-identity element centralizers (maximal centralizer orders $36$, $54$, $108$, $48$, and $64$, respectively).
+\item $A_8 \cong \PSL_4(2)$ ($20{,}160$): the sole non-soluble non-identity centralizer is $C_{A_8}((123)) \cong C_3 \times A_5$ (order $180$), whose only non-abelian simple composition factor is $T = A_5$ of order $60 < 168$.
+\end{itemize}
+Thus Case~B is empty for $g = 3$ and $g = 4$.
+\end{itemize}
+
+\subsection{Inductive step (\texorpdfstring{$g \ge 5$}{g >= 5}) and elementary order envelopes}
+Assume Theorem~\ref{thm:main-minimality} holds for $g - 1 \ge 4$, and suppose $\varphi : K_{g, b} \twoheadrightarrow Q$ is a Case-B surjection with $|Q| \le |\PSL_g(2)|$. By Lemma~\ref{lem:centralizer-engine}(4) and the inductive hypothesis at $g - 1$, for any prime-order element $y \in \langle x_1 \rangle \setminus \{1\}$ and for both $C \in \{C_Q(x_1),\, C_Q(y)\}$, the quotient $C/\langle y \rangle$ possesses a non-abelian simple composition factor $T$ with $|T| \ge |\PSL_{g-1}(2)|$, yielding
+\begin{equation}\label{eq:inductive-bound}
+|T| \ge |\PSL_{g-1}(2)|, \quad |C| \ge \ord(y)\cdot |T| \ge 2|\PSL_{g-1}(2)|, \quad \frac{|Q|}{|T|} \le 2^{g-1}(2^g - 1) < 2^{2g - 1}.
+\end{equation}
+
+We record two elementary order envelopes valid for all $k \ge 2$ and $r \ge 2$ (with $\PSU_2(r) := \PSL_2(r)$). Because $\frac{1}{2} < 0.5775 < \prod_{j=2}^\infty (1 - 2^{-j}) \le \prod_{j=2}^k (1 - r^{-j}) \le 1 - r^{-2}$ (strictly $< 1 - r^{-2}$ for $k \ge 3$),
+\begin{equation}\label{eq:psl-env}
+\frac{r^{k^2 - 1}}{2\gcd(k, r - 1)} < |\PSL_k(r)| < r^{k^2 - 1}, \qquad 2^{k^2 - 2} < |\PSL_k(2)| \le \frac{3}{4}\cdot 2^{k^2 - 1} \;\; (\text{strict for } k \ge 3).
+\end{equation}
+For unitary groups, pairing $(1 - r^{-2t})(1 + r^{-2t-1}) = 1 - r^{-2t}(1 - r^{-1} + r^{-2t-1}) < 1$ (and multiplying by $1 - r^{-k} < 1$ for even $k$) yields $\frac{1}{2} < \prod_{t=1}^\infty (1 - 4^{-t}) < \prod_{j=2}^k (1 - (-1)^j r^{-j}) < 1$, whence
+\begin{equation}\label{eq:psu-env}
+\frac{r^{k^2 - 1}}{2\gcd(k, r + 1)} \;<\; |\PSU_k(r)| \;<\; r^{k^2 - 1} \qquad (\forall k \ge 2,\; \forall r \ge 2).
+\end{equation}
+
+Following the Classification of Finite Simple Groups (CFSG; see~\cite{ATLAS,GLS3,Wilson2009}), we eliminate the four non-abelian families in turn: alternating groups, the $26$ sporadic groups, classical groups of Lie type, and the $10$ exceptional families of Lie type.
+
+\subsection{Alternating groups \texorpdfstring{$Q = A_m$ ($m \ge 5$)}{Q = A\_m (m >= 5)}}
+By Theorem~\ref{thm:perm-deg}(2)--(3), $m \ge 2 M_1(g - 1) \ge 2 b(g - 1)$. Directly:
+\begin{itemize}
+\item $g = 5$: $m \ge 2 b(4) = 16$, and $|A_{16}| = 16!/2 > 10^{13} \gg 9{,}999{,}360 = |\PSL_5(2)|$.
+\item $g = 6$: $m \ge 2 b(5) = 24$, and $|A_{24}| = 24!/2 > 3 \times 10^{23} \gg 2.016 \times 10^{10} = |\PSL_6(2)|$.
+\item $g = 7$: $m \ge 2 b(6) = 28$, and $|A_{28}| > |A_{21}| = 21!/2 > 2.5 \times 10^{19} \gg 1.638 \times 10^{14} = |\PSL_7(2)|$.
+\item $g \ge 8$: $m \ge 2 b(g - 1) > \binom{g}{2}$ for every $g \ge 8$ ($42 > 28$, $56 > 36$, $56 > 45$, and $2\binom{g-1}{2} = (g-1)(g-2) > \binom{g}{2}$ for $g \ge 11$). Inductively $|A_{\binom{g}{2}}| > |\PSL_g(2)|$ for all $g \ge 7$, since for $g \ge 7$,
+\[
+\frac{|A_{\binom{g+1}{2}}|}{|A_{\binom{g}{2}}|} \;=\; \prod_{j = \binom{g}{2} + 1}^{\binom{g+1}{2}} j \;>\; \binom{g}{2}^g \;\ge\; 21^g \;>\; 2^{4g} \;>\; 2^{2g+1} \;>\; \frac{|\PSL_{g+1}(2)|}{|\PSL_g(2)|}.
+\]
+\end{itemize}
+Hence $|A_m| > |\PSL_g(2)|$ for all $g \ge 5$.
+
+\subsection{The \texorpdfstring{$26$}{26} sporadic simple groups}\label{subsec:sporadic}
+For each sporadic simple group $Q$, set $g_0(Q) := \min\{g \ge 4 : |Q| \le |\PSL_g(2)|\}$. Since $g \ge g_0(Q)$,~\eqref{eq:inductive-bound} requires $\max_{y \neq 1} |C_Q(y)| \ge 2|\PSL_{g_0(Q) - 1}(2)|$ over all prime-order elements $y \in Q$. Comparing against the ATLAS~\cite{ATLAS} centralizer orders---recorded completely in Table~\ref{tab:sporadics} of Appendix~\ref{app:cfsg}---shows that every single sporadic group fails strictly by a margin of at least $2.19\times$ ($Fi_{22}$) and $2.54\times$ ($Fi_{23}$), and for $M_{23}, HN$, and $Fi_{24}'$ even $|Q|$ itself is strictly smaller than $2|\PSL_{g_0(Q) - 1}(2)|$. Thus no sporadic simple group can occur.
+
+\subsection{Classical simple groups of Lie type (\texorpdfstring{$g \ge 5$}{g >= 5})}
+Write $Q = \overline{G}/Z(\overline{G})$ where $\overline{G} \in \{\SL_m(q),\allowbreak \SU_m(q),\allowbreak \Sp_{2m}(q),\allowbreak \Omega_{2m+1}(q),\allowbreak \Omega_{2m}^\pm(q)\}$ over $\FF_q$ ($q = p^f$, $\alpha := \log_2 q \ge 1$). Let $y \in Q \setminus \{1\}$ have prime order $r$, and choose a lift $\tilde{y} \in \overline{G} \setminus Z(\overline{G})$ with $\tilde{y}^r \in Z(\overline{G})$.
+
+\emph{Linear-lift reduction.} Let $\widehat{C} := \{h \in \overline{G} : h\tilde{y}h^{-1} \in \tilde{y} Z(\overline{G})\}$ be the preimage of $C_Q(y)$ in $\overline{G}$. The map $h \mapsto [h, \tilde{y}]$ is a homomorphism $\widehat{C} \to Z(\overline{G})$ with abelian image and kernel $C_{\overline{G}}(\tilde{y})$. Hence every non-abelian simple composition factor $T$ of $C_Q(y)/\langle y \rangle$ is a composition factor of the linear centralizer $C_{\overline{G}}(\tilde{y})$. Because $|Z(\overline{G})|$ is coprime to $p$ in every classical group, the Jordan decomposition $\tilde{y} = \tilde{y}_s \tilde{y}_u$ allows us to replace $\tilde{y}$ by $\tilde{y}_s^{-1}\tilde{y}$ (pure unipotent of order $p$) when $r = p$, while $\tilde{y}$ is pure semisimple when $r \neq p$. We now bound $T$ across all five classical families.
+
+\smallskip\noindent
+\textbf{1. Linear groups $Q = \PSL_m(q)$ ($m \ge 2$, $\overline{G} = \SL_m(q)$).}
+The case $m = 2$ is ruled out by Lemma~\ref{lem:centralizer-engine}(3), so take $m \ge 3$.
+\begin{itemize}
+\item \emph{Unipotent ($\tilde{y} \neq I$):} If $\tilde{y}$ has Jordan blocks of size $i$ with multiplicity $r_i$ ($\sum i r_i = m$, some $r_{i_0} \ge 1$ with $i_0 \ge 2$, so $r_i \le m - 2$), then by Liebeck--Seitz~\cite[Theorem~3.1(i)]{LiebeckSeitz2012}, $C_{\GL_m(q)}(\tilde{y})/R_u \cong \prod_{i \ge 1} \GL_{r_i}(q)$ with $R_u$ a soluble $p$-group. Thus every non-abelian simple factor $T$ is $\PSL_{r_i}(q)$ with $r_i \le m - 2$.
+\item \emph{Semisimple ($\tilde{y} \notin Z(\SL_m(q))$):} Decomposing $\FF_q^m$ into $\langle \tilde{y} \rangle$-isotypic components~\cite{Carter1985,GLS3} gives $C_{\GL_m(q)}(\tilde{y}) \cong \prod_\nu \GL_{k_\nu}(q^{d_\nu})$ ($\sum d_\nu k_\nu = m$). Every non-abelian simple factor $T$ is $\PSL_k(q^d)$ ($k \ge 2$) with either (a) $d = 1$ and $k \le m - 1$ (and $k \le m - 2$ when $q = 2$, since $\FF_2^\times = \{1\}$ admits only one linear factor $t - 1$), or (b) $d \ge 2$ and $dk \le m$ (forcing $m \ge 4$).
+\end{itemize}
+For \emph{$q = 2$}, $|Q| \le |\PSL_g(2)| \implies m \le g$. If $m \le 4$, then $|T| < |Q| \le |\PSL_4(2)| \le |\PSL_{g-1}(2)|$, contradicting~\eqref{eq:inductive-bound}. For $m \ge 5$, unipotent and (a) give $|T| \le |\PSL_{m-2}(2)| < |\PSL_{m-1}(2)| \le |\PSL_{g-1}(2)|$, while (b) gives by~\eqref{eq:psl-env}
+\[
+|T| = |\PSL_k(2^d)| < 2^{d k^2 - d} \le 2^{m^2/d - d} \le 2^{m^2/2 - 2} < 2^{(m-1)^2 - 2} < |\PSL_{m-1}(2)| \le |\PSL_{g-1}(2)|,
+\]
+since $(m-1)^2 - m^2/2 = (m^2 - 4m + 2)/2 > 0$ for $m \ge 4$.
+
+For \emph{$q \ge 3$} ($\alpha \ge \log_2 3 \approx 1.585$), we first check $|T| \le |\PSL_{m-1}(q)|$ in all cases, including~(b): at $m = 4$ ($d = k = 2$), $|\PSL_2(q^2)| < q^6 < \frac{1}{4}q^8 < |\PSL_3(q)|$ (since $\frac{1}{3}(8/9)(26/27) > \frac{1}{4}$ and $q^2 \ge 9 > 4$); at $m \ge 5$,~\eqref{eq:psl-env} yields $|\PSL_k(q^d)| < q^{m^2/2 - 2} < q^{(m-1)^2 - 3} < \frac{q^{(m-1)^2 - 1}}{2(q-1)} < |\PSL_{m-1}(q)|$. Now
+\[
+\frac{|Q|}{|\PSL_{m-1}(q)|} = \frac{\gcd(m-1, q-1)}{\gcd(m, q-1)} q^{m-1}(q^m - 1) \ge \frac{q^{m-1}(q^m - 1)}{q - 1} > q^{2m - 2}.
+\]
+By~\eqref{eq:inductive-bound}, $q^{2m-2} < 2^{2g-1} \implies \alpha(m - 1) < g - \frac{1}{2}$, while~\eqref{eq:psl-env} and~\eqref{eq:inductive-bound} give $\alpha((m - 1)^2 - 1) > \log_2|T| > (g - 1)^2 - 2$. Substituting $m - 1 < (g - 1/2)/\alpha$ yields $\frac{(g - 1/2)^2}{\alpha} - \alpha > (g - 1)^2 - 2$, which fails for all $\alpha \ge \log_2 3$ and $g \ge 4$ (at $g = 4$: $6.14 < 7$, and the $g$-derivative $2(g-1) - 2(g-1/2)/\alpha$ is positive).
+
+\smallskip\noindent
+\textbf{2. Unitary groups $Q = \PSU_m(q)$ ($m \ge 3$, $(m, q) \neq (3, 2)$, $\overline{G} = \SU_m(q)$).}
+\begin{itemize}
+\item \emph{Unipotent ($\tilde{y} \neq I$):} By~\cite[Theorem~3.1(i)]{LiebeckSeitz2012}, $C_{\GU_m(q)}(\tilde{y})/R_u \cong \prod_{i \ge 1} \GU_{r_i}(q)$ with $r_i \le m - 2$, so $|T| \le |\PSU_{m-2}(q)|$.
+\item \emph{Semisimple ($\tilde{y} \notin Z(\SU_m(q))$):} By~\cite{Carter1985,GLS3}, $C_{\GU_m(q)}(\tilde{y}) \cong \prod_\nu \GU_{k_\nu}(q^{d_\nu}) \times \prod_\mu \GL_{\ell_\mu}(q^{2e_\mu})$ ($d_\nu$ odd, $\sum d_\nu k_\nu + \sum 2e_\mu \ell_\mu = m$). Hence $T$ is: (a) $\PSU_k(q)$ with $k \le m - 1$---and when $q = 2$, $3 \mid m$, necessarily $k \le m - 2$: if $r \neq 3$, adjusting $\tilde{y}$ by a cube root of unity gives $\tilde{y}^r = I$, and since $|\FF_4^\times| = 3$ every non-$1$ eigenvalue has degree $\ge 2$ over $\FF_4$, bounding the $1$-eigenspace by $m - 2$; if $r = 3$, any order-$3$ lift with an $(m-1)$-dimensional eigenspace is $\diag(\omega^{-(m-1)}, \omega, \dots, \omega) = \omega I_m \in Z(\SU_m(2))$ since $3 \mid m$, while any lift with $\tilde{y}^3 = \omega I_m$ has all irreducible factors over $\FF_4$ of degree $3$, landing in~(b) with $d = 3$; (b) $\PSU_k(q^d)$ ($d \ge 3$ odd, $k \ge 2$, $dk \le m$, forcing $m \ge 6$), with $|T| < q^{m^2/3 - 3}$ by~\eqref{eq:psu-env}; or (c) $\PSL_k(q^{2e})$ ($e \ge 1$, $k \ge 2$, $2ek \le m$, forcing $m \ge 4$), with $|T| < q^{m^2/2 - 2}$ by~\eqref{eq:psl-env}.
+\end{itemize}
+For \emph{$q = 2$, $3 \nmid m$} ($m \ge 4$): $|\PSU_m(2)| > |\PSL_m(2)|$ (every even-$j$ factor agrees and every odd-$j$ ratio $(2^j+1)/(2^j-1) > 1$), so $|Q| \le |\PSL_g(2)| \implies m \le g - 1$, giving $|T| < 2^{(m-1)^2 - 1} \le 2^{(g-2)^2 - 1} < 2^{(g-1)^2 - 2} < |\PSL_{g-1}(2)|$.
+For \emph{$q = 2$, $3 \mid m$} ($m \ge 6$): $|\PSU_m(2)| > \frac{1}{3}|\PSL_m(2)| > |\PSL_{m-1}(2)| \implies m \le g$. Unipotent and (a) give $|T| \le |\PSU_{m-2}(2)| < 2^{(m-2)^2 - 1} < |\PSL_{m-1}(2)|$; (b) and (c) give $|T| < 2^{m^2/2 - 2} < 2^{(m-1)^2 - 2} < |\PSL_{m-1}(2)|$ (at $m = 6, d = 3, k = 2$: $|\PSU_2(8)| = 504 < 512 < |\PSL_5(2)|$).
+
+For \emph{$q \ge 3$}: $|T| \le |\PSU_{m-1}(q)|$ holds in all cases (at $m = 4$, $|\PSL_2(q^2)| < q^6 < \frac{1}{4}q^8 < |\PSU_3(q)|$; at $m \ge 5$, $|\PSU_{m-1}(q)| > \frac{q^{(m-1)^2 - 1}}{2(q+1)} \ge \frac{3}{8}q^{(m-1)^2 - 2} > q^{(m-1)^2 - 3} \ge q^{m^2/2 - 2}$). At $g = 5$ ($|\PSL_5(2)| = 9{,}999{,}360$), the complete list of $\PSU_m(q)$ ($q \ge 3$) of order $\le 9{,}999{,}360$ is $\PSU_3(3)$ ($6{,}048$), $\PSU_3(4)$ ($62{,}400$), $\PSU_3(5)$ ($126{,}000$), $\PSU_3(7)$ ($5{,}663{,}616$), $\PSU_3(8)$ ($5{,}515{,}776$), and $\PSU_4(3)$ ($3{,}265{,}920$), whose largest centralizer simple factors have orders at most $6{,}048 < 20{,}160 = |\PSL_4(2)|$. For $g \ge 6$, $|Q|/|\PSU_{m-1}(q)| \ge \frac{q^{m-1}(q^m - 1)}{q + 1} > \frac{1}{2}q^{2m-2}$ gives $\alpha(m - 1) < g$ by~\eqref{eq:inductive-bound}, while~\eqref{eq:psu-env} gives $\alpha((m - 1)^2 - 1) > (g - 1)^2 - 2$, forcing $\frac{g^2}{\alpha} - \alpha > (g - 1)^2 - 2$, which fails for all $\alpha \ge \log_2 3$ and $g \ge 6$ (at $g = 6$: $21.13 < 23$, derivative positive).
+
+\smallskip\noindent
+\textbf{3. Symplectic groups $Q = \PSp_{2m}(q)$ ($m \ge 2$, $(m, q) \neq (2, 2)$, $\overline{G} = \Sp_{2m}(q)$).}
+For unipotent $\tilde{y} \neq I$: when $q$ is odd,~\cite[Theorem~3.1(ii)]{LiebeckSeitz2012} gives $C_{\Sp_{2m}(q)}(\tilde{y})/R_u \cong \prod_{i\text{ odd}} \Sp_{r_i}(q) \times \prod_{i\text{ even}} \mathrm{O}_{r_i}^{\varepsilon_i}(q)$ with $r_1 \le 2m - 2$ even, $r_i \le 2m/3$ ($i \ge 3$ odd), and $r_i \le m$ ($i \ge 2$ even); when $q$ is even, $\tilde{y}$ is an involution of Aschbacher--Seitz type $b_1, a_\ell, b_\ell, c_\ell$~\cite[\S\S7--8]{AschbacherSeitz1976}, \cite[Theorem~6.1]{LiebeckSeitz2012}, whose reductive quotients are $\Sp_{2m-2}(q)$ or products of $\Sp_{\le \ell}(q)$ and $\Sp_{2m-2\ell}(q)$. For semisimple $\tilde{y} \neq \pm I$,~\cite{Carter1985,GLS3} gives $C_{\Sp_{2m}(q)}(\tilde{y}) \cong \Sp_{2a}(q) \times \Sp_{2b}(q) \times \prod \GU_{k_\nu}(q^{d_\nu}) \times \prod \GL_{\ell_\mu}(q^{e_\mu})$ with $a, b \le m - 1$ and $d_\nu k_\nu, e_\mu \ell_\mu \le m$.
+\begin{itemize}
+\item At $m = 2$, every factor $T$ satisfies $T \cong \PSL_2(q)$ ($|T| < q^3$), whereas $|Q| > \frac{1}{4}q^{10} > \frac{1}{4}|T|^{10/3} \ge \frac{1}{4}|\PSL_{g-1}(2)|^{10/3} > |\PSL_g(2)|$ for all $g \ge 4$.
+\item At $m = 3, q = 2$, $|\PSp_6(2)| = 1{,}451{,}520$ ($g \ge 5$, $|\PSL_{g-1}(2)| \ge 20{,}160$), while every non-abelian simple factor $T \in \{\PSL_3(2), A_6\}$ has $|T| \le 360$.
+\item At $m \ge 3$, $(m, q) \neq (3, 2)$, every orthogonal factor $\POmega_{r_i}^\pm(q)$ ($r_i \le m$) and field-extension factor $\PSL_k(q^d), \PSU_k(q^d)$ ($dk \le m$) has order $< q^{m^2 - 1} < \frac{1}{4}q^{2(m-1)^2 + (m-1)} < |\PSp_{2m-2}(q)|$ (at $m = 3, q \ge 3$: $|\PSp_4(q)| > 0.43\,q^{10} > q^8$; at $m \ge 4$: $2(m-1)^2 + m - 1 - (m^2 - 1) = (m-1)(m-2) \ge 6$ and $\frac{1}{4}q^6 \ge 16$). Thus $|T| \le |\PSp_{2m-2}(q)| < q^{2(m-1)^2 + (m-1)}$. At $g = 5$, only $\PSp_6(2)$ lies below $|\PSL_5(2)|$. For $g \ge 6$, $|Q|/|\PSp_{2m-2}(q)| = q^{2m-1}(q^{2m} - 1) > \frac{3}{4}q^{4m-1}$ gives $\alpha(4m - 1) < 2g - 0.58 \implies m - 1 < \frac{g}{2\alpha}$ by~\eqref{eq:inductive-bound}, whence $\log_2|T| < \frac{g^2}{2\alpha} + \frac{g}{2} \le \frac{g^2 + g}{2} < (g - 1)^2 - 2 < \log_2|\PSL_{g-1}(2)|$ for all $g \ge 6$.
+\end{itemize}
+
+\smallskip\noindent
+\textbf{4. Odd orthogonal groups $Q = \POmega_{2m+1}(q) = \Omega_{2m+1}(q)$ ($m \ge 3$, $q \ge 3$ odd).}
+For unipotent $\tilde{y} \neq I$,~\cite[Theorem~3.1(ii)]{LiebeckSeitz2012} gives $C_{\mathrm{O}_{2m+1}(q)}(\tilde{y})/R_u \cong \prod_{i\text{ odd}} \mathrm{O}_{r_i}^{\varepsilon_i}(q) \times \prod_{i\text{ even}} \Sp_{r_i}(q)$ ($r_i$ even for even $i$), so every simple factor satisfies $|T| < |\POmega_{2m-1}(q)|$. For semisimple $\tilde{y} \neq I$, $C_{\mathrm{O}_{2m+1}(q)}(\tilde{y}) \cong \mathrm{O}_a(q) \times \mathrm{O}_b^\pm(q) \times \prod \GU_{k_\nu}(q^{d_\nu}) \times \prod \GL_{\ell_\mu}(q^{e_\mu})$ ($a$ odd, $b$ even, $a + b \le 2m + 1$, $d_\nu k_\nu, e_\mu \ell_\mu \le m$). Since $|\POmega_{2m-1}(q)| = |\PSp_{2m-2}(q)|$, part~(3) shows every factor has order $\le |\POmega_{2m-1}(q)|$ \emph{except} when $a = 1$, $b = 2m$ (an involution of type $(+1, (-1)^{2m})$ with $T = \POmega_{2m}^\pm(q)$).
+\begin{itemize}
+\item \emph{$m = 3$:} At $q = 3$, $|\POmega_7(3)| \approx 4.585 \times 10^9$ forces $g \ge 6$, while $|T| \le |\PSL_4(3)| = 6{,}065{,}280 < 9{,}999{,}360 = |\PSL_5(2)|$. For $q \ge 5$, $|\POmega_7(q)| = \frac{1}{2}q^{21}\allowbreak(1 - q^{-2})\allowbreak(1 - q^{-4})\allowbreak(1 - q^{-6}) > 0.479\,q^{21} > \frac{1}{3}q^{21}$ (forcing $g \ge 8$ since $|\POmega_7(5)| \approx 2.285 \times 10^{14}$ exceeds $|\PSL_7(2)|$), while $|T| \le \max(|\PSL_4(q)|,\allowbreak |\PSU_4(q)|) < q^{15}$. Hence $21\alpha < g^2 + 0.17$ and $15\alpha > (g - 1)^2 - 2$, contradicting $\frac{5}{7}(g^2 + 0.17) < (g - 1)^2 - 2$ for all $g \ge 8$ (at $g = 8$: $45.84 < 47$).
+\item \emph{$m \ge 4$ ($N = 2m + 1 \ge 9$):} Apply Lemma~\ref{lem:centralizer-engine}(4) to $C = C_Q(x_1)$ inside the faithful representation $\Omega_{2m+1}(q) \hookrightarrow \SO_{2m+1}(q)$. Suppose $y = x_1^k \in \langle x_1 \rangle \setminus \{1\}$ is an involution of type $(+1, (-1)^{2m})$ with eigenspaces $L_1, L_1^\perp$. Because $x_1$ commutes with $y$, $x_1$ preserves $L_1$ and $L_1^\perp$. If $x_1|_{L_1^\perp} = -I_{2m}$, then $\det(x_1) = 1 \implies x_1|_{L_1} = +1 \implies x_1 = y$, which is ruled out by Lemma~\ref{lem:codim1-kill}. If $x_1|_{L_1^\perp} = -u$ with $u \neq I_{2m}$ unipotent, then $C_Q(x_1) \le \{\pm 1\} \times C_{\mathrm{O}_{2m}^\pm(q)}(u)$ is a proper unipotent centralizer in $\mathrm{O}_{2m}^\pm(q)$. Otherwise, the semisimple part $s$ of $x_1|_{L_1^\perp}$ lies in $\mathrm{O}_{2m}^\pm(q) \setminus \{\pm I_{2m}\}$ and satisfies $s^k = -I_{2m}$, so $+1$ is not an eigenvalue of $s$; since eigenvalues $\lambda \neq \pm 1$ of an orthogonal transformation occur in reciprocal pairs $\{\lambda, \lambda^{-1}\}$, the $(-1)$-eigenspace of $s$ has even dimension $\le 2m - 2$ (neither a reflection nor a scalar), and $C_Q(x_1) \le \{\pm 1\} \times C_{\mathrm{O}_{2m}^\pm(q)}(s)$ is a proper non-reflection semisimple centralizer in $\mathrm{O}_{2m}^\pm(q)$. In either case, every non-abelian simple composition factor $T$ of $C_Q(x_1)/\langle y \rangle$ satisfies $|T| \le |\POmega_{2m-1}(q)| = |\PSp_{2m-2}(q)|$. Since $|\POmega_{2m+1}(q)| = |\PSp_{2m}(q)|$, part~(3) eliminates all $m \ge 4$, $q \ge 3$ odd.
+\end{itemize}
+
+\smallskip\noindent
+\textbf{5. Even orthogonal groups $Q = \POmega_{2m}^\pm(q)$ ($m \ge 4$, $q \ge 2$, $\overline{G} = \Omega_{2m}^\pm(q)$).}
+For unipotent $\tilde{y} \neq I$: when $q$ is odd,~\cite[Theorem~3.1(ii)]{LiebeckSeitz2012} bounds every simple factor by $\max(|\POmega_{2m-3}(q)|,\allowbreak |\POmega_{2m-4}^\pm(q)|,\allowbreak |\PSp_{2\lfloor m/2 \rfloor}(q)|)$; when $q$ is even,~\cite[\S\S7--8]{AschbacherSeitz1976}, \cite[Theorem~6.1]{LiebeckSeitz2012} show that $b_\ell$ ($\ell$ odd) has Dickson invariant $1 \notin \Omega_{2m}^\pm(q)$, while $a_2$ gives $\SL_2(q) \times \Omega_{2m-4}^\pm(q)$, $c_2$ gives $\Sp_{2m-4}(q)$, and $a_\ell, c_\ell$ ($\ell \ge 4$ even) give factors $\le \Sp_\ell(q), \Sp_{2m-2\ell}(q)$. For semisimple $\tilde{y} \neq \pm I$, non-$(\pm 1)$ eigenvalues occur in reciprocal pairs and $\det(\tilde{y}) = (-1)^{\dim E_{-1}} = 1$ in $\SO_{2m}^\pm(q)$, so the $(\pm 1)$-eigenspaces have even dimensions $2a, 2b \le 2m - 2$ (factors $\le \POmega_{2m-2}^\pm(q)$), alongside field extensions $\PSL_k(q^d)$ and $\PSU_k(q^d)$ ($dk \le m$).
+
+Set $S_{\max}(m, q) := \max(|\POmega_{2m-2}^+(q)|, |\POmega_{2m-2}^-(q)|)$. At $m = 4$, $\POmega_6^+(q) \cong \PSL_4(q)$ and $\POmega_6^-(q) \cong \PSU_4(q)$, dominating every unipotent factor ($\le |\PSp_4(q)| < q^{10} < \frac{1}{8}q^{15} < S_{\max}(4, q)$; at $q = 2$, $|A_6| = 360 < 25{,}920$). At $m \ge 5$, $S_{\max}(m, q) > \frac{1}{8}q^{2(m-1)^2 - (m-1)}$ exceeds both $|\PSp_{2m-4}(q)|$ and $|\POmega_{2m-3}(q)| < q^{2(m-2)^2 + (m-2)}$ (exponent gap $2m - 3 \ge 7$) as well as $|\PSL_k(q^d)|$ and $|\PSU_k(q^d)| < q^{m^2 - 1}$ (exponent gap $m^2 - 5m + 4 \ge 4$). Hence $|T| \le S_{\max}(m, q) < 2 q^{2(m-1)^2 - (m-1)}$. Now $|\POmega_8^+(2)| \approx 1.74 \times 10^8 > |\PSL_5(2)|$ forces $g \ge 6$. At $m = 4, q = 2, g = 6$: $S_{\max}(4, 2) = |\PSU_4(2)| = 25{,}920 \ll 9{,}999{,}360 = |\PSL_5(2)|$. For all $m \ge 4, q \ge 2, g \ge 6$, writing $d_m := \gcd(4, q^m - \varepsilon)$ (so $d_m = 4 \implies q$ odd $\implies d_{m-1} \ge 2$),
+\[
+\frac{|Q|}{S_{\max}(m, q)} = \frac{d_{m-1}}{d_m} q^{2m-2}(q^{2m-2} - 1)\frac{q^m - \varepsilon}{q^{m-1} - \varepsilon'} \ge \frac{1}{2}\cdot\frac{63}{64}\cdot\frac{5}{6} q^{4m-3} > \frac{1}{4}q^{4m-3}.
+\]
+By~\eqref{eq:inductive-bound}, $\alpha(4m - 3) < 2g + 1 \implies m - 1 < \frac{g}{2\alpha}$, giving $\log_2|T| < 1 + \frac{g^2}{2\alpha} \le 1 + \frac{g^2}{2} < (g - 1)^2 - 2 < \log_2|\PSL_{g-1}(2)|$ for all $g \ge 6$. Thus no classical simple group of Lie type can occur.
+
+\subsection{Exceptional simple groups of Lie type (\texorpdfstring{$g \ge 5$}{g >= 5})}\label{subsec:exceptional}
+For each exceptional simple group $Q$ of Lie dimension $D$, we bound the largest non-abelian simple composition factor $T$ of $C_Q(y)/\langle y \rangle$ over both semisimple elements~\cite{Carter1985,GLS3,Suzuki1962} and unipotent elements in all characteristics including bad characteristics $p = 2, 3, 5$~\cite[Tables~22.1.1--22.1.5]{LiebeckSeitz2012} (note that finite unipotent component groups embed in $S_5$, contributing at most $A_5$ of order $60 \ll |\PSL_{g-1}(2)|$).
+
+For the Suzuki groups ${}^2B_2(q)$ ($q \ge 8$) and the Tits group ${}^2F_4(2)'$, every non-identity centralizer is soluble~\cite{Suzuki1962,ATLAS}, contradicting Lemma~\ref{lem:centralizer-engine}(4). For every remaining family, direct order formulas yield $|Q| > c_1 q^D$ and $|T| < q^{D_{\max}}$ (using~\eqref{eq:psl-env}--\eqref{eq:psu-env}, $(1 + q^{-5})(1 - q^{-2}) < 1$, and---for ${}^2E_6(q)$ inside $E_7(q)$---$(1 + q^{-9})(1 - q^{-8}) < 1$). Combining $|Q| \le |\PSL_g(2)| < \frac{3}{4} \cdot 2^{g^2 - 1}$ and $|T| \ge |\PSL_{g-1}(2)| > 2^{(g-1)^2 - 2}$ forces
+\begin{equation}\label{eq:exc-ineq}
+\frac{D_{\max}}{D}\left(g^2 - 1 + \log_2\frac{3}{4c_1}\right) \;>\; (g - 1)^2 - 2.
+\end{equation}
+Table~\ref{tab:exceptionals} in Appendix~\ref{app:cfsg} verifies that~\eqref{eq:exc-ineq} fails for all ten exceptional families across every permissible $(q, g)$ (with the single small-field case $G_2(3)$ at $g = 5$ giving $|T| \le 6{,}048 < 20{,}160$).
+
+This exhausts all CFSG families and completes the proof of Theorem~\ref{thm:main-minimality}, and hence of Theorem~\ref{thm:part1} in full for all $g \ge 1$.
+\end{proof}
+
+\section{Boundary-homology simple quotients and \texorpdfstring{$\Out(F_2)$}{Out(F\_2)} obstructions}\label{sec:homology}
+
+We first record an elementary criterion for extending a simple quotient from the index-$2$ subgroup $K_{g, 0}$ to all of $\Mod^+(V_g)$ without requiring an order-$2$ splitting.
+
+\begin{lemma}[Index-$2$ extension criterion]\label{lem:index2-ext}
+Let $g \ge 3$ and let $r \in \Mod^+(V_g) \setminus K_{g, 0}$ be any element with $\det(r) = -1$ (so $\Mod^+(V_g) = K_{g, 0} \sqcup K_{g, 0} r$ and $r^2 \in K_{g, 0}$). A finite non-abelian simple group $Q$ is a quotient of $\Mod^+(V_g)$ if and only if there exists a surjection $\varphi_0 : K_{g, 0} \twoheadrightarrow Q$ with $r$-invariant kernel whose induced automorphism $\bar{\alpha}_r \in \Aut(Q)$ (defined by $\bar{\alpha}_r(\varphi_0(k)) = \varphi_0(r k r^{-1})$) is inner.
+\end{lemma}
+
+\begin{proof}
+($\Rightarrow$) If $\varphi : \Mod^+(V_g) \twoheadrightarrow Q$, then $\varphi(K_{g, 0}) \trianglelefteq Q$ has index at most $2$; since $Q$ is non-abelian simple, $\varphi(K_{g, 0}) = Q$, $\ker(\varphi_0) = \ker(\varphi) \cap K_{g, 0}$ is $r$-invariant, and $\bar{\alpha}_r = \ad(\varphi(r)) \in \Inn(Q)$.
+
+($\Leftarrow$) Suppose $\bar{\alpha}_r = \ad(u)$ for some $u \in Q$. For every $k \in K_{g, 0}$,
+\[
+\ad(u^2)(\varphi_0(k)) = \bar{\alpha}_r^2(\varphi_0(k)) = \varphi_0(r^2 k r^{-2}) = \ad(\varphi_0(r^2))(\varphi_0(k)).
+\]
+Since $\varphi_0$ is surjective and $Z(Q) = 1$, this forces $u^2 = \varphi_0(r^2)$. Defining $\varphi(k) := \varphi_0(k)$ and $\varphi(k r) := \varphi_0(k) u$ for $k \in K_{g, 0}$, direct verification on all four coset products ($k_1 k_2$, $k_1 (k_2 r)$, $(k_1 r) k_2 = k_1 (r k_2 r^{-1}) r$, and $(k_1 r)(k_2 r) = k_1 (r k_2 r^{-1}) r^2$) shows that $\varphi : \Mod^+(V_g) \twoheadrightarrow Q$ is a well-defined surjection.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hom} (boundary-homology classification)]
+In a standard meridian--longitude basis $(a_1, \dots, a_g, b_1, \dots, b_g)$ of $H_1(\partial V_g; \ZZ) \cong \ZZ^{2g}$, the image of $\rho_{\mathrm{hom}}$ is the integral Siegel parabolic subgroup $P_g(\ZZ) \cong \Sym_g(\ZZ) \rtimes \GL_g(\ZZ)$ (where $\Sym_g(\ZZ)$ is the additive group of symmetric $g \times g$ integer matrices), and the image of $\rho_{\mathrm{hom}}^\pm$ is $P_g(\ZZ) \rtimes \langle \tau \rangle$, where $\tau(S, A)\tau^{-1} = (-S, A)$. Any surjection $\varphi$ onto a finite non-abelian simple group $Q$ kills the abelian normal subgroup $\Sym_g(\ZZ)$, and in the extended case $\varphi(\tau)$ centralizes $\varphi(\GL_g(\ZZ)) = Q$ and hence lies in $Z(Q) = 1$. Thus $\varphi$ factors through $\GL_g(\ZZ)$ with $\varphi(\SL_g(\ZZ)) = Q$.
+
+By the Bass--Milnor--Serre Congruence Subgroup Theorem~\cite[Corollary~4.3]{BMS1967} ($g \ge 3$), $\ker(\varphi|_{\SL_g(\ZZ)})$ contains a principal congruence subgroup $\Gamma(m)$ ($m \ge 2$). By the Chinese Remainder Theorem and solubility of the $p$-group kernels $\ker(\SL_g(\ZZ/p^e\ZZ) \twoheadrightarrow \SL_g(\FF_p))$, $\varphi|_{\SL_g(\ZZ)}$ factors uniquely through $\SL_g(\FF_p) \twoheadrightarrow \PSL_g(\FF_p) \cong Q$ for a single prime $p$. Conversely, every prime $p$ yields a surjection $K_{g, 0} \twoheadrightarrow \SL_g(\ZZ) \twoheadrightarrow \PSL_g(\FF_p)$.
+
+Applying Lemma~\ref{lem:index2-ext} to the handle-$1$ flip $r = s_1 \in \Mod^+(V_g) \setminus K_{g, 0}$, whose image in $\GL_g(\ZZ)$ is $\diag(-1, 1, \dots, 1)$, the surjection $K_{g, 0} \twoheadrightarrow \PSL_g(\FF_p)$ extends to $\Mod^+(V_g)$ (and then to $\Mod^\pm(V_g)$ with $\rho \mapsto 1$) if and only if $\ad(\diag(-1, 1, \dots, 1))$ is inner in $\PSL_g(\FF_p)$, i.e.\ if and only if $-1 \in (\FF_p^\times)^g$. When $p = 2$, $-1 = 1 \in (\FF_2^\times)^g$. For odd $p$, $\FF_p^\times$ is cyclic of order $p - 1$, so $-1$ is a $g$th power iff $2 \mid \frac{p-1}{\gcd(g, p-1)}$, i.e.\ iff $v_2(p - 1) > v_2(g)$. This holds for all primes $p$ when $g$ is odd, and is equivalent to $p \equiv 1 \pmod{2^{v_2(g)+1}}$ when $g$ is even.
+\end{proof}
+
+\begin{proposition}[Characteristic handlebody covers yield no twist-nontrivial simple quotients]\label{prop:char-cover}
+Let $p : \widetilde{V}_g \to V_g$ be any finite-sheeted regular characteristic cover corresponding to a finite-index characteristic subgroup $N \trianglelefteq F_g$ with finite deck group $D := F_g/N$. Then every homomorphism from $\Mod^+(V_g)$ onto a finite non-abelian simple group $Q$ factoring through the induced action on $H_1(\partial \widetilde{V}_g; \ZZ)$ modulo the deck action kills $\Tw(V_g)$.
+\end{proposition}
+
+\begin{proof}
+Every $f \in \Mod^+(V_g)$ lifts to $\Mod^+(\widetilde{V}_g)$ uniquely up to $D$, yielding a short exact sequence $1 \to D \to \widetilde{\Mod}^+(\widetilde{V}_g) \to \Mod^+(V_g) \to 1$. Because every meridian disk of $V_g$ lifts to a disjoint union of meridian disks in $\widetilde{V}_g$, the action of $\widetilde{\Mod}^+(\widetilde{V}_g)$ on $H_1(\partial \widetilde{V}_g; \ZZ)$ lands in the Siegel parabolic $P := P_{\tilde{g}}(\ZZ) = U \rtimes \GL_{\tilde{g}}(\ZZ)$ (where $U := \Sym_{\tilde{g}}(\ZZ) \trianglelefteq P$), inducing $\Mod^+(V_g) \to N_P(\bar{D})/\bar{D}$, where $\bar{D}$ is the finite deck image on homology. Each $f \in \Tw(V_g)$ acts trivially in $\Out(F_g)$, hence admits a lift $\tilde{f} \in \widetilde{\Mod}^+(\widetilde{V}_g)$ acting identically on $\pi_1(\widetilde{V}_g) = N$ and trivially on $H_1(\widetilde{V}_g; \ZZ)$; thus its homology action lies in $U \cap N_P(\bar{D})$. Because $U$ is torsion-free while $\bar{D}$ is finite, $U \cap \bar{D} = 1$; for any $u \in U \cap N_P(\bar{D})$ and $d \in \bar{D}$, we have $[u, d] \in U \cap \bar{D} = 1$ (since $U \trianglelefteq P$ and $\bar{D} \trianglelefteq N_P(\bar{D})$). Hence, letting $G \le N_P(\bar{D})/\bar{D}$ denote the image of $\Mod^+(V_g)$, the intersection $A := G \cap \bigl((U \cap N_P(\bar{D}))\bar{D}/\bar{D}\bigr)$ is an abelian normal subgroup of $G$ containing the image of $\Tw(V_g)$, and is therefore killed by any homomorphism $G \twoheadrightarrow Q$ onto a finite non-abelian simple group $Q$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:char-cover} contrasts sharply with Bader~\cite{Bader2024}, whose arithmetic Prym quotients are \emph{virtual} (defined on finite-index liftable subgroups of $\Mod^+(V_g)$) and therefore do not contradict the characteristic-cover obstruction for direct quotients. On the twist-trivial side, acting via $\Out(F_g)$ on $\Omega_{g, H} := \Epi(F_g, H)/\Aut(H)$ for finite simple groups $H$ yields infinite families of alternating quotients $A_{N_{g, H}}$ of $K_{g, 0}$ (and of $\Mod^+(V_g)$ whenever $s_1$ acts evenly on $\Omega_{g, H}$) by the results of Gilman~\cite{Gilman1977} and Evans~\cite{Evans1993}.
+\end{remark}
+
+\begin{proposition}[Exact $\Out(F_2) \cong \GL_2(\ZZ)$ simple-quotient obstruction]\label{prop:outf2}
+Every finite non-abelian simple quotient $Q$ of $\Out(F_2) \cong \GL_2(\ZZ)$ admits a generating pair $(x, y)$ with $x^2 = y^3 = 1$ such that $xy$ is conjugate to $(xy)^{-1}$ in $Q$. In particular, $A_6$, $\PSL_2(7)$, $\PSp_4(3)$, $\PSU_3(3)$, $M_{11}$, and $\PSp_4(2^k)$ ($k \ge 2$) are not quotients of $\Out(F_2)$.
+\end{proposition}
+
+\begin{proof}
+Any surjection $\varphi : \GL_2(\ZZ) \twoheadrightarrow Q$ kills $Z(\GL_2(\ZZ)) = \{\pm I_2\}$ and factors through $\PGL_2(\ZZ) = \langle s, t, r \mid s^2 = t^3 = r^2 = 1,\, rsr = s,\, rtr = t^{-1} \rangle$, where $\PSL_2(\ZZ) = \langle s, t \rangle$ has index $2$. Since $Q$ is simple, $x := \varphi(s)$ and $y := \varphi(t)$ generate $Q$, and $u := \varphi(r) \in Q$ satisfies $u(xy)u^{-1} = xy^{-1} = x(xy)^{-1}x$ (as $x^2 = 1$), so $(xu)(xy)(xu)^{-1} = (xy)^{-1}$.
+
+Now $A_6$, $\PSp_4(3)$, $\PSU_3(3)$, $M_{11}$, and $\PSp_4(2^k)$ ($k \ge 2$) are not $(2, 3)$-generated: see Malle--Saxl--Weigel~\cite[\S4]{MalleSaxlWeigel1994} and Liebeck--Shalev~\cite[Theorem~1.6]{LiebeckShalev1996} for $\PSp_4(3)$, $\PSU_3(3)$, and $\PSp_4(2^k)$, and Woldar~\cite{Woldar1989} for $M_{11}$ (for $A_6$, up to $\Aut(A_6)$ take $y$ a $3$-cycle and $x = (ab)(cd)$; $y$ cannot connect all four orbits of $x$ on six points). In $\PSL_2(7)$ (element orders $1, 2, 3, 4, 7$), any $(2, 3)$-generating pair has $\ord(xy) = 7$ (since $(2, 3, m)$ triangle groups with $m \le 4$ have order at most $24$), yet $N_{\PSL_2(7)}(C_7) \cong C_7 \rtimes C_3$ because $-1 \notin (\FF_7^\times)^2$, so order-$7$ elements are not conjugate to their inverses.
+\end{proof}
+
+\section{Infinitely many twist-nontrivial simple quotients via Fibonacci TQFT}\label{sec:tqft}
+
+We now prove Theorem~\ref{thm:tqft} in three stages: the general construction for all $g \ge 2$ (Theorem~\ref{thm:tqft-master}), the completely elementary genus-$2$ theorem without Strong Approximation (Theorem~\ref{thm:tqft-g2}), and purely algebraic duality for $\Mod^\pm(V_g)$ (Proposition~\ref{prop:tqft-duality}).
+
+\begin{theorem}[Twist-nontrivial simple quotients of Lie type for all $g \ge 2$]\label{thm:tqft-master}
+For every genus $g \ge 2$, let $K := \QQ(\zeta_5, \sqrt{\phi})$ ($\phi = \frac{1+\sqrt{5}}{2}$). There exist infinitely many pairwise non-isomorphic finite simple groups $Q$ of Lie type---specifically, for $g \ge 3$, $Q = [\bS_0(\FF_{\mathfrak{q}_0}), \bS_0(\FF_{\mathfrak{q}_0})]$ for a connected adjoint absolutely simple algebraic group $\bS_0$ over $K_0$ of non-self-dual type $A_n$ ($n \ge 2$), $D_{2k+1}$ ($k \ge 2$), or $E_6$ whose base change to $\overline{K}$ is $\bS \subset \PGL_{N_g}$ ($N_g = 5^{(g-1)/2}(\phi^{g-1} + \phi^{1-g}) - 1$), and explicitly $Q = \PSL_4(\FF_p)$ for every prime $p \equiv 1 \pmod{40}$ at $g = 2$ by Theorem~\ref{thm:tqft-g2}---admitting a twist-nontrivial surjection
+\[
+\varphi : \Mod^+(V_g) \twoheadrightarrow Q \qquad \text{with} \qquad \varphi(\Tw(V_g)) \neq 1 \quad (\text{and } \varphi(\Tw(V_g)) = Q \text{ for all } g \ge 3).
+\]
+\end{theorem}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.95\textwidth]{fig4_caterpillar_moves.pdf}
+\caption{The $g$-loop caterpillar spine $\Gamma_g \subset V_g$ and the two families of genuine handlebody homeomorphisms proving absolute irreducibility on $v_0^\perp$ in Step~2 of Theorem~\ref{thm:tqft-master}. (a)~Genus-$3$ caterpillar spine $\Gamma_3$ ($6$ edges) illustrating $2$-colored (solid) and $0$-colored (dashed) edges. (b)~Move~(A): dual meridian twist $T_{D_{\tilde{e}}} = F_e^{-1} D_{\tilde{e}} F_e \in \Tw(V_g)$. (c)~Move~(B): genuine embedded handle-slide $M = F_b^{-1} \sigma_0 F_b \in \Mod^+(V_g)$ via $180^\circ$ bubble rotation $\sigma_0$.}
+\label{fig:caterpillar}
+\end{figure}
+
+\begin{proof}
+\emph{Step~1: Exact unprojective integral unitary linearization on $v_0^\perp$.}
+Consider the positive-definite unitary Fibonacci ($p = 5$) $\SO(3)$-TQFT of Blanchet--Habegger--Masbaum--Vogel~\cite[Theorem~4.11]{BHMV1995} at the unitary root $A := e^{3\pi i / 5}$, with simple objects $\{0, 2\}$, fusion rule $2 \otimes 2 = 0 \oplus 2$, positive quantum dimensions $d_0 = 1$, $d_2 = -(A^2 + A^{-2}) = 2\cos(\pi/5) = \phi = \frac{1+\sqrt{5}}{2} > 0$, twist eigenvalues $\theta_0 = 1$, $\theta_2 = A^8 = \zeta_5^2$ ($\zeta_5 := e^{2\pi i/5}$), real symmetric orthogonal $F$-matrix
+\[
+F \;=\; \begin{pmatrix} \phi^{-1} & \phi^{-1/2} \\ \phi^{-1/2} & -\phi^{-1} \end{pmatrix},
+\]
+and $R$-braiding eigenvalues $R_{22}^0 = \zeta_5^{-2}$, $R_{22}^2 = -\zeta_5^{-1}$ (with $F_0^{000} = R_{00}^0 = 1$). Fix the \emph{$g$-loop caterpillar spine} $\Gamma_g \subset V_g$ consisting of $g$ loops $L_1, \dots, L_g$ joined in series by $g - 1$ bridges $b_1, \dots, b_{g-1}$ (for $2 \le i \le g - 1$, loop $i$ is subdivided by the two bridge endpoints into two arcs $L_i^+, L_i^-$; total $3g - 3$ edges; Figure~\ref{fig:caterpillar}(a)). The set $\cA$ of admissible $\{0, 2\}$-colorings $H \subseteq E(\Gamma_g)$ (no trivalent vertex has degree $1$ in $H$) indexes an orthonormal basis $\{v_H : H \in \cA\}$ of $V_5(S_g)$ of Verlinde dimension
+\[
+D_g := \dim V_5(S_g) = 5^{(g-1)/2}\bigl(\phi^{g-1} + \phi^{1-g}\bigr) \qquad (D_1 = 2,\; D_2 = 5,\; D_3 = 15,\; D_4 = 50, \dots).
+\]
+
+Every $f \in \Mod^+(V_g)$ carries the marked trivalent spine $\Gamma_g$ to another marked spine $f(\Gamma_g) \subset V_g$, which returns to $\Gamma_g$ by a \emph{closed} sequence of elementary $I$--$H$ ($F$-matrix) basis changes, meridian Dehn twists ($T_e$), local half-twists ($R$-matrices), and spine automorphisms~\cite{BHMV1995,Roberts2001,Funar2021}. (A bare $I$--$H$ flip $F_e$ is a basis change between distinct spines, never a mapping class by itself; only closed loops returning to $\Gamma_g$ represent elements of $\Mod^+(V_g)$.) Every elementary move fixes the empty-coloring vacuum vector $v_0 := v_\emptyset = Z_5(V_g)$ with scalar $+1$, has entries in the order $\ZZ[\zeta_5, \sqrt{\phi}] \subseteq \cO_K$ (since $\phi \in \ZZ[\zeta_5]^\times$ is a unit), and has determinant in $\mu_{10} = \langle \pm \zeta_5 \rangle \subset \cO_K^\times$. Because $\rho_5 : \Mod^+(S_g) \to \PU(V_5(S_g))$ is unitary and preserves $\CC v_0$, the orthogonal complement $v_0^\perp$ of dimension $N_g := D_g - 1$ ($N_2 = 4, N_3 = 14, N_4 = 49, \dots$) is $\Mod^+(V_g)$-invariant. Normalizing every lift $\tilde{\rho}_5(f) \in \U(V_5(S_g))$ by $\tilde{\rho}_5(f)(v_0) = v_0$ kills the projective framing $2$-cocycle identically ($\tilde{\rho}_5(f_1)\tilde{\rho}_5(f_2) = \lambda \tilde{\rho}_5(f_1 f_2)$ applied to $v_0$ forces $\lambda = 1$) and gives an exact integral unitary representation
+\[
+\tilde{\rho}_5 : \Mod^+(V_g) \longrightarrow \U(N_g, \cO_K), \qquad \bar{\rho}_5 : \Mod^+(V_g) \longrightarrow \PGL_{N_g}(\cO_K).
+\]
+
+\smallskip\noindent
+\emph{Step~2: Absolute irreducibility on $v_0^\perp$ strictly via genuine handlebody homeomorphisms ($g \ge 2$).}
+Set $\cA^* := \cA \setminus \{\emptyset\}$. The $3g - 3$ commuting spine twists $T_e \in \Tw(V_g)$ ($e \in E(\Gamma_g)$) act diagonally by $\tilde{\rho}_5(T_e)(v_H) = \zeta_5^{2\cdot \mathbf{1}_{e \in H}} v_H$. Distinct colorings $H \neq H'$ differ on at least one edge $e$, so all $N_g$ basis lines $\CC v_H$ ($H \in \cA^*$) are distinct $1$-dimensional joint eigenlines of $\{T_e : e \in E(\Gamma_g)\}$. Hence every $\Mod^+(V_g)$-invariant (and for $g \ge 3$, every $K_{g, 0}$-invariant, since $\Tw(V_g) \le K_{g, 0}$) subspace $W \subseteq v_0^\perp$ is a coordinate subspace spanned by a subset of $\{v_H : H \in \cA^*\}$.
+
+We exhibit two families of genuine elements of $\Mod^+(V_g)$ (and $K_{g, 0}$ for $g \ge 3$) connecting every $H \in \cA^*$ to the all-$2$ coloring $\mathbf{2} = E(\Gamma_g)$ by induction on $(3g - 3) - |H|$ (Figure~\ref{fig:caterpillar}(b)--(c)):
+\begin{enumerate}
+\item \emph{Move~(A) --- Dual meridian Dehn twist $T_{D_{\tilde{e}}} \in \Tw(V_g) \le K_{g, 0}$:} Let $e \in E(\Gamma_g)$ be any non-loop edge (bridge $b_i$ or middle-handle arc $L_i^\pm$). Performing the local $I$--$H$ basis change $F_e$ inside a $3$-ball neighborhood of $e$ yields a second trivalent spine $\Gamma_g' \subset V_g$ carrying a new edge $\tilde{e}$ whose dual disk $D_{\tilde{e}} \subset V_g$ is a genuine meridian disk of $V_g$. Thus $T_{D_{\tilde{e}}} \in \Tw(V_g) \le K_{g, 0}$ has matrix $\tilde{\rho}_5(T_{D_{\tilde{e}}}) = F_e^{-1} D_{\tilde{e}} F_e$ in the $\Gamma_g$-basis, where $D_{\tilde{e}}$ is diagonal on the $\Gamma_g'$-basis with entries $1$ ($c(\tilde{e}) = 0$) and $\zeta_5^2$ ($c(\tilde{e}) = 2$). Whenever $H \in \cA^*$ has $e \notin H$ and all four local legs incident to $e$ colored $2$, set $H' := H \cup \{e\} \in \cA^*$. On $\mathrm{span}(v_H, v_{H'})$,
+\begin{equation}\label{eq:moveA}
+\tilde{\rho}_5(T_{D_{\tilde{e}}})\big|_{\mathrm{span}(v_H, v_{H'})} \;=\; F \begin{pmatrix} 1 & 0 \\ 0 & \zeta_5^2 \end{pmatrix} F \;=\; \begin{pmatrix} \phi^{-2} + \zeta_5^2 \phi^{-1} & \phi^{-3/2}(1 - \zeta_5^2) \\ \phi^{-3/2}(1 - \zeta_5^2) & \phi^{-1} + \zeta_5^2 \phi^{-2} \end{pmatrix}.
+\end{equation}
+Since $\phi^{-3/2}(1 - \zeta_5^2) \neq 0$, $T_{D_{\tilde{e}}}$ mixes $v_H$ and $v_{H'}$. Notice that whenever every handle $1, \dots, g$ touches $H$, if any bridge $b_i \notin H$ then admissibility forces all four incident handle-edges into $H$ so Move~(A) applies to $b_i$; once all bridges lie in $H$, admissibility forces $L_1, L_g \in H$ and at least one of $L_i^+, L_i^-$ into $H$ for $2 \le i \le g - 1$, and Move~(A) applies to any missing opposite arc $L_i^\mp$. Thus Move~(A) alone connects $H$ to $\mathbf{2}$.
+
+\item \emph{Move~(B) --- Genuine embedded handle-slide $M \in \Mod^+(V_g)$ across a $0$-colored bridge:} If $H \in \cA^*$ does not touch all $g$ handles, pick adjacent handles $i$ and $j = i \pm 1$ such that handle $i$ touches $H$ while handle $j$ has all edges colored $0$ (by symmetry assume $j = i + 1$, joined by bridge $b := b_i$). Admissibility forces both $b = b_i$ and the far bridge $b_{i+1}$ (if $i + 1 < g$) to have color $0$, and forces both edges of handle $i$ meeting $b$ to have color $2$ (whether $c(b_{i-1}) = 0$ or $2$). Cut $V_g$ along the separating meridian $D_{b_{i+1}}$ (if $i + 1 < g$) into $V_{\le i+1}$ (carrying the attaching disk $\Delta_R = D_{b_{i+1}}$ on handle $i + 1$) and $V_{\ge i+2}$. Inside $V_{\le i+1}$, handle $i + 1$ is a terminal $1$-edge loop $e_2$, and $F_b$ replaces $b$ by a vertical dual edge $\tilde{b}$ joining vertices $v_{\mathrm{top}}, v_{\mathrm{bot}}$. Let $\sigma_0$ be the $180^\circ$ orientation-preserving rotation of the $2$-edge bubble $e_2 \cup \tilde{b}$ around the vertical axis through $v_{\mathrm{top}}, v_{\mathrm{bot}}$, fixing $V_{\le i-1}$ and both arcs of handle $i$ pointwise while swapping $e_2 \leftrightarrow \tilde{b}$, and let $M_0 \in \Mod^+(V_{\le i+1})$ be the resulting genuine handle-slide (matrix $F_b^{-1} \sigma_0 F_b$). When $i + 1 = g$, set $M := M_0$; when $i + 1 < g$, lift $M_0$ along the surjective Birman forgetful map $\Mod^+(V_{\le i+1}, \Delta_R) \twoheadrightarrow \Mod^+(V_{\le i+1})$ and extend by the identity on $V_{\ge i+2}$ to get $M \in \Mod^+(V_g)$ fixing $D_{b_{i+1}}$ pointwise. If $g \ge 3$ and $\det_{H_1(V_g)}(M) = -1$, replace $M$ by $o_1 M \in K_{g, 0}$, where $o_1$ is the terminal handle-$1$ flip (diagonal on $\{v_H\}$ with entries in $\{1, R_{22}^0, R_{22}^2\} \subset \mu_{10}$, preserving all off-diagonal supports).
+
+By the BHMV gluing axiom~\cite[\S4]{BHMV1995}, the $c(b_{i+1}) = 0$ eigenspace $W_0$ splits canonically as $V_5(S_{i+1}) \otimes V_5(S_{g-i-1})$ independently of $\Delta_R$, so $\tilde{\rho}_5(M)|_{W_0} = (F_b^{-1} \sigma_0 F_b) \otimes \id$. Setting $v_{00} := v_H$, $v_{02} := v_{H \cup \{e_2\}}$, and $v_{22} := v_{H \cup \{b, e_2\}}$, under $F_b$ the vector $v_{00}$ maps to the theta state $u_{02}$ with $(e_2, \tilde{b}) = (0, 2)$, while $\mathrm{span}(v_{02}, v_{22})$ maps via $F$ onto $\mathrm{span}(u_{20}, u_{22})$. The $180^\circ$ vertical rotation applies opposite half-twists ($R$ at $v_{\mathrm{top}}$ and $R^{-1}$ at $v_{\mathrm{bot}}$), so on the equal-colored legs $(2, 2)$ of handle $i$ all braiding phases cancel identically: $u_{02} \leftrightarrow u_{20}$ and $u_{22} \mapsto u_{22}$. Conjugating back by $F_b^{-1}$ gives
+\begin{align}
+M(v_{00}) &\;=\; \phi^{-1} v_{02} + \phi^{-1/2} v_{22}, \label{eq:moveB1} \\
+M(v_{02}) &\;=\; \phi^{-1} v_{00} + \phi^{-1} v_{02} - \phi^{-3/2} v_{22} \label{eq:moveB2}
+\end{align}
+(up to unit phases in $\mu_{10}$ when $M$ is replaced by $o_1 M$). Since $\phi^{-1}, \phi^{-1/2} \neq 0$, $M$ mixes $v_{00}$ with $v_{02}$ and $v_{22}$, strictly increasing $|H|$.
+\end{enumerate}
+By induction on $(3g - 3) - |H|$, all $N_g$ basis vectors lie in one connected component, proving that $\tilde{\rho}_5(K_{g, 0})$ ($g \ge 3$) and $\tilde{\rho}_5(\Mod^+(V_2))$ ($g = 2$) act absolutely irreducibly on $v_0^\perp$.
+
+\smallskip\noindent
+\emph{Step~3: Infinite image of $\tilde{\rho}_5(\Tw(V_g))$.}
+Inside any embedded $2$-handle sub-handlebody $V_2 \subset V_g$ (split off along a $0$-colored separating meridian), consider the separating dumbbell bridge twist $A := \tilde{\rho}_5(T_{D_b})$ and the non-separating dual meridian twist $B := \tilde{\rho}_5(T_{D_{\tilde{b}}}) = F_b^{-1} D_{\tilde{b}} F_b$ in $\Tw(V_2) \le \Tw(V_g)$. On the $4$-dimensional dumbbell basis $(e_1, e_2, e_3, e_4) = ((0; 2, 0), (0; 0, 2), (0; 2, 2), (2; 2, 2))$ of $v_0^\perp(V_2)$, we have $A = \diag(1, 1, 1, \zeta_5^2)$ and (in the theta basis $((2, 0, 2), (0, 2, 2), (2, 2, 0), (2, 2, 2))$ on $(L_1, L_2, \tilde{b})$) $D_{\tilde{b}} = \diag(\zeta_5^2, \zeta_5^2, 1, \zeta_5^2)$. Both $A$ and $B$ preserve the $2$-plane $P := \mathrm{span}(e_3, e_4)$, where $A|_P = \diag(1, \zeta_5^2)$ and $B|_P = F \diag(1, \zeta_5^2) F$ (while $A = I_2$ and $B = \zeta_5^2 I_2$ on $\mathrm{span}(e_1, e_2)$). Direct computation gives $\det(A|_P B|_P^{-1}) = 1$ and
+\begin{equation}\label{eq:inf-trace}
+\tr\bigl(A|_P B|_P^{-1}\bigr) \;=\; 2\phi^{-2} + (\zeta_5^2 + \zeta_5^{-2})\phi^{-1} \;=\; 2\phi^{-2} - 1 \;=\; 2 - \sqrt{5}.
+\end{equation}
+Since $2 - \sqrt{5}$ has Galois conjugate $2 + \sqrt{5} > 2$, $A|_P B|_P^{-1}$ has infinite order in $\SU(2)$, and because $AB^{-1}$ acts on $e_1$ by the order-$5$ scalar $\zeta_5^{-2}$, $\bar{\rho}_5(T_{D_b} T_{D_{\tilde{b}}}^{-1})$ has infinite order in $\PGL_{N_g}$.
+
+\smallskip\noindent
+\emph{Step~4: Connected adjoint simple Zariski closure $\bS$ ($g \ge 2$).}
+Set $\Gamma := \bar{\rho}_5(\Mod^+(V_2))$ for $g = 2$ and $\Gamma := \bar{\rho}_5(K_{g, 0})$ for $g \ge 3$ (both finitely generated), and let $G := \overline{\Gamma}^{\mathrm{Zar}} \le \PGL_{N_g}$ with identity component $G^\circ$.
+\begin{enumerate}
+\item \emph{Primitivity and Clifford multiplicity $k = 1$:} Let $\widetilde{G}^\circ \le \SL_{N_g}$ be the connected linear lift of $G^\circ \le \PGL_{N_g}$, and let $v_0^\perp = \bigoplus_{i=1}^r U_i$ be the Clifford decomposition into $\widetilde{G}^\circ$-isotypic blocks. For any meridian $D \subset V_g$, $\tilde{\rho}_5(T_D)^5 = I_{N_g}$ has only two distinct eigenvalues $\{1, \zeta_5^2\}$. If $T_D$ moved any block $U_1$, it would permute a $5$-cycle $U_1 \to \dots \to U_5 \to U_1$; for $u \in U_1 \setminus \{0\}$, $\mathrm{span}\{T_D^j u\}_{j=0}^4$ would exhibit all five $5$th roots of unity as eigenvalues of $\tilde{\rho}_5(T_D)$, a contradiction. Hence every meridian twist preserves every block $U_i$. In particular, every $U_i$ is a coordinate subspace (preserved by all spine twists $T_e$), Move~(A) forces $v_H, v_{H \cup \{e\}}$ into the same block by~\eqref{eq:moveA}, and in Move~(B) the element $M$ (or $o_1 M$) permutes $\{U_1, \dots, U_r\}$ while~\eqref{eq:moveB2} maps $v_{02} \in U_b$ to a vector with nonzero projections onto both $v_{00} \in U_a$ and $v_{02} \in U_b$, forcing $U_a = U_b$. By Step~2's connectivity, $r = 1$, so $v_0^\perp \cong W \otimes \CC^k$ with $\widetilde{G}^\circ$ irreducible on $W$ ($\dim W \ge 2$, as $G^\circ$ is infinite) and trivial on $\CC^k$.
+
+Since $[G : G^\circ] < \infty$ and $\bar{\rho}_5(\Tw(V_g))$ is infinite (Step~3), $\bar{\rho}_5(\Tw(V_g)) \cap G^\circ$ is infinite and acts strictly on $W$, so $\tilde{\rho}_5(\Tw(V_g))$ has infinite projective image on $\PP(W)$. Each $\tilde{\rho}_5(T_e)$ normalizes $\widetilde{G}^\circ \otimes I_k$ and writes $A_e \otimes B_e$ ($A_e^5 = I_W, B_e^5 = I_k$); by Cauchy--Davenport in $\ZZ/5\ZZ$, since $\tilde{\rho}_5(T_e)$ has only two eigenvalues in $\mu_5$, either $A_e$ or $B_e$ is scalar. At $g = 2$, $T_{D_b} = \diag(1, 1, 1, \zeta_5^2)$ has a $1$-dimensional $\zeta_5^2$-eigenspace, forcing $k = 1$. For $g \ge 3$, $\Tw(V_g) = \langle\!\langle T_{D_1} \rangle\!\rangle_{K_{g, 0}}$ (Lemma~\ref{lem:perfection}) has infinite projective image on $\PP(W)$, so $A_{D_1}$ is non-scalar; every element of $\tilde{\rho}_5(K_{g, 0})$ preserves the unique block $W \otimes \CC^k$ and thus splits as $A \otimes B$, so by $K_{g, 0}$-conjugacy and Lemma~\ref{lem:perfection}(3) (every separating twist is a product of six non-separating twists and their inverses), $B_e$ is scalar for every $e \in E(\Gamma_g)$. Thus $k$ divides every joint eigenspace dimension of $\{T_e\}$; Step~2's $1$-dimensional joint eigenlines force $k = 1$. Therefore $\widetilde{G}^\circ$ is irreducible and $G^\circ$ is connected semisimple (being unitary and infinite).
+
+\item \emph{Tensor-simplicity ($m = 1$, $G^\circ = \bS$ adjoint simple):} At $g = 2$ ($N_2 = 4$), the connected semisimple irreducible subgroups of $\SU(4)$ are $\SU(4), \Sp(4), \SO(4)$, and $\Sym^3(\SU(2))$; the last three are self-dual ($V \cong V^*$), which cannot be normalized by $A = \diag(1, 1, 1, \zeta_5^2)$ (since $\ord(\bar{A}) = 5$ is coprime to $|\Out(G^\circ)| \le 2$, forcing $\bar{A} \in G^\circ$, while eigenvalue multiplicities $(3, 1)$ forbid $A^{-1} \sim \lambda A$), giving $G^\circ = G = \PGL_4$.
+
+For $g \ge 3$, write $G^\circ = S_1 \times \dots \times S_m$ (connected adjoint simple) on $v_0^\perp = V_1 \otimes \dots \otimes V_m$ ($\dim V_j \ge 2$). If some $T_e$ permuted a $5$-cycle of factors $S_1 \to \dots \to S_5 \to S_1$, then identifying $V_2, \dots, V_5$ with $V_1$ via $\tilde{\rho}_5(T_e)$ (since $T_e^5 = I$, the $5$-fold return map on $V_1$ is scalar) and choosing orthogonal unit vectors $a, b \in V_1$ together with a unit $\tilde{\rho}_5(T_e)$-eigenvector $w \in \bigotimes_{j>5} V_j$, the five cyclic shifts of $a \otimes b \otimes b \otimes b \otimes b \otimes w$ are mutually orthogonal and span a $T_e$-invariant $5$-plane on which $\tilde{\rho}_5(T_e)$ acts as a weighted $5$-cycle, exhibiting all five $5$th roots of unity as eigenvalues---contradicting the two-eigenvalue spectrum $\{1, \zeta_5^2\}$. Thus every $T_e$ fixes every factor $S_j$; since $|\Out(S_j)| \in \{1, 2, 6\}$ is coprime to $5$, $\bar{\rho}_5(T_e) \in G^\circ$. By Cauchy--Davenport in $\ZZ/5\ZZ$, each $\tilde{\rho}_5(T_e)$ is non-scalar in a unique factor $S_{j(e)}$, partitioning $E(\Gamma_g) = E_1 \sqcup \dots \sqcup E_m$. Every $E_j \neq \emptyset$ (else $\dim V_j \ge 2$ divides every joint eigenspace dimension), so $\cA^* = \cA_1 \times \dots \times \cA_m$ ($\cA_j \subseteq 2^{E_j}$). Because $\emptyset \notin \cA^*$, some $j_0$ has $\emptyset \notin \cA_{j_0}$, so $E_{j_0}$ meets every simple cycle---in particular both terminal loops $L_1, L_g \in E_{j_0}$, and $\{L_1\} \in \cA^*$ forces $\emptyset \in \cA_j$ for all $j \neq j_0$. If $m \ge 2$, choose $j_1 \neq j_0$ and $H' \in \cA^*$ with $S := H' \cap E_{j_1} \neq \emptyset$; then both $\{L_1\} \cup S$ and $\{L_g\} \cup S$ lie in $\cA^*$. Since $L_1$ and $L_g$ touch distinct vertices $v_1 \neq v_g$ ($g \ge 3$), $\deg_S(v) \neq 1$ at every vertex $v$ of $\Gamma_g$, so $S \in \cA^*$ with $S \cap E_{j_0} = \emptyset$, contradicting $\emptyset \notin \cA_{j_0}$. Hence $m = 1$ and $G^\circ = \bS$ is connected adjoint simple.
+
+\item \emph{Connectedness and non-self-duality ($N_{\PGL(v_0^\perp)}(\bS) = \bS$):} For $g \ge 3$, $G/G^\circ \hookrightarrow \Out(\bS)$ is soluble (order $\le 6$) while $K_{g, 0}$ is perfect, forcing $G = G^\circ = \bS$. For a genus-$1$ separating meridian $E_1$ ($V_g = V_1 \cup_{E_1} V_{g-1}$), $\tilde{\rho}_5(T_{E_1})$ on $v_0^\perp$ has eigenvalue $1$ with multiplicity $m_1 = 2 D_{g-1} - 1$ and eigenvalue $\zeta_5^2$ with multiplicity $m_2 = D_g - 2 D_{g-1}$. Direct evaluation gives $m_1 - m_2 = 2$ at $g = 2$ ($D_1 = 2, D_2 = 5$) and $m_1 - m_2 = 4$ at $g = 3$ ($D_2 = 5, D_3 = 15$); for $g \ge 4$, $D_{g-1} \ge 15$ and $D_g/D_{g-1} = \sqrt{5}\frac{\phi^{g-1} + \phi^{1-g}}{\phi^{g-2} + \phi^{2-g}} < \sqrt{5}\phi = \frac{5+\sqrt{5}}{2} = 4 - \phi^{-2}$, whence $m_1 - m_2 = 4 D_{g-1} - D_g - 1 > \phi^{-2} D_{g-1} - 1 > 0.38 \cdot 15 - 1 > 4 > 0$. Therefore no scalar multiple of $\tilde{\rho}_5(T_{E_1})^{-1}$ shares the characteristic polynomial of $\tilde{\rho}_5(T_{E_1})$, proving $v_0^\perp \not\cong (v_0^\perp)^*$ as an $\bS$-module. This rules out every self-dual type ($B_n, C_n, D_{2k}, E_7, E_8, F_4, G_2$), leaving only $A_n$ ($n \ge 2$), $D_{2k+1}$, and $E_6$, whose sole nontrivial outer automorphism is duality $\tau$ ($V^\tau \cong V^*$). Since $v_0^\perp \not\cong (v_0^\perp)^*$, we have $N_{\PGL(v_0^\perp)}(\bS) = \bS$, so for any fixed $r \in \Mod^+(V_g) \setminus K_{g, 0}$, $\bar{\rho}_5(r) \in \bS$.
+\end{enumerate}
+
+\smallskip\noindent
+\emph{Step~5: Vinberg trace-field descent, commutator lift, Weisfeiler Strong Approximation, and Chebotarev extension ($g \ge 3$).}
+Fix $g \ge 3$ and let $K_0 := \QQ(\tr\Ad_{\mathfrak{s}}(\gamma) : \gamma \in \Gamma) \subseteq K = \QQ(\zeta_5, \sqrt{\phi})$ be the adjoint trace field of $\Gamma = \bar{\rho}_5(K_{g, 0})$ on $\mathfrak{s} = \Lie(\bS) \subseteq \mathfrak{sl}_{N_g}$.
+\begin{enumerate}
+\item \emph{$\QQ(\sqrt{5}) \subseteq K_0$ and $K/K_0$ Galois:} Because $\tilde{\rho}_5(T_{E_1})$ has eigenvalues in $\{1, \zeta_5^2\}$, $\Ad_{\mathfrak{s}}(\bar{\rho}_5(T_{E_1}))$ has eigenvalues in $\{1, \zeta_5^2, \zeta_5^{-2}\}$. Since $\bar{\rho}_5(T_{E_1}) \notin Z(\bS) = \{1\}$ and $\mathfrak{s}$ carries the compact real form $\mathfrak{s} \cap \mathfrak{su}(N_g)$ invariant under $\Ad(\PU(N_g))$, $\zeta_5^2$ and $\zeta_5^{-2}$ occur with equal positive multiplicity $a_+ \ge 1$ and $1$ with multiplicity $a_0 \ge 1$, giving $\tr\Ad_{\mathfrak{s}}(\bar{\rho}_5(T_{E_1})) = a_0 - a_+ \phi \in K_0$. Thus $\phi \in K_0$, so $\QQ(\sqrt{5}) \subseteq K_0 \subseteq K$; as $K/\QQ(\sqrt{5})$ is biquadratic abelian, $K/K_0$ is Galois.
+\item \emph{Vinberg $K_0$-form $\bS_0$ and $\bar{\rho}_5(r) \in \bS_0(K_0)$:} By Vinberg's Theorem~\cite[Theorem~1]{Vinberg1971} (cf.~\cite[\S10]{Weisfeiler1984}), since $\Ad(\Gamma)$ is Zariski-dense in $\bS$ and finitely generated with entries in $\cO_K$, $\bS$ descends to a connected adjoint absolutely simple $K_0$-group $\bS_0$ ($\bS_0 \times_{K_0} \overline{K} \cong \bS$) with $\Ad(\Gamma) \subset \bS_0(\cO_{K_0}[1/M])$ for some integer $M \ge 1$. Because $\bar{\rho}_5(r) \in \bS_0(\overline{K})$ normalizes $\Ad(\Gamma) \subset \bS_0(K_0)$, for every $\sigma \in \mathrm{Gal}(\overline{K}/K_0)$ and $\gamma \in \Ad(\Gamma)$, $\sigma(\bar{\rho}_5(r))^{-1}\bar{\rho}_5(r)$ centralizes $\Ad(\Gamma)$ inside the centerless group $\bS_0(\overline{K})$, forcing $\sigma(\bar{\rho}_5(r)) = \bar{\rho}_5(r)$ and hence $\bar{\rho}_5(r) \in \bS_0(K_0)$ by Galois descent.
+\item \emph{Simply connected commutator lift and Weisfeiler's Theorem~10.1:} Let $\pi : \widetilde{\bS}_0 \to \bS_0$ be the simply connected cover over $K_0$, with central kernel $Z = Z(\widetilde{\bS}_0)$. The commutator $[\tilde{x}, \tilde{y}] \in \widetilde{\bS}_0$ depends only on $\pi(\tilde{x}), \pi(\tilde{y})$, defining a $K_0$-morphism $\kappa : \bS_0 \times \bS_0 \to \widetilde{\bS}_0$ with $\pi(\kappa(x, y)) = [x, y]$ and $\kappa(\bS_0(K_0) \times \bS_0(K_0)) \subseteq \widetilde{\bS}_0(K_0)$. Because $\Mod^+(V_g)$ (and hence its index-$2$ subgroup $K_{g, 0}$) is finitely generated~\cite{Wajnryb1998} and $K_{g, 0}$ is perfect (Lemma~\ref{lem:perfection}(4)), each element of a finite generating set $\{s_1, \dots, s_t\}$ of $K_{g, 0}$ is a finite product of commutators $s_j = \prod_\ell [a_{j,\ell}, b_{j,\ell}]$. Let $\widetilde{\Gamma}_0 \le \widetilde{\bS}_0(\cO_{K_0}[1/M'])$ be the finitely generated subgroup generated by $\{\kappa(\bar{\rho}_5(a_{j,\ell}), \bar{\rho}_5(b_{j,\ell}))\}$. Then $\pi(\widetilde{\Gamma}_0) = \Gamma$, $\widetilde{\Gamma}_0$ is Zariski-dense in $\widetilde{\bS}_0$, and $\Ad(\widetilde{\Gamma}_0) = \Ad(\Gamma)$ has trace field $K_0$. By Weisfeiler's Strong Approximation Theorem~\cite[Theorem~10.1]{Weisfeiler1984}, for all but finitely many prime ideals $\mathfrak{q}_0$ of $\cO_{K_0}$, $\widetilde{\Gamma}_0 \bmod \mathfrak{q}_0 = \widetilde{\bS}_0(\FF_{\mathfrak{q}_0})$. Projecting via $\pi \bmod \mathfrak{q}_0$ gives
+\[
+\bar{\rho}_5(K_{g, 0}) \bmod \mathfrak{q}_0 \;=\; \pi_{\mathfrak{q}_0}\bigl(\widetilde{\bS}_0(\FF_{\mathfrak{q}_0})\bigr) \;=\; [\bS_0(\FF_{\mathfrak{q}_0}), \bS_0(\FF_{\mathfrak{q}_0})] \;=:\; Q_{\mathfrak{q}_0},
+\]
+which is finite non-abelian simple for all sufficiently large $\mathfrak{q}_0$.
+\item \emph{Chebotarev extension to $\Mod^+(V_g)$:} Lift $\bar{\rho}_5(r) \in \bS_0(K_0)$ to $\tilde{r} \in \widetilde{\bS}_0(L)$ over a finite Galois extension $L/K_0$. By Chebotarev's Density Theorem, infinitely many prime ideals $\mathfrak{q}_0 \nmid 5M'$ of $\cO_{K_0}$ split completely in $L$. For every sufficiently large such $\mathfrak{q}_0$, $\tilde{r}$ is integral at a prime $\mathfrak{Q} \mid \mathfrak{q}_0$ of $\cO_L$ with $\cO_L/\mathfrak{Q} \cong \FF_{\mathfrak{q}_0}$, so $\tilde{r} \bmod \mathfrak{Q} \in \widetilde{\bS}_0(\FF_{\mathfrak{q}_0})$ and $\bar{\rho}_5(r) \bmod \mathfrak{q}_0 \in Q_{\mathfrak{q}_0}$, producing a surjection $\varphi_{\mathfrak{q}_0} : \Mod^+(V_g) \twoheadrightarrow Q_{\mathfrak{q}_0}$. Since $\mathfrak{q}_0 \nmid 5M'$, the reduction kernel of $\bS_0(\cO_{K_0, \mathfrak{q}_0}) \to \bS_0(\FF_{\mathfrak{q}_0})$ is pro-$p$ ($p := \charac(\FF_{\mathfrak{q}_0}) \neq 5$) and cannot contain the order-$5$ element $\bar{\rho}_5(T_{D_1})$, ensuring $\varphi_{\mathfrak{q}_0}(T_{D_1}) \neq 1$ and hence $\varphi_{\mathfrak{q}_0}(\Tw(V_g)) = Q_{\mathfrak{q}_0}$ by Lemma~\ref{lem:perfection}(3) and simplicity of $Q_{\mathfrak{q}_0}$. Letting $\charac(\FF_{\mathfrak{q}_0}) \to \infty$ gives infinitely many pairwise non-isomorphic quotients. \qedhere
+\end{enumerate}
+\end{proof}
+
+At $g = 2$, diagonal rescaling eliminates $\sqrt{\phi}$ altogether and replaces Strong Approximation with a short elementary proof valid for every single prime $p \equiv 1 \pmod{40}$.
+
+\begin{theorem}[Elementary genus-$2$ Fibonacci theorem]\label{thm:tqft-g2}
+Let $D_{\mathrm{sc}} := \diag(1, 1, 1, \phi^{1/2})$ in the dumbbell basis $(e_1, e_2, e_3, e_4)$ of $v_0^\perp(V_2)$. Then:
+\begin{enumerate}
+\item The rescaled representation $\hat{\rho}_5 := D_{\mathrm{sc}}^{-1} \tilde{\rho}_5 D_{\mathrm{sc}}$ maps $\Mod^+(V_2)$ into $\GL_4(\ZZ[\zeta_5])$, with all generator determinants in $\mu_{10} = \langle \pm \zeta_5 \rangle$.
+\item For \emph{every} prime $p \equiv 1 \pmod 5$, the reduction of $\hat{\rho}_5([\Mod^+(V_2), \Mod^+(V_2)])$ modulo a prime above $p$ projects onto $\PSL_4(\FF_p)$.
+\item For \emph{every} prime $p \equiv 1 \pmod{40}$ ($p = 41, 241, 281, 401, \dots$), the reduction of $\hat{\rho}_5$ modulo a prime above $p$ induces an explicit twist-nontrivial surjection $\Mod^+(V_2) \twoheadrightarrow \PSL_4(\FF_p)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \emph{Integrality in $\ZZ[\zeta_5]$.} Setting $\tilde{e}_4 := \phi^{1/2} e_4$ leaves every diagonal generator ($T_{L_1}, T_{L_2}, T_{D_b}$, $R$-matrices), the handle swap $\sigma_{12}$ ($e_1 \leftrightarrow e_2$), and the theta swap $\sigma_{23}$ ($u_1 \leftrightarrow u_3$, fixing $u_2, \tilde{u}_4$) unchanged, while transforming the $F$-matrix to
+\[
+F' := D_{\mathrm{sc}}^{-1} F D_{\mathrm{sc}} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & \phi^{-1} & 1 \\ 0 & 0 & \phi^{-1} & -\phi^{-1} \end{pmatrix} \in \GL_4(\ZZ[\phi]) \subset \GL_4(\ZZ[\zeta_5])
+\]
+(check $(F')^2 = I_4$ via $\phi^{-2} + \phi^{-1} = 1$). Since every generator of $\Mod^+(V_2)$ is a closed word in $T, R, F, \sigma_{12}, \sigma_{23}$, $\hat{\rho}_5(\Mod^+(V_2)) \subseteq \GL_4(\ZZ[\zeta_5])$ with determinants in $\mu_{10}$ (explicit Popescu generator matrices are recorded in Appendix~\ref{app:genus2-matrices}).
+
+(2) \emph{Step~A: Root $\SL_2(\FF_p)$ on $P = \mathrm{span}(e_3, \tilde{e}_4)$ for every $p \equiv 1 \pmod 5$.} Fix a ring surjection $\ZZ[\zeta_5] \twoheadrightarrow \FF_p$ sending $\zeta_5 \mapsto \zeta$ (order $5$), $\theta := \zeta^2$ (order $5$), and $\phi := -(\theta + \theta^{-1}) \in \FF_p^\times$. Reduce $A = \hat{\rho}_5(T_{D_b}) = \diag(1, 1, 1, \theta)$ and $B = \hat{\rho}_5(T_{D_{\tilde{b}}}) = F'\diag(\theta, \theta, 1, \theta)F'$ modulo $p$. On $P = \mathrm{span}(e_3, \tilde{e}_4)$,
+\[
+A|_P = \begin{pmatrix} 1 & 0 \\ 0 & \theta \end{pmatrix}, \qquad B|_P = \begin{pmatrix} \phi^{-2} + \theta\phi^{-1} & \phi^{-1}(1 - \theta) \\ \phi^{-2}(1 - \theta) & \phi^{-1} + \theta\phi^{-2} \end{pmatrix},
+\]
+while on $\mathrm{span}(e_1, e_2)$, $A$ acts as $I_2$ and $B$ acts as $\theta I_2$. Consider $\bar{J} := \langle \bar{A}|_P, \bar{B}|_P \rangle \le \PGL_2(\FF_p)$:
+\begin{itemize}
+\item \emph{Irreducible (not Borel):} The sole eigenlines of $A|_P$ are $\FF_p e_3$ and $\FF_p \tilde{e}_4$; neither is preserved by $B|_P$ because $\phi^{-1}(1 - \theta) \neq 0$ and $\phi^{-2}(1 - \theta) \neq 0$ in $\FF_p$ ($p \neq 5$).
+\item \emph{Not dihedral:} Both $\bar{A}|_P$ and $\bar{B}|_P$ have odd order $5$; in a dihedral group $D_{2k}$, all odd-order elements lie in $C_k$ and commute, whereas $\bar{A}|_P \bar{B}|_P \neq \bar{B}|_P \bar{A}|_P$ (conjugating $B|_P$ by $A|_P$ scales the nonzero $(1, 2)$-entry by $\theta^{-1} \neq 1$ while fixing the diagonal).
+\item \emph{Not $A_4, S_4$, or $A_5$:} $A_4$ and $S_4$ contain no element of order $5$. Because $A|_P$ is diagonal and $B|_P$ is non-diagonal, $g := A|_P B|_P^{-1} \in \SL_2(\FF_p)$ is non-scalar ($g \neq \pm I_2$). In $2\cdot A_5 \le \SL_2(\FF_p)$, every non-scalar element has trace in $\{0, \pm 1, \pm \phi, \pm \phi^{-1}\}$ (a non-scalar element of trace $\pm 2$ is unipotent of projective order $p \ge 11 \nmid 60$). Yet $\tr(g) = 2 - \sqrt{5} \in \FF_p$ (where $\sqrt{5} = 2\phi - 1$); computing the $\ZZ[\phi]$-norms $N_{\QQ(\sqrt{5})/\QQ}(2 - \sqrt{5} - \tau)$ across the seven non-scalar $A_5$ traces $\tau \in \{0, 1, -1, \phi, -\phi, \phi^{-1}, -\phi^{-1}\}$ gives $\{-1, -4, +4, -9, +5, -5, +1\}$, whose prime divisors lie strictly in $\{2, 3, 5\}$, none congruent to $1 \pmod 5$.
+\end{itemize}
+Since $\det(A|_P) = \det(B|_P) = \theta = \zeta^2 \in (\FF_p^\times)^2$, we have $\bar{J} \le \PSL_2(\FF_p)$. By Dickson's classification of subgroups of $\PSL_2(\FF_p)$~\cite[Ch.~II, Hauptsatz~8.27]{Huppert1967}, $\bar{J} = \PSL_2(\FF_p)$. Since $\SL_2(\FF_p)$ is perfect ($p \ge 5$) and $A, B$ act as scalars on $\mathrm{span}(e_1, e_2)$, the commutator subgroup $K_P := [\langle A, B \rangle, \langle A, B \rangle] \le \hat{\rho}_5([\Mod^+(V_2), \Mod^+(V_2)]) \bmod p$ equals $\{I_2\} \times \SL_2(P)$.
+
+\emph{Step~B: Elementary generation of $\SL_4(\FF_p)$.} Put $M' := F'\sigma_{23}F' \in \hat{\rho}_5(\Mod^+(V_2)) \bmod p$ (fixing $e_2$). Direct evaluation yields
+\[
+M'(e_1) = \phi^{-1}(e_3 + \tilde{e}_4), \qquad M'(e_3) = \phi^{-1} e_1 + \phi^{-1} e_3 - \phi^{-2} \tilde{e}_4, \qquad M'(\tilde{e}_4) = e_1 - \phi^{-1} e_3 + \phi^{-2} \tilde{e}_4.
+\]
+Set $v := e_3 - \phi^{-1}\tilde{e}_4$ (satisfying $M'(v) = v$ via $\phi^{-1} + \phi^{-2} = 1$) and $u := e_3 + \tilde{e}_4 = \phi M'(e_1)$ (satisfying $M'(u) = \phi e_1$). The transition matrix from $(e_1, e_3, \tilde{e}_4)$ to $(e_1, v, u)$ has determinant $1 + \phi^{-1} = \phi \in \FF_p^\times$, so $(e_1, v, u)$ is a basis of $V_{134} := \mathrm{span}(e_1, e_3, \tilde{e}_4)$ in which $K_P|_{V_{134}} = \diag(1, \SL_2(\FF_p))$ and $(M' K_P (M')^{-1})|_{V_{134}} = \diag(\SL_2(\FF_p), 1)$. Together these contain $E_{12}(t), E_{21}(t), E_{23}(t), E_{32}(t)$ for all $t \in \FF_p$, whose commutators $[E_{12}(t), E_{23}(1)] = E_{13}(t)$ and $[E_{32}(1), E_{21}(t)] = E_{31}(t)$ generate $\SL_3(V_{134})$ (fixing $e_2$ pointwise, hence inside $\hat{\rho}_5([\Mod^+(V_2), \Mod^+(V_2)]) \bmod p$). Conjugating by $\sigma_{12}$ ($e_1 \leftrightarrow e_2$) gives $\SL_3(V_{234})$ (fixing $e_1$ pointwise), and together $\SL_3(V_{134})$ and $\SL_3(V_{234})$ generate all of $\SL_4(\FF_p)$.
+
+(3) When $p \equiv 1 \pmod{40}$, every element of $\mu_{10} \subset \FF_p^\times$ is a $4$th power in $\FF_p^\times$, so every generator of $\hat{\rho}_5(\Mod^+(V_2)) \bmod p$ projects into $\PSL_4(\FF_p)$. Together with~(2) and $\bar{A} \neq 1$, this gives an explicit twist-nontrivial surjection $\Mod^+(V_2) \twoheadrightarrow \PSL_4(\FF_p)$.
+\end{proof}
+
+\begin{proposition}[Extended $\Mod^\pm(V_g)$ via purely algebraic duality]\label{prop:tqft-duality}
+For every $g \ge 2$, let $\rho \in \Mod^\pm(V_g) \setminus \Mod^+(V_g)$ be orientation-reversing planar reflection fixing the caterpillar spine $\Gamma_g$ setwise. Then for all sufficiently large Chebotarev primes $\mathfrak{q}_0$ of Theorem~\ref{thm:tqft-master} (and all primes $p \equiv 1 \pmod{40}$ at $g = 2$), $\Mod^\pm(V_g)$ surjects twist-nontrivially onto the index-$2$ almost-simple duality extension $Q_{\mathfrak{q}_0} \rtimes \langle \tau_{\mathrm{dual}} \rangle$ (and $\PSL_4(\FF_p) \rtimes \langle \tau_{\mathrm{dual}} \rangle$ at $g = 2$).
+\end{proposition}
+
+\begin{proof}
+In the orthonormal spine basis of $v_0^\perp$, every $X = \tilde{\rho}_5(f) \in \U(N_g, \cO_K)$ satisfies $\overline{X}^T X = I_{N_g}$, while $\rho$ acts by entrywise complex conjugation (inverting $\zeta_5^2 \mapsto \zeta_5^{-2}$ and fixing the real $F$-matrix), yielding the purely algebraic identity
+\begin{equation}\label{eq:alg-duality}
+\tilde{\rho}_5(\rho f \rho^{-1}) \;=\; \overline{\tilde{\rho}_5(f)} \;=\; \bigl(\tilde{\rho}_5(f)^{-1}\bigr)^T \qquad (\forall f \in \Mod^+(V_g)).
+\end{equation}
+For $g \ge 3$, the induced algebraic duality automorphism $\tau_{\mathrm{dual}}$ of $\bS_0(\overline{K})$ stabilizes $\Ad(\Gamma) \subset \bS_0(K_0)$ via $\rho$-conjugation, so $\sigma(\tau_{\mathrm{dual}}) = \tau_{\mathrm{dual}}$ for all $\sigma \in \mathrm{Gal}(\overline{K}/K_0)$ by Zariski-density. Thus $\tau_{\mathrm{dual}}$ is a $K_0$-defined algebraic outer automorphism of $\bS_0$ (defined over $\cO_{K_0}[1/M'']$, lying in the non-identity component of $\Aut(\bS_0) = \bS_0 \rtimes \langle \tau_{\mathrm{dual}} \rangle$ since $v_0^\perp \not\cong (v_0^\perp)^*$ by Step~4(3) of Theorem~\ref{thm:tqft-master}). In the rescaled $g = 2$ basis $\hat{\rho}_5 = D_{\mathrm{sc}}^{-1} \tilde{\rho}_5 D_{\mathrm{sc}}$ over $\ZZ[\zeta_5]$,~\eqref{eq:alg-duality} becomes $\overline{\hat{X}} = H^{-1}(\hat{X}^{-1})^T H$ with $H = D_{\mathrm{sc}}^2 = \diag(1, 1, 1, \phi) \in \GL_4(\ZZ[\zeta_5])$. Because this conjugation is purely algebraic, it commutes with reduction modulo every good Chebotarev prime $\mathfrak{q}_0$ (and every $p \equiv 1 \pmod{40}$ at $g = 2$). For all sufficiently large $\mathfrak{q}_0$ at $g \ge 3$, $\tau_{\mathrm{dual}} \bmod \mathfrak{q}_0$ induces either the nontrivial graph automorphism (split case) or the order-$2$ Frobenius field automorphism (twisted case) of $Q_{\mathfrak{q}_0}$, both strictly outer since $Q_{\mathfrak{q}_0}$ is Zariski-dense in $\bS_{0,\overline{\FF}_{\mathfrak{q}_0}}$ for large $\mathfrak{q}_0$; at $g = 2$, $\hat{X} \mapsto H^{-1}(\hat{X}^{-1})^T H$ is the composition of inverse-transpose with $\Ad(H^{-1}) \in \PGL_4(\FF_p)$, hence lies outside $\PGL_4(\FF_p)$ (and in particular outside $\Inn(\PSL_4(\FF_p))$) and is strictly outer for every $p \equiv 1 \pmod{40}$. This produces the stated surjection onto $Q_{\mathfrak{q}_0} \rtimes \langle \tau_{\mathrm{dual}} \rangle$ (and $\PSL_4(\FF_p) \rtimes \langle \tau_{\mathrm{dual}} \rangle$).
+\end{proof}
+
+\section{Universal twist-torus and \texorpdfstring{$p$}{p}-rank obstructions}\label{sec:obstructions}
+
+We now prove Theorem~\ref{thm:obstructions}, showing that every twist-nontrivial simple quotient of $K_{g, b}$ ($g \ge 3$) must contain a full rank-$g$ commuting twist torus $(\ZZ/m\ZZ)^g$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}]
+Part~(2) was established in Lemma~\ref{lem:centralizer-engine}(2)--(3). We prove~(1) and~(3).
+
+\smallskip\noindent
+\emph{Step~1: No power coincidence ($x_1^k = x_2^k \implies m \mid k$).}
+Let $\cG_{\mathrm{ns}}(V_g, b)$ be the graph whose vertices are isotopy classes of non-separating meridian disks in $V_g \setminus B_1$, with $D \sim D'$ iff $D \cap D' = \emptyset$ and $V_g \setminus (D \cup D')$ is connected. By Lemma~\ref{lem:perfection}(1), every edge of $\cG_{\mathrm{ns}}(V_g, b)$ is $K_{g, b}$-conjugate to $(D_1, D_2)$. We check that $\cG_{\mathrm{ns}}(V_g, b)$ is connected for $g \ge 3$: any two non-separating meridians $D, D'$ are joined by a path of disjoint non-separating meridians via innermost-arc disk surgery (if $D$ is surgered into $D^{(1)}, D^{(2)}$, then $[D] = [D^{(1)}] + [D^{(2)}] \neq 0$ in $H_2(V_g, \partial V_g; \ZZ) \cong \ZZ^g$, so at least one of $D^{(1)}, D^{(2)}$ is non-separating with strictly fewer intersections with $D'$); and if a disjoint pair $D \cup D'$ separates $V_g$ into $V_r \sqcup V_s$, Euler characteristic gives $r + s = g - 1 \ge 2$, so $\max(r, s) \ge 1$ supplies a non-separating meridian $D''$ in the larger piece (disjoint from $B_1$) with $D \sim D'' \sim D'$. Consequently, $x_1^k = x_2^k$ propagates along $\cG_{\mathrm{ns}}(V_g, b)$ to force $\varphi(T_D)^k = x_1^k$ for every non-separating meridian $D \subset V_g \setminus B_1$. Because $K_{g, b}$ acts transitively on non-separating meridians, $x_1^k$ commutes with every $\varphi(T_D)$ and is fixed by $K_{g, b}$-conjugation, whence $x_1^k \in Z(Q) = 1$, i.e.\ $m \mid k$.
+
+\smallskip\noindent
+\emph{Step~2: Exact free rank $g$.}
+Suppose $x_1^{a_1} \cdots x_g^{a_g} = 1$. For any $i \neq j$, the element $u_{ij} := \sigma_i \tau_{ij} \in K_{g, b}$ (handle swap $\tau_{ij}$ composed with handle-$i$ flip $\sigma_i$) swaps $D_i \leftrightarrow D_j$ and fixes the remaining $g - 2$ meridians. Conjugating the relation by $\varphi(u_{ij})$ gives $x_i^{a_j} x_j^{a_i} \prod_{\ell \neq i, j} x_\ell^{a_\ell} = 1$; dividing yields $x_i^{a_i - a_j} = x_j^{a_i - a_j}$, so $m \mid (a_i - a_j)$ by Step~1. Hence $a_1 \equiv \dots \equiv a_g \equiv a \pmod m$, giving $(x_1 x_2 \cdots x_g)^a = 1$ for every cut system of $V_g \setminus B_1$ (since $\Mod^+(V_g, b)$ acts transitively on cut systems and a handle flip fixes $\{D_1, \dots, D_g\}$ setwise with $\det = -1$, so $K_{g, b}$ acts transitively on cut systems).
+
+Explicitly, let $D_1' := \partial(1^+ \cup 2^+)$ on $S^2 \setminus \bigl(\bigcup_{i=1}^g (i^+ \cup i^-) \cup B_1\bigr)$. Cutting $S^2$ along $D_1'$ splits it into $\{1^+, 2^+\}$ and $\{1^-, 2^-, 3^\pm, \dots, g^\pm\}$; regluing either $1^+ \sim 1^-$ or $2^+ \sim 2^-$ boundary-connect-sums two $3$-balls along one disk into a single $3$-ball, so both $\{D_1', D_2, D_3, \dots, D_g\}$ and $\{D_1, D_1', D_3, \dots, D_g\}$ are complete cut systems $K_{g, b}$-conjugate to $\{D_1, \dots, D_g\}$. Applying the relation to both gives
+\[
+\bigl(\varphi(T_{D_1'}) x_2 \cdots x_g\bigr)^a = 1 \qquad \text{and} \qquad \bigl(x_1 \varphi(T_{D_1'}) x_3 \cdots x_g\bigr)^a = 1.
+\]
+Dividing both by $(x_1 x_2 \cdots x_g)^a = 1$ yields $x_1^a = \varphi(T_{D_1'})^a = x_2^a$, so $m \mid a$ by Step~1. Thus $A := \langle x_1, \dots, x_g \rangle \cong (\ZZ/m\ZZ)^g$. Picking any prime $p \mid m$ produces an elementary abelian subgroup $(\ZZ/p\ZZ)^g \le Q$, proving $m(Q) \ge g$.
+
+\smallskip\noindent
+\emph{Step~3: Explicit $p$-rank exclusions.}
+\begin{itemize}
+\item \emph{$\PSL_2(q)$ ($q \ge 4$):} Ruled out for all $g \ge 3$ by Lemma~\ref{lem:centralizer-engine}(3) (and for prime $q = p$, also by $m(\PSL_2(\FF_p)) \le 2 < g$).
+\item \emph{$\PSL_3(\FF_p)$ ($p$ prime):} A Sylow $p$-subgroup is the non-abelian Heisenberg group $U_3(\FF_p)$ of order $p^3$, so every abelian $p$-subgroup has order at most $p^2$ and $m_p(Q) = 2$. For any prime $r \neq p$, let $E \le Q$ be an elementary abelian $r$-subgroup with preimage $\widetilde{E} \le \SL_3(\FF_p)$. If $r \neq 3$ or $3 \nmid (p - 1)$, then $\gcd(r, |Z(\SL_3(\FF_p))|) = 1$, so $E$ lifts to an abelian $r$-subgroup of $\SL_3(\FF_p)$, which diagonalizes over $\overline{\FF}_p$ inside a rank-$2$ torus, giving $m_r(Q) \le 2$. If $r = 3 \mid (p - 1)$, then $|Z| = 3$: if $\widetilde{E}$ is abelian, it embeds in the rank-$2$ diagonal torus of $\SL_3(\overline{\FF}_p)$, so $E = \widetilde{E}/Z$ has rank at most $2$; if $\widetilde{E}$ is non-abelian, then since irreducible $\overline{\FF}_p$-representations of a finite $3$-group ($3 \neq p$) have degrees dividing $|\widetilde{E}|$ (powers of $3$), the faithful $3$-dimensional module $\overline{\FF}_p^3$ must be irreducible (a $1 + 1 + 1$ split makes $\widetilde{E}$ abelian, and no $2$-dimensional irrep exists). Schur's lemma gives $Z(\widetilde{E}) = Z = [\widetilde{E}, \widetilde{E}] \cong C_3$, so $\widetilde{E}$ is extraspecial of order $3^{1 + 2k}$ with faithful irrep degree $3^k = 3 \implies k = 1$, giving $|E| = 3^2$ and $m_3(Q) = 2$. Hence $m(\PSL_3(\FF_p)) = 2 < g$.
+\item \emph{$\PSU_3(\FF_p)$ ($p$ odd prime; $\PSU_3(\FF_2)$ is soluble):} Its Sylow $p$-subgroup is non-abelian of order $p^3$, so $m_p(Q) = 2$; for every prime $r \neq p$, the embedding $\PSU_3(\FF_p) \hookrightarrow \PSL_3(\FF_{p^2})$ and the identical $\overline{\FF}_p$-argument give $m_r(Q) \le 2$, so $m(\PSU_3(\FF_p)) = 2 < g$.
+\item \emph{$A_n$ ($n < 2g$):} $m_2(A_n) = 2\lfloor n/4 \rfloor \le \lfloor n/2 \rfloor$ and $m_p(A_n) = \lfloor n/p \rfloor \le \lfloor n/2 \rfloor$ for all odd primes $p$, so $m(A_n) \le \lfloor n/2 \rfloor < g$.
+\item \emph{Sporadic simple groups:} Exact $p$-ranks from Gorenstein--Lyons--Solomon~\cite[Table~5.6.1]{GLS3} are $m(M_{11}) = 2$, $m(M_{12}) = m(J_1) = 3$, $m(M_{22}) = m(J_2) = m(J_3) = m(M_{23}) = m(HS) = m(McL) = 4$, and $m(M_{24}) = 6$, yielding the stated genus exclusions. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:obstructions} yields an immediate one-line alternative proof of Theorem~\ref{thm:main-minimality} at $g = 3$ (since $m(A_5) = m(\PSL_3(2)) = 2 < 3$) and eliminates $17$ of the $20$ finite simple groups of order $\le 20{,}160$ at $g = 4$ in one stroke, leaving only $\PSL_2(16)$, $\PSL_3(4)$, and $A_8$, which fall immediately to Lemma~\ref{lem:centralizer-engine}(3)--(4).
+\end{remark}
+
+\section{Discussion}\label{sec:discussion}
+
+With Part~1 of Problem~24 settled completely across all genera $g \ge 1$ in both orientation conventions, the minimal-quotient picture for the handlebody group $\Mod(V_g)$ now stands beside those of $\Aut(F_n)$~\cite{BKP2019}, $\Mod(S_g)$~\cite{KP2020}, and the braid groups~\cite{Kolay2023}. The striking feature of the handlebody group is the contrast between small quotients and large simple quotients: on the smallest scale ($g \ge 3$), the infinitely generated twist group $\Tw(V_g)$ is completely invisible and $\Mod^+(V_g)$ behaves rigidly like $\Out(F_g)$, whereas at large scale, vacuum-normalized Fibonacci TQFT reveals infinitely many direct twist-nontrivial simple quotients of Lie type in every genus $g \ge 2$.
+
+Several concrete questions on Part~2 remain open and invite further work:
+\begin{enumerate}
+\item \emph{Exact Zariski closure in Theorem~\ref{thm:tqft-master} ($g \ge 3$):} Step~4(3) identifies the connected adjoint simple group $\bS \subset \PGL_{N_g}$ as one of the non-self-dual types $A_n, D_{2k+1}$, or $E_6$ (with $\bS = \PGL_4$ at $g = 2$). Determining whether $\bS = \PGL_{N_g}$ holds for every $g \ge 3$---parallel to Larsen--Wang~\cite{LarsenWang2005} for $\Mod^+(S_g)$---would pin down the exact family of finite simple quotients $\PSL_{N_g}(\FF_{\mathfrak{q}_0})$ or $\PSU_{N_g}(\FF_{\mathfrak{q}_0})$ in every genus.
+\item \emph{Direct twist-nontrivial simple quotients of $\Mod^\pm(V_g)$:} Proposition~\ref{prop:tqft-duality} shows that the Fibonacci TQFT maps $\Mod^\pm(V_g)$ onto the index-$2$ almost-simple duality extension $Q_{\mathfrak{q}_0} \rtimes \langle \tau_{\mathrm{dual}} \rangle$ because $v_0^\perp$ is non-self-dual. Constructing a self-dual integral TQFT representation (or another geometric action) of $\Mod^\pm(V_g)$ where $\rho$ acts innerly would yield infinitely many direct twist-nontrivial \emph{simple} quotients of the extended handlebody group itself.
+\item \emph{Smallest twist-nontrivial finite simple quotient:} For each $g \ge 3$, Theorem~\ref{thm:part1}(1) shows that every twist-nontrivial simple quotient $Q$ satisfies $|Q| > |\PSL_g(2)|$, and Theorem~\ref{thm:obstructions} forces $m(Q) \ge g$ and at least $3g - 3$ commuting conjugates of a meridian twist.
+\end{enumerate}
+
+Motivated by the inductive centralizer obstruction~\eqref{eq:inductive-bound}, the exponential minimal permutation degree of Theorem~\ref{thm:perm-deg}, and the super-exponential order of $|\PSL_g(2)| \asymp 2^{g^2 - 1}$ versus $|\Sp_{2g}(2)| \asymp 2^{2g^2 + g}$, we suspect that twist-nontriviality imposes a much steeper order threshold than $|\PSL_g(2)|$.
+
+\begin{conjecture}\label{conj:smallest-tw-nontriv}
+Let $q_{\mathrm{tw}}(g)$ denote the minimum order of a finite non-abelian simple group $Q$ admitting a twist-nontrivial surjection $\Mod^+(V_g) \twoheadrightarrow Q$. Then $\lim_{g \to \infty} q_{\mathrm{tw}}(g) / |\PSL_g(2)| = \infty$.
+\end{conjecture}
+
+Whether $\log_2 q_{\mathrm{tw}}(g)$ actually reaches the $(2 - o(1)) g^2$ growth rate of $|\Sp_{2g}(2)|$, or instead stabilizes near an intermediate exponential-in-$g^2$ threshold, remains an open question.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\clearpage
+\appendix
+\section{Centralizer bounds for sporadic and exceptional simple groups}\label{app:cfsg}
+
+This appendix collects the complete numerical verification tables supporting the sporadic and exceptional cases (Sections~\ref{subsec:sporadic} and~\ref{subsec:exceptional}) in the proof of Theorem~\ref{thm:main-minimality}.
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrlrr@{}}
+\toprule
+Group $Q$ & $g_0(Q)$ & $2|\PSL_{g_0 - 1}(2)|$ & Max prime-order centralizer $C_Q(y)$~\cite{ATLAS} & $\max_{y\neq 1}|C_Q(y)|$ & Margin \\
+\midrule
+$M_{11}$ & $4$ & $336$ & \texttt{2A}: $\GL_2(3)$ & $48$ & $7.00\times$ \\
+$M_{12}$ & $5$ & $40{,}320$ & \texttt{2A}: $2 \times S_5$ & $240$ & $168\times$ \\
+$J_1$ & $5$ & $40{,}320$ & \texttt{2A}: $2 \times A_5$ & $120$ & $336\times$ \\
+$M_{22}$ & $5$ & $40{,}320$ & \texttt{2A}: $2^4 : S_4$ & $384$ & $105\times$ \\
+$J_2$ & $5$ & $40{,}320$ & \texttt{2A}: $2^{1+4}_- : A_5$ & $1{,}920$ & $21.0\times$ \\
+$M_{23}$ & $6$ & $19{,}998{,}720$ & \texttt{2A}: $2^4 : \PSL_3(2)$ \,(even $|M_{23}| < 2|\PSL_5(2)|$) & $2{,}688$ & $7{,}440\times$ \\
+$HS$ & $6$ & $19{,}998{,}720$ & \texttt{2A}: $4 \cdot 2^4 : S_5$ & $7{,}680$ & $2{,}604\times$ \\
+$J_3$ & $6$ & $19{,}998{,}720$ & \texttt{2A}: $2^{1+4}_- : A_5$ & $1{,}920$ & $10{,}416\times$ \\
+$M_{24}$ & $6$ & $19{,}998{,}720$ & \texttt{2A}: $2^{1+6}_+ : \PSL_3(2)$ & $21{,}504$ & $930\times$ \\
+$McL$ & $6$ & $19{,}998{,}720$ & \texttt{2A}: $2 \cdot A_8$ \,($|C(3A)| = 29{,}160$) & $40{,}320$ & $496\times$ \\
+$He$ & $6$ & $19{,}998{,}720$ & \texttt{2A}: $2^2 \cdot \PSL_3(4) \cdot 2$ & $161{,}280$ & $124\times$ \\
+$Ru$ & $7$ & $40{,}317{,}419{,}520$ & \texttt{2A}: $2 \cdot 2^{4+6} : S_5$ & $245{,}760$ & $164{,}052\times$ \\
+$Suz$ & $7$ & $40{,}317{,}419{,}520$ & \texttt{3A}: $3 \cdot \PSU_4(3)$ & $9{,}797{,}760$ & $4{,}115\times$ \\
+$O'N$ & $7$ & $40{,}317{,}419{,}520$ & \texttt{2A}: $4 \cdot \PSL_3(4) \cdot 2$ & $161{,}280$ & $249{,}984\times$ \\
+$Co_3$ & $7$ & $40{,}317{,}419{,}520$ & \texttt{2A}: $2 \cdot \Sp_6(2)$ & $2{,}903{,}040$ & $13{,}888\times$ \\
+$Co_2$ & $7$ & $40{,}317{,}419{,}520$ & \texttt{2A}: $2^{1+8}_+ \cdot \Sp_6(2)$ & $743{,}178{,}240$ & $54.3\times$ \\
+$Fi_{22}$ & $7$ & $40{,}317{,}419{,}520$ & \texttt{2A}: $2 \cdot \PSU_6(2)$ & $18{,}393{,}661{,}440$ & $2.19\times$ \\
+$HN$ & $8$ & $3.277 \times 10^{14}$ & \texttt{2A}: $2 \cdot HS \cdot 2$ \,(even $|HN| < 2|\PSL_7(2)|$) & $177{,}408{,}000$ & $1.85 \times 10^6\times$ \\
+$Ly$ & $8$ & $3.277 \times 10^{14}$ & \texttt{3A}: $3 \cdot McL$ & $2{,}694{,}384{,}000$ & $121{,}623\times$ \\
+$Th$ & $8$ & $3.277 \times 10^{14}$ & \texttt{2A}: $2^{1+8}_+ \cdot A_9$ & $92{,}897{,}280$ & $3.53 \times 10^6\times$ \\
+$Fi_{23}$ & $8$ & $3.277 \times 10^{14}$ & \texttt{2A}: $2 \cdot Fi_{22}$ & $129{,}123{,}503{,}308{,}800$ & $2.54\times$ \\
+$Co_1$ & $8$ & $3.277 \times 10^{14}$ & \texttt{3A}: $3 \cdot Suz$ & $1{,}345{,}036{,}492{,}800$ & $243.6\times$ \\
+$J_4$ & $9$ & $1.070 \times 10^{19}$ & \texttt{2A}: $2^{1+12}_+ \cdot 3 \cdot M_{22} \cdot 2$ & $21{,}799{,}895{,}040$ & $4.91 \times 10^8\times$ \\
+$Fi_{24}'$ & $10$ & $1.399 \times 10^{24}$ & \texttt{2A}: $2 \cdot Fi_{22} \cdot 2$ \,(even $|Fi_{24}'| < 2|\PSL_9(2)|$) & $2.582 \times 10^{14}$ & $5.42 \times 10^9\times$ \\
+$\mathbb{B}$ & $11$ & $7.329 \times 10^{29}$ & \texttt{2A}: $2 \cdot {}^2E_6(2) \cdot 2$ & $3.061 \times 10^{23}$ & $2.39 \times 10^6\times$ \\
+$\mathbb{M}$ & $14$ & $4.322 \times 10^{50}$ & \texttt{2A}: $2 \cdot \mathbb{B}$ & $8.310 \times 10^{33}$ & $5.20 \times 10^{16}\times$ \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{Elimination of all $26$ sporadic simple groups in Theorem~\ref{thm:main-minimality} via $g_0(Q) := \min\{g \ge 4 : |Q| \le |\PSL_g(2)|\}$ and the inductive bound $\max_{y\neq 1}|C_Q(y)| \ge 2|\PSL_{g_0(Q) - 1}(2)|$.}
+\label{tab:sporadics}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{0.27\textwidth}rl>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+Family $Q$ & $D$ & $c_1$ & Max simple factor $T$ of $C_Q(y)$ (semisimple \& unipotent, all $p$) & $D_{\max}$ & Min $g$ & Verification of failure of~\eqref{eq:exc-ineq} \\
+\midrule
+${}^2B_2(q)$ ($q \ge 8$) & $5$ & --- & None: all centralizers soluble~\cite{Suzuki1962} & $0$ & --- & Immediate via Lemma~\ref{lem:centralizer-engine}(4) \\
+${}^2G_2(q)$ ($q \ge 27$) & $7$ & $0.96$ & Semisimple: $\PSL_2(q)$; unipotent: soluble & $3$ & $g \ge 6$ & $\frac{3}{7}(g^2 - 1.35) < (g-1)^2 - 2$ ($14.9 < 23$ at $g=6$) \\
+$G_2(q)$ ($q \ge 3$) & $14$ & $0.87$ & Semisimple: $\PSL_3(q), \PSU_3(q)$; unipotent ($p=2,3$ incl.): $\le \PSL_2(q)$ & $8$ & $q=3: 5$; $q \ge 4: 6$ & $q=3$: $|T| \le 6{,}048 < 20{,}160$; $g \ge 6$: $\frac{4}{7}(g^2 - 1.21) < (g-1)^2 - 2$ ($19.9 < 23$) \\
+${}^3D_4(q)$ ($q \ge 2$) & $28$ & $0.78$ & Semisimple \& unipotent: $\PSL_2(q^3)$ ($D=9$); others $\le D=8$ & $9$ & $g \ge 6$ & $\frac{9}{28}(g^2 - 1.05) < (g-1)^2 - 2$ ($11.2 < 23$ at $g=6$) \\
+${}^2F_4(q)'$ ($q \ge 2$) & $26$ & $0.87^*$ & $q=2$: soluble ($\max|C| = 10{,}240$); $q \ge 8$: $\le \PSU_3(q)$ ($8$) / ${}^2B_2(q)$ ($5$) & $8$ & $q=2: 6$; $q \ge 8: 9$ & $q=2$: soluble; $g \ge 9$: $\frac{8}{26}(g^2 - 1.21) < (g-1)^2 - 2$ ($24.6 < 62$) \\
+$F_4(q)$ ($q \ge 2$) & $52$ & $0.73$ & Semisimple: $B_4$ ($36$); unipotent~\cite[Table~22.1.4]{LiebeckSeitz2012}: $\le B_3, C_3$ ($21$) & $36$ & $g \ge 8$ & $\frac{9}{13}(g^2 - 0.96) < (g-1)^2 - 2$ ($43.6 < 47$ at $g=8$) \\
+$E_6(q), {}^2E_6(q)$ & $78$ & $0.20$ & Semisimple: $D_5, {}^2D_5$ ($45$); unipotent~\cite[Table~22.1.3]{LiebeckSeitz2012}: $\le A_5, {}^2A_5$ ($35$) & $45$ & $g \ge 9$ & $\frac{45}{78}(g^2 + 0.91) < (g-1)^2 - 2$ ($47.3 < 62$ at $g=9$) \\
+$E_7(q)$ ($q \ge 2$) & $133$ & $0.35$ & Semisimple: $E_6, {}^2E_6$ ($78$); unipotent~\cite[Table~22.1.2]{LiebeckSeitz2012}: $\le D_6$ ($66$), $F_4$ ($52$) & $78$ & $g \ge 12$ & $\frac{78}{133}(g^2 + 0.10) < (g-1)^2 - 2$ ($84.5 < 119$ at $g=12$) \\
+$E_8(q)$ ($q \ge 2$) & $248$ & $0.74$ & Semisimple \& unipotent~\cite[Table~22.1.1]{LiebeckSeitz2012}: $E_7$ ($133$); others $\le D_8$ ($120$) & $133$ & $g \ge 16$ & $\frac{133}{248}(g^2 - 0.98) < (g-1)^2 - 2$ ($136.8 < 223$ at $g=16$) \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{Elimination of all $10$ exceptional families of Lie type in Theorem~\ref{thm:main-minimality} ($|T| < q^{D_{\max}}$ in all eight rows, covering nine families, with $D_{\max} > 0$, including both semisimple and bad-characteristic unipotent centralizers; $^*$for $q \ge 8$).}
+\label{tab:exceptionals}
+\end{table}
+
+\FloatBarrier
+\section{Explicit integral Fibonacci realization in genus two}\label{app:genus2-matrices}
+
+For concreteness, we record explicit matrices in $\GL_4(\ZZ[\zeta_5])$ realizing the rescaled genus-$2$ Fibonacci representation $\hat{\rho}_5 : \Mod^+(V_2) \to \GL_4(\ZZ[\zeta_5])$ of Theorem~\ref{thm:tqft-g2} on Popescu's six generators $a_1, a_2, d, o, t, r$~\cite[Theorem~6]{Popescu2008}. Write $z := \zeta_5$, so $\phi = -(z^2 + z^3)$, $\phi^{-1} = z + z^4$, $\phi^{-2} = 2 + z^2 + z^3$, and $H := D_{\mathrm{sc}}^2 = \diag(1, 1, 1, \phi)$. Define:
+\begin{gather*}
+A_1 = \diag(z^2, 1, z^2, z^2), \qquad A_2 = \diag(1, z^2, z^2, z^2), \qquad O = \diag(1, 1, 1, -z), \\[4pt]
+D = \begin{pmatrix}
+z^2 & 0 & 0 & 0 \\
+0 & z^2 & 0 & 0 \\
+0 & 0 & 2+z+z^2+2z^3 & -1-z-z^2-2z^3 \\
+0 & 0 & 2+z+2z^3 & -1-z-2z^3
+\end{pmatrix}, \\[4pt]
+T = \begin{pmatrix}
+0 & 1 & 0 & 0 \\
+1 & 0 & 0 & 0 \\
+0 & 0 & -\phi^{-2} & 2+z+z^2+z^3 \\
+0 & 0 & -2-z^2-2z^3 & 2+z+z^2+2z^3
+\end{pmatrix}, \qquad
+R = \begin{pmatrix}
+0 & 0 & \phi^{-1} & 1 \\
+0 & z & 0 & 0 \\
+\phi^{-1} & 0 & -1-z-z^3 & 1+z+z^3 \\
+\phi^{-1} & 0 & -1-z-2z^3 & 1+z+2z^3
+\end{pmatrix}.
+\end{gather*}
+Direct polynomial arithmetic in $\ZZ[z]/(z^4 + z^3 + z^2 + z + 1)$ verifies that these six matrices satisfy every relation of Popescu's presentation~\cite[Theorem~6]{Popescu2008}, preserve the Hermitian form $M^\dagger H M = H$ (and hence satisfy the algebraic duality identity $\overline{M} = H^{-1}(M^{-1})^T H$ of Proposition~\ref{prop:tqft-duality}), have determinants
+\[
+\det(A_1) = \det(A_2) = \det(D) = z, \qquad \det(O) = -z, \qquad \det(T) = \det(R) = -z^4 \in \mu_{10},
+\]
+and realize the elements $M' = F'\sigma_{23}F'$ and $\sigma_{12}$ of Theorem~\ref{thm:tqft-g2} identically as
+\[
+(A_1^4 A_2 D) R \;=\; M', \qquad (A_1 A_2 D^4) T \;=\; \sigma_{12}, \qquad O^2 \;=\; \diag(1, 1, 1, z^2) \;=\; A.
+\]
+For every prime $p \equiv 1 \pmod{40}$ (starting with $p = 41$, where $z \equiv 10$, $\phi \equiv 7 \pmod{41}$ and all six determinants $(10, 10, 10, 31, 4, 4)$ are $4$th powers in $\FF_{41}^\times$), reduction modulo $p$ projects these six explicit matrices onto $\PSL_4(\FF_p)$ twist-nontrivially by Theorem~\ref{thm:tqft-g2}.
+
+\begin{thebibliography}{99}
+
+\bibitem{AHHW2026}
+N.~Andrew, S.~Hensel, S.~Hughes, and R.~D.~Wade,
+\emph{Problems on handlebody groups},
+R.~Soc.\ Open Sci.\ \textbf{13} (2026), no.~2, 250502; arXiv:2502.21177.
+
+\bibitem{AschbacherSeitz1976}
+M.~Aschbacher and G.~M.~Seitz,
+\emph{Involutions in Chevalley groups over fields of even order},
+Nagoya Math.\ J.\ \textbf{63} (1976), 1--91.
+
+\bibitem{Bader2024}
+P.~Bader,
+\emph{Prym representations of the handlebody group},
+Geom.\ Dedicata \textbf{218} (2024), no.~3, Art.~59.
+
+\bibitem{BMS1967}
+H.~Bass, J.~Milnor, and J.-P.~Serre,
+\emph{Solution of the congruence subgroup problem for $\mathrm{SL}_n$ ($n \ge 3$) and $\mathrm{Sp}_{2n}$ ($n \ge 2$)},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{33} (1967), 59--137.
+
+\bibitem{BKP2019}
+B.~Baumeister, D.~Kielak, and E.~Pierro,
+\emph{On the smallest non-abelian quotient of $\mathrm{Aut}(F_n)$},
+Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{118} (2019), no.~6, 1547--1591.
+
+\bibitem{BGP2014}
+A.~J.~Berrick, V.~Gebhardt, and L.~Paris,
+\emph{Finite index subgroups of mapping class groups},
+Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{108} (2014), no.~3, 575--599.
+
+\bibitem{BHMV1995}
+C.~Blanchet, N.~Habegger, G.~Masbaum, and P.~Vogel,
+\emph{Topological quantum field theories derived from the Kauffman bracket},
+Topology \textbf{34} (1995), no.~4, 883--927.
+
+\bibitem{Carter1985}
+R.~W.~Carter,
+\emph{Finite Groups of Lie Type: Conjugacy Classes and Complex Characters},
+John Wiley \& Sons, Chichester, 1985.
+
+\bibitem{ATLAS}
+J.~H.~Conway, R.~T.~Curtis, S.~P.~Norton, R.~A.~Parker, and R.~A.~Wilson,
+\emph{Atlas of Finite Groups},
+Oxford University Press, Eynsham, 1985.
+
+\bibitem{Evans1993}
+M.~J.~Evans,
+\emph{$T$-systems of certain finite simple groups},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{113} (1993), no.~1, 9--22.
+
+\bibitem{Funar2021}
+L.~Funar,
+\emph{On mapping class group quotients by powers of Dehn twists and their representations},
+in \emph{Topology and Geometry: A Collection of Essays Dedicated to Vladimir G.~Turaev},
+IRMA Lect.\ Math.\ Theor.\ Phys.\ \textbf{33}, EMS Press, Berlin, 2021, pp.~273--308.
+
+\bibitem{Gilman1977}
+R.~Gilman,
+\emph{Finite quotients of the automorphism group of a free group},
+Canad.\ J.\ Math.\ \textbf{29} (1977), no.~3, 541--551.
+
+\bibitem{GLS3}
+D.~Gorenstein, R.~Lyons, and R.~Solomon,
+\emph{The Classification of the Finite Simple Groups, Number~3},
+Math.\ Surveys Monogr.\ \textbf{40.3}, American Mathematical Society, Providence, RI, 1998.
+
+\bibitem{Hensel2020}
+S.~Hensel,
+\emph{A primer on handlebody groups},
+in \emph{Handbook of Group Actions, Vol.~V},
+Adv.\ Lect.\ Math.\ (ALM) \textbf{48}, International Press, Somerville, MA, 2020, pp.~143--177.
+
+\bibitem{Huppert1967}
+B.~Huppert,
+\emph{Endliche Gruppen~I},
+Grundlehren Math.\ Wiss.\ \textbf{134}, Springer-Verlag, Berlin, 1967.
+
+\bibitem{IshidaSato2017}
+T.~Ishida and M.~Sato,
+\emph{A twisted first homology group of the handlebody mapping class group},
+Osaka J.\ Math.\ \textbf{54} (2017), no.~3, 587--619.
+
+\bibitem{KP2020}
+D.~Kielak and E.~Pierro,
+\emph{On the smallest non-trivial quotients of mapping class groups},
+Groups Geom.\ Dyn.\ \textbf{14} (2020), no.~2, 489--512.
+
+\bibitem{Kolay2023}
+S.~Kolay,
+\emph{Smallest noncyclic quotients of braid and mapping class groups},
+Geom.\ Topol.\ \textbf{27} (2023), no.~6, 2479--2496.
+
+\bibitem{LarsenWang2005}
+M.~Larsen and Z.~Wang,
+\emph{Density of the $\mathrm{SO}(3)$ TQFT representation of mapping class groups},
+Comm.\ Math.\ Phys.\ \textbf{260} (2005), no.~3, 641--658.
+
+\bibitem{LiebeckSeitz2012}
+M.~W.~Liebeck and G.~M.~Seitz,
+\emph{Unipotent and Nilpotent Classes in Simple Algebraic Groups and Lie Algebras},
+Math.\ Surveys Monogr.\ \textbf{180}, American Mathematical Society, Providence, RI, 2012.
+
+\bibitem{LiebeckShalev1996}
+M.~W.~Liebeck and A.~Shalev,
+\emph{Classical groups, probabilistic methods, and the $(2,3)$-generation problem},
+Ann.\ of Math.\ (2) \textbf{144} (1996), no.~1, 77--125.
+
+\bibitem{Luft1978}
+E.~Luft,
+\emph{Actions of the homeotopy group of an orientable $3$-dimensional handlebody},
+Math.\ Ann.\ \textbf{234} (1978), no.~3, 279--292.
+
+\bibitem{MalleSaxlWeigel1994}
+G.~Malle, J.~Saxl, and T.~Weigel,
+\emph{Generation of classical groups},
+Geom.\ Dedicata \textbf{49} (1994), no.~1, 85--116.
+
+\bibitem{McCullough1985}
+D.~McCullough,
+\emph{Twist groups of compact $3$-manifolds},
+Topology \textbf{24} (1985), no.~4, 461--474.
+
+\bibitem{MZ2010}
+M.~Mecchia and B.~Zimmermann,
+\emph{On minimal finite factor groups of outer automorphism groups of free groups},
+Atti Semin.\ Mat.\ Fis.\ Univ.\ Modena Reggio Emilia \textbf{57} (2010), 115--120.
+
+\bibitem{Popescu2008}
+C.~R.~Popescu,
+\emph{A simple presentation of the handlebody group of genus $2$},
+Bull.\ Math.\ Soc.\ Sci.\ Math.\ Roumanie (N.S.) \textbf{54(102)} (2011), no.~1, 83--92; arXiv:0811.4365v1.
+
+\bibitem{Roberts2001}
+J.~Roberts,
+\emph{Irreducibility of some quantum representations of mapping class groups},
+J.\ Knot Theory Ramifications \textbf{10} (2001), no.~5, 763--767.
+
+\bibitem{Spector2021}
+R.~Spector,
+\emph{On the smallest non-trivial action of $\mathrm{SAut}(F_n)$ for small $n$},
+Rose-Hulman Undergrad.\ Math.\ J.\ \textbf{23} (2022), no.~2, Art.~4; arXiv:2108.13152v2.
+
+\bibitem{Suzuki1962}
+M.~Suzuki,
+\emph{On a class of doubly transitive groups},
+Ann.\ of Math.\ (2) \textbf{75} (1962), 105--145.
+
+\bibitem{Tan2024}
+C.~Tan,
+\emph{Smallest nonabelian quotients of surface braid groups},
+Algebr.\ Geom.\ Topol.\ \textbf{24} (2024), no.~7, 3997--4006.
+
+\bibitem{Vinberg1971}
+\`E.~B.~Vinberg,
+\emph{Rings of definition of dense subgroups of semisimple linear groups},
+Math.\ USSR-Izv.\ \textbf{5} (1971), no.~1, 45--55.
+
+\bibitem{Wajnryb1998}
+B.~Wajnryb,
+\emph{Mapping class group of a handlebody},
+Fund.\ Math.\ \textbf{158} (1998), no.~3, 195--228.
+
+\bibitem{Weisfeiler1984}
+B.~Weisfeiler,
+\emph{Strong approximation for Zariski-dense subgroups of semi-simple algebraic groups},
+Ann.\ of Math.\ (2) \textbf{120} (1984), no.~2, 271--315.
+
+\bibitem{Wilson2009}
+R.~A.~Wilson,
+\emph{The Finite Simple Groups},
+Grad.\ Texts in Math.\ \textbf{251}, Springer-Verlag, London, 2009.
+
+\bibitem{Woldar1989}
+A.~J.~Woldar,
+\emph{On Hurwitz generation and genus actions of sporadic groups},
+Illinois J.\ Math.\ \textbf{33} (1989), no.~3, 416--437.
+
+\bibitem{Zim2012}
+B.~P.~Zimmermann,
+\emph{On minimal finite quotients of mapping class groups},
+Rocky Mountain J.\ Math.\ \textbf{42} (2012), no.~4, 1411--1420.
+
+\end{thebibliography}
+
+\end{document}
