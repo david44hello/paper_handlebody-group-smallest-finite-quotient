@@ -1,7 +1,9 @@
 # The smallest non-abelian finite quotient of the handlebody group is PSL_g(2)
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** 1.00 (First version: December 8, 2026)
+**Version:** 1.00 (First version: December 8, 2026)  
+**Preprint (Hexagon Math):** [hexagonmath.org/2612.00846](https://hexagonmath.org/2612.00846)  
+**Preprint (Zenodo):** [10.5281/zenodo.24986594](https://doi.org/10.5281/zenodo.24986594) (all versions; v1.00: [10.5281/zenodo.24986595](https://doi.org/10.5281/zenodo.24986595))
 
 ## Abstract
 
