@@ -1,0 +1,20 @@
+paper_id	tex_label	tex_lines	lean_decl	lean_file	status_target	external_inputs
+Theorem 1.1	thm:perfection	138-140	Handlebody081.Paper.thm_1_1_perfection	Handlebody081/Paper/Statements.lean	PROVED GIVEN	HandlebodyDatum (Luft 1978, Birman ES)
+Theorem 1.2	thm:part1	142-149	Handlebody081.Paper.thm_1_2_part1	Handlebody081/Paper/Statements.lean	PROVED GIVEN	HandlebodyTower, BKP2019Input, CFSGMinimalityInput
+Theorem 1.3	thm:perm-deg	153-160	Handlebody081.Paper.thm_1_3_perm_deg	Handlebody081/Paper/Statements.lean	PROVED GIVEN	HandlebodyTower, BKP2019Input
+Theorem 1.4	thm:hom	166-173	Handlebody081.Paper.thm_1_4_hom	Handlebody081/Paper/Statements.lean	PROVED GIVEN	BMS1967Input
+Theorem 1.5	thm:tqft	177-184	Handlebody081.Paper.thm_1_5_tqft	Handlebody081/Paper/Statements.lean	PROVED GIVEN	HandlebodyTower, TQFTGeneralInput (g=2 unconditional on PopescuG2)
+Theorem 1.6	thm:obstructions	188-195	Handlebody081.Paper.thm_1_6_obstructions	Handlebody081/Paper/Statements.lean	PROVED GIVEN	HandlebodyDatum (p-ranks unconditional)
+Lemma 2.1	lem:perfection	256-267	Handlebody081.Paper.lem_2_1_perfection	Handlebody081/Paper/Statements.lean	PROVED GIVEN	HandlebodyDatum (SAut(F_g) perfection unconditional)
+Corollary 2.2	cor:soluble-reduction	306-313	Handlebody081.Paper.cor_2_2_soluble_reduction	Handlebody081/Paper/Statements.lean	PROVED GIVEN	HandlebodyDatum
+Theorem 2.3	thm:low-genus	321-327	Handlebody081.Paper.thm_2_3_low_genus	Handlebody081/Paper/Statements.lean	PROVED	none (Popescu Thm. 6 presentation concrete as PopescuG2)
+Lemma 3.1	lem:centralizer-engine	353-364	Handlebody081.Paper.lem_3_1_centralizer_engine	Handlebody081/Paper/Statements.lean	PROVED GIVEN	HandlebodyTower (PSL_2(F_q) centralizers unconditional)
+Lemma 3.3	lem:codim1-kill	421-423	Handlebody081.Paper.lem_3_3_codim1_kill	Handlebody081/Paper/Statements.lean	PROVED	none
+Theorem 4.1	thm:main-minimality	437-439	Handlebody081.Paper.thm_4_1_main_minimality	Handlebody081/Paper/Statements.lean	PROVED GIVEN	HandlebodyTower, BKP2019Input, CFSGMinimalityInput
+Lemma 5.1	lem:index2-ext	571-573	Handlebody081.Paper.lem_5_1_index2_ext	Handlebody081/Paper/Statements.lean	PROVED	none
+Proposition 5.2	prop:char-cover	593-595	Handlebody081.Paper.prop_5_2_char_cover	Handlebody081/Paper/Statements.lean	PROVED	none
+Proposition 5.4	prop:outf2	605-607	Handlebody081.Paper.prop_5_4_outf2	Handlebody081/Paper/Statements.lean	PROVED	none (A_6, PSL_2(7) unconditional; Non23Generated parameterized)
+Theorem 6.1	thm:tqft-master	619-624	Handlebody081.Paper.thm_6_1_tqft_master	Handlebody081/Paper/Statements.lean	PROVED GIVEN	HandlebodyTower, TQFTGeneralInput (g=2 & Verlinde/m1>m2 unconditional)
+Theorem 6.2	thm:tqft-g2	712-719	Handlebody081.Paper.thm_6_2_tqft_g2	Handlebody081/Paper/Statements.lean	PROVED	none (Dickson PSL_2(F_p) proved from scratch)
+Proposition 6.3	prop:tqft-duality	749-751	Handlebody081.Paper.prop_6_3_tqft_duality	Handlebody081/Paper/Statements.lean	PROVED GIVEN	HandlebodyTower, TQFTGeneralInput (g=2 unconditional)
+Conjecture 8.1	conj:smallest-tw-nontriv	810-812	-	-	NOT COUNTED	open conjecture

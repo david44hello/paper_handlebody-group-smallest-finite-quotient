@@ -1,0 +1,16 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Handlebody081Registry.thm_1_5_genus2_fibonacci_psl4",
+    "Handlebody081Registry.thm_1_2_low_genus_minimal_quotients",
+    "Handlebody081Registry.thm_1_4_siegel_and_outf2",
+    "Handlebody081Registry.thm_1_6_prank_and_lantern_obstructions"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
