@@ -15,5 +15,5 @@ Lemma 5.1	Handlebody081.Paper.lem_5_1_index2_ext	Handlebody081/Homology/Boundary
 Proposition 5.2	Handlebody081.Paper.prop_5_2_char_cover	Handlebody081/Homology/BoundaryHomology.lean	Lane B	Characteristic-cover abelian normal subgroup obstruction
 Proposition 5.4	Handlebody081.Paper.prop_5_4_outf2	Handlebody081/Homology/BoundaryHomology.lean	Lane B	GL_2(Z) (2,3)-real simple quotient obstruction + unconditional A_6 and PSL_2(7) exclusion
 Theorem 6.1	Handlebody081.Paper.thm_6_1_tqft_master	Handlebody081/TQFT/GeneralGenusTQFT.lean	Lane B	Verlinde dim D_g, 4 D_{g-1}-D_g-1>0, caterpillar connectivity, tensor-simplicity, general-g TQFT
-Theorem 6.2	Handlebody081.Paper.thm_6_2_tqft_g2	Handlebody081/TQFT/Genus2PSL4.lean	Lane B	Z[zeta_5] Popescu matrices (17/17 rels) + Dickson PSL_2(F_p) from scratch + SL_4/PSL_4(F_p) generation
+Theorem 6.2	Handlebody081.Paper.thm_6_2_tqft_g2	Handlebody081/TQFT/Genus2PSL4.lean	Lane B	Z[zeta_5] Popescu matrices (17/17 rels) + order-5 SL_2(F_p) generation criterion (p==1 mod 5) from scratch + SL_4/PSL_4(F_p) generation
 Proposition 6.3	Handlebody081.Paper.prop_6_3_tqft_duality	Handlebody081/TQFT/Genus2PSL4.lean	Lane B	Purely algebraic Hermitian inverse-transpose duality tau_dual strictly outer on PSL_4(F_p) and g>=3

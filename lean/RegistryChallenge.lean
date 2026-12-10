@@ -47,8 +47,34 @@ three standard foundations alone:
    in `PSL_2(𝔽_q)` (`q ≥ 4`), and the 7-conjugate lantern codimension-1 odd orthogonal
    reflection obstruction (Lemma 3.3, `N ≥ 8`, `char ≠ 2`).
 
-Manifold-level identifications with `Mod^+(V_g)` and `Mod^±(V_g)` and external CFSG / BKP /
-BMS / TQFT deductions are formalized separately in the companion library `Handlebody081/`.
+## Algebraic Models, Low-Genus External Identifications, and Higher-Genus Hypotheses
+
+* **Genus-2 presentation equivalence in Lean:** `RegistrySolution.lean` transports the genus-2
+  proofs via an explicit algebraic isomorphism (`popescuIso`) between two Lean copies of the same
+  6-generator, 17-relation presentation: the standalone challenge copy
+  `Handlebody081Registry.PopescuG2` and the companion-library copy `Handlebody081.PopescuG2`.
+* **Low-genus topological identifications (external mathematics, not machine-checked in Lean):**
+  The identifications of the 3-manifold handlebody groups with the algebraic models used here —
+  `Mod^+(V_1) ≅ ℤ × ℤ/2` and `Mod^±(V_1) ≅ D_∞ × ℤ/2` for `g = 1`, and `Mod^+(V_2) ≅ PopescuG2`
+  (Popescu 2011, Theorem 6) with `Mod^±(V_2)` realized as a semidirect extension `PopescuG2 ⋊ ℤ/2`
+  for `g = 2` — are taken from external mathematics rather than proved from homeomorphisms of `V_g`.
+* **Higher-genus (`g ≥ 3`) group data and topological properties (assumed as hypotheses):**
+  The companion library `Handlebody081/` does not build 3-manifold handlebody groups from
+  topology. Instead, its higher-genus results assume an abstract package of group data and
+  topological properties via the explicit named Lean structures `HandlebodyDatum g b` and
+  `HandlebodyTower` in `Handlebody081/Defs/ExternalHypotheses.lean`: abstract groups `ModPlus`
+  and `SQuot`, surjective determinant map `detHom : ModPlus →* ℤ/2`, orientation-reversing
+  reflection action `reflAction` preserving `detHom`, normal twist subgroup `Tw ≤ ker(detHom)`
+  (containing `[ρ, ModPlus]`) with `ker(detHom)/Tw ≅ SQuot` and a surjection `SAut(F_g) ↠ SQuot`,
+  non-separating meridian disks `Disk` and Dehn twists `twist : Disk → ker(detHom)`, conjugation
+  transitivity on single disks and connected pairs, the 7-meridian lantern relation, normal
+  generation of `Tw` by a single twist (Luft 1978 / Birman exact sequence), a `3g - 3` pants
+  decomposition, centralizer swap witness, connectedness of the non-separating meridian graph,
+  cut-system swap and replacement symmetries, and (for `g ≥ 4`) the inductive subsurface embedding
+  `K_{g-1,1} → C_{K_{g,b}}(T_{D_1})`. External literature deductions (BKP 2019, CFSG centralizer
+  bounds, BMS 1967, non-(2,3)-generation, and general-genus BHMV Fibonacci TQFT) likewise enter
+  as explicit named hypothesis structures (`BKP2019Input`, `CFSGMinimalityInput`, `BMS1967Input`,
+  `Non23Generated`, `TQFTGeneralInput`).
 -/
 
 @[expose] public section

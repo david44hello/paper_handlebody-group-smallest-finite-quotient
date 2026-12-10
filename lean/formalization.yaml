@@ -17,8 +17,11 @@ project:
     [PopescuG2, PopescuG2] ->> PSL_4(F_p) (via SL_4(F_p)) with non-scalar meridian twist a_1 for
     every prime p == 1 (mod 5), and twist-nontrivial surjections PopescuG2 ->> PSL_4(F_p)
     equipped with a strictly outer order-2 algebraic duality automorphism tau
-    (X |-> H^{-1} (X^{-1})^T H) for every prime p == 1 (mod 40), including a from-scratch proof
-    of Dickson's theorem for PSL_2(F_p);
+    (X |-> H^{-1} (X^{-1})^T H) for every prime p == 1 (mod 40), proved using a from-scratch
+    SL_2(F_p) generation criterion (for primes p == 1 (mod 5), two elements A, B in SL_2(F_p) of
+    order 5 with noncommuting projective images in PSL_2(F_p), no common invariant line in F_p^2,
+    and tr(A B^{-1}) avoiding {0, +-1} and the roots of t^2 +- t - 1 = 0 generate SL_2(F_p) and
+    its commutator subgroup);
     (2) thm_1_2_low_genus_minimal_quotients (Theorems 1.2(2)-(3) and 2.3): universal minimal
     finite group orders and uniqueness (S_3 of order 6, D_8/Q_8 of order 8, A_5 of order 60),
     together with realizations and unconditional Q_8 exclusion for g = 1 (D_infty x Z/2) and
@@ -164,15 +167,25 @@ automation:
 fidelity:
   divergences: >-
     For the four standalone theorems compared in lean/RegistryChallenge.lean, there are zero
-    external hypotheses: the genus-2 handlebody group is encoded directly via Popescu's concrete
-    6-generator, 17-relation presentation PopescuG2 (Popescu 2011, Theorem 6) rather than via
-    homeomorphisms of V_2, and the genus-1 extended handlebody group is encoded via its algebraic
-    isomorphism D_infty x Z/2. In the companion library lean/Handlebody081/, manifold-level
-    handlebody groups Mod^+(V_g, b) and Mod^pm(V_g) (g >= 3) and external literature results
-    (BKP 2019, CFSG centralizer bounds, BMS 1967, general-genus BHMV Fibonacci TQFT + Vinberg
-    1971 / Weisfeiler 1984 strong approximation / Chebotarev) are parameterized as explicit named
-    structures in Handlebody081/Defs/ExternalHypotheses.lean rather than built from 3-manifold
-    topology inside Mathlib.
+    external hypotheses in Lean, and the passage from the algebraic models to the low-genus
+    topological handlebody groups is taken from external mathematics rather than machine-checked
+    from 3-manifold topology: for g = 1, Mod^+(V_1) ~= Z x Z/2 and Mod^pm(V_1) ~= D_infty x Z/2;
+    for g = 2, Mod^+(V_2) ~= PopescuG2 (Popescu 2011, Theorem 6) and Mod^pm(V_2) is a semidirect
+    extension PopescuG2 rtimes Z/2. Inside lean/RegistrySolution.lean, the genus-2 transport is
+    purely an algebraic isomorphism between two Lean copies of the same 6-generator, 17-relation
+    presentation (Handlebody081Registry.PopescuG2 and Handlebody081.PopescuG2). For higher genus
+    g >= 3, the companion library lean/Handlebody081/ does not construct 3-manifold handlebody
+    groups from topology; instead it assumes an abstract package of group data and topological
+    properties (HandlebodyDatum g b and HandlebodyTower in Handlebody081/Defs/ExternalHypotheses.lean:
+    abstract groups ModPlus and SQuot, determinant map detHom onto Z/2, reflection action
+    reflAction, normal twist subgroup Tw <= ker(detHom) with ker(detHom)/Tw ~= SQuot and a
+    surjection SAut(F_g) ->> SQuot, non-separating meridian disks and Dehn twists, transitivity on
+    single disks and connected pairs, 7-meridian lantern relation, Luft 1978 / Birman single-twist
+    normal generation of Tw, 3g - 3 pants decomposition, centralizer swap witness, meridian-graph
+    connectedness, cut-system swap/replacement symmetries, and the g >= 4 inductive subsurface
+    embedding K_{g-1,1} -> C_{K_{g,b}}(T_{D_1})) alongside explicit named structures for external
+    literature results (BKP2019Input, CFSGMinimalityInput, BMS1967Input, Non23Generated,
+    TQFTGeneralInput).
 review:
   status: agent-reviewed
   reviewers:
@@ -206,7 +219,9 @@ alignment:
     lean: Handlebody081Registry.thm_1_5_genus2_fibonacci_psl4
     module: RegistryChallenge
     status: proved
-    note: Pure-Mathlib unconditional theorem; proof in Handlebody081.TQFT.Genus2PSL4 (with DicksonPSL2 and Zeta5Ring).
+    note: >-
+      Pure-Mathlib unconditional theorem; proof in Handlebody081.TQFT.Genus2PSL4 (using Zeta5Ring
+      and the order-5 SL_2(F_p) generation criterion for p == 1 (mod 5) proved in DicksonPSL2).
   - source: >-
       Theorems 1.2(2)-(3) and 2.3 (universal minimal finite group orders and low-genus
       classification for g = 1, 2): every finite non-abelian group has order >= 6 (unique up to

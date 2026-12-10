@@ -11,7 +11,7 @@ A concise reader's guide to the Lean `v4.35.0` formalization of *The smallest no
 | [`PrintAxioms.lean`](PrintAxioms.lean) | Public `#check` and `#print axioms` verification for the 4 headline registry theorems |
 | [`Handlebody081/Paper/Statements.lean`](Handlebody081/Paper/Statements.lean) | All **18/18** numbered paper theorems, propositions, lemmas, and corollaries (`0` `sorry`) |
 | [`Handlebody081/Defs/Basic.lean`](Handlebody081/Defs/Basic.lean) | Core algebraic definitions (`PopescuG2`, `PSL`, `toPSL`, `SAutFg`, `minPermDeg`, `bBound`, `verlindeDim`, `IsElemAbelian`, `hermitianJ3`, `IsUnitaryJ3`) |
-| [`Handlebody081/Defs/ExternalHypotheses.lean`](Handlebody081/Defs/ExternalHypotheses.lean) | Explicit named structures for manifold-level topology and external literature inputs (zero Lean `axiom` declarations) |
+| [`Handlebody081/Defs/ExternalHypotheses.lean`](Handlebody081/Defs/ExternalHypotheses.lean) | Explicit named hypothesis structures for higher-genus (`g ≥ 3`) group data/topological properties and external literature inputs (zero Lean `axiom` declarations) |
 | [`CLAIM_MAP.tsv`](CLAIM_MAP.tsv) | Paper-claim to Lean-declaration index with exact TeX line numbers |
 | [`PROOF_STEPS.tsv`](PROOF_STEPS.tsv) | Module-by-module proof route index |
 
@@ -30,7 +30,7 @@ A concise reader's guide to the Lean `v4.35.0` formalization of *The smallest no
 
 ### Fibonacci TQFT & Genus-2 Realization (`Handlebody081/TQFT/`)
 - [`Zeta5Ring.lean`](Handlebody081/TQFT/Zeta5Ring.lean) → Exact cyclotomic ring $\mathbb{Z}[\zeta_5]$ arithmetic and explicit $4 \times 4$ Popescu generator matrices verifying all 17 relations, determinants in $\mu_{10}$, and Hermitian form preservation.
-- [`DicksonPSL2.lean`](Handlebody081/TQFT/DicksonPSL2.lean) → From-scratch proof of Dickson's theorem for $\mathrm{PSL}_2(\mathbb{F}_p)$ ($p \equiv 1 \pmod 5$).
+- [`DicksonPSL2.lean`](Handlebody081/TQFT/DicksonPSL2.lean) → From-scratch proof of the $\mathrm{SL}_2(\mathbb{F}_p)$ generation criterion used in the genus-2 construction (primes $p \equiv 1 \pmod 5$, two order-$5$ elements $A, B \in \mathrm{SL}_2(\mathbb{F}_p)$ with noncommuting projective images in $\mathrm{PSL}_2(\mathbb{F}_p)$, no common invariant line in $\mathbb{F}_p^2$, and $\mathrm{tr}(AB^{-1})$ avoiding $\{0, \pm 1\}$ and the roots of $t^2 \pm t - 1 = 0$).
 - [`Genus2PSL4.lean`](Handlebody081/TQFT/Genus2PSL4.lean) → Unconditional genus-2 surjections $[\mathrm{PopescuG2}, \mathrm{PopescuG2}] \twoheadrightarrow \mathrm{PSL}_4(\mathbb{F}_p)$ ($p \equiv 1 \pmod 5$) and $\mathrm{PopescuG2} \twoheadrightarrow \mathrm{PSL}_4(\mathbb{F}_p)$ ($p \equiv 1 \pmod{40}$) with strictly outer order-$2$ algebraic duality (Theorem 6.2 and Proposition 6.3 at $g = 2$).
 - [`GeneralGenusTQFT.lean`](Handlebody081/TQFT/GeneralGenusTQFT.lean) → Unconditional Verlinde dimension / non-self-duality bounds $4 D_{g-1} - D_g - 1 > 0$ ($g \ge 2$) and general-genus TQFT synthesis (Theorems 6.1, 1.5, and Proposition 6.3).
 
