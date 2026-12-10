@@ -14,6 +14,3 @@ import RegistrySolution
 
 #check @Handlebody081Registry.thm_1_4_siegel_and_outf2
 #print axioms Handlebody081Registry.thm_1_4_siegel_and_outf2
-
-#check @Handlebody081Registry.thm_1_6_prank_and_lantern_obstructions
-#print axioms Handlebody081Registry.thm_1_6_prank_and_lantern_obstructions

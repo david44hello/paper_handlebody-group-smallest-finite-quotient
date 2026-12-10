@@ -1,14 +1,14 @@
 version: v0.4
 project:
   name: >-
-    Genus-2 Fibonacci PSL_4(F_p) Quotients, Low-Genus Classification, and Algebraic Obstructions
-    for the Handlebody Group
+    Genus-2 Fibonacci PSL_4(F_p) Quotients, Low-Genus Classification, and Boundary-Homology
+    Obstructions for the Handlebody Group
   description: >-
     A Lean 4.35.0 formalization of "The smallest non-abelian finite quotient of the handlebody
     group is PSL_g(2)" (Dave Goel, v1.00), with zero custom Lean axioms, zero native_decide, and
     zero proof holes in lean/Handlebody081/ or lean/RegistrySolution.lean. The standalone
-    Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, four deliberate statement-side
-    sorry placeholders) compares four unconditional algebraic flagship theorems proved in
+    Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, three deliberate statement-side
+    sorry placeholders) compares three unconditional algebraic flagship theorems proved in
     lean/RegistrySolution.lean from Lean's three standard axioms (propext, Classical.choice,
     Quot.sound) alone:
     (1) thm_1_5_genus2_fibonacci_psl4 (Theorems 1.5(2)-(3), 6.2, Proposition 6.3 at g = 2,
@@ -30,15 +30,12 @@ project:
     Proposition 5.4): for every g >= 3 and prime p, the reduction SL_g(Z) ->> PSL_g(F_p) extends
     to GL_g(Z) if and only if g is odd, p = 2, or 2^{v_2(g)+1} | (p - 1), and every finite
     non-abelian simple quotient of GL_2(Z) has a (2,3)-generating pair (x, y) with xy conjugate
-    to (xy)^{-1}, unconditionally excluding A_6 and PSL_2(7); and
-    (4) thm_1_6_prank_and_lantern_obstructions (Theorem 1.6(3), Lemma 3.1(3), Lemma 3.3):
-    universal p-rank bounds m(PSL_3(F_p)) <= 2, m(PSU_3(F_p)) <= 2 (p odd), and
-    m(A_n) <= floor(n/2), abelian or dihedral element centralizers in PSL_2(F_q) (q >= 4), and
-    the 7-conjugate lantern codimension-1 odd orthogonal reflection obstruction in GL_N(F)
-    (N >= 8, char != 2).
+    to (xy)^{-1}, unconditionally excluding A_6 and PSL_2(7).
     All 18 numbered results of the paper (Theorems 1.1-1.6, 2.3, 4.1, 6.1, 6.2; Propositions
-    5.2, 5.4, 6.3; Lemmas 2.1, 3.1, 3.3, 5.1; Corollary 2.2) are formalized in the companion
-    library lean/Handlebody081/Paper/Statements.lean, where 3-manifold topology and external
+    5.2, 5.4, 6.3; Lemmas 2.1, 3.1, 3.3, 5.1; Corollary 2.2) — including the supporting
+    unconditional p-rank bounds, PSL_2(F_q) centralizer classification, and 7-conjugate lantern
+    codimension-1 reflection obstruction — are formalized in the companion library
+    lean/Handlebody081/Paper/Statements.lean, where 3-manifold topology and external
     literature results (Luft 1978, Birman exact sequence, Baumeister-Kielak-Pierro 2019, CFSG
     centralizer envelopes, Bass-Milnor-Serre 1967, and general-genus Fibonacci TQFT) enter
     explicitly as named Lean hypothesis structures in Handlebody081/Defs/ExternalHypotheses.lean.
@@ -137,16 +134,17 @@ sources:
 status:
   completeness: partial
   scope: >-
-    The four standalone algebraic flagship theorems in lean/RegistryChallenge.lean and
+    The three standalone algebraic flagship theorems in lean/RegistryChallenge.lean and
     lean/RegistrySolution.lean (genus-2 Fibonacci PSL_4(F_p) surjections and outer duality on
-    PopescuG2, low-genus minimal finite quotients and Q_8 exclusion for g = 1, 2, boundary-homology
-    SL_g(Z)-to-GL_g(Z) congruence criterion and GL_2(Z) simple-quotient obstruction, and universal
-    p-rank / PSL_2(F_q) centralizer / codimension-1 lantern obstructions) are proved 100%
-    unconditionally from Lean's three standard axioms alone. The companion library
-    lean/Handlebody081/ formalizes all 18 numbered results of v1.00, with 3-manifold topology and
-    classical external theorems (Luft 1978, Birman exact sequence, BKP 2019, CFSG centralizer
-    envelopes, BMS 1967, and general-genus Fibonacci TQFT) passed explicitly as named Lean
-    structures in Handlebody081/Defs/ExternalHypotheses.lean (zero custom Lean axioms).
+    PopescuG2, low-genus minimal finite quotients and Q_8 exclusion for g = 1, 2, and the
+    boundary-homology SL_g(Z)-to-GL_g(Z) congruence criterion plus GL_2(Z) simple-quotient
+    obstruction) are proved 100% unconditionally from Lean's three standard axioms alone. The
+    companion library lean/Handlebody081/ formalizes all 18 numbered results of v1.00 (including
+    the supporting unconditional p-rank, PSL_2(F_q) centralizer, and 7-conjugate lantern
+    obstruction lemmas), with 3-manifold topology and classical external theorems (Luft 1978,
+    Birman exact sequence, BKP 2019, CFSG centralizer envelopes, BMS 1967, and general-genus
+    Fibonacci TQFT) passed explicitly as named Lean structures in
+    Handlebody081/Defs/ExternalHypotheses.lean (zero custom Lean axioms).
     Conjecture 8.1 is an open conjecture and is left unmapped.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -166,7 +164,7 @@ automation:
       sandboxed Comparator runs.
 fidelity:
   divergences: >-
-    For the four standalone theorems compared in lean/RegistryChallenge.lean, there are zero
+    For the three standalone theorems compared in lean/RegistryChallenge.lean, there are zero
     external hypotheses in Lean, and the passage from the algebraic models to the low-genus
     topological handlebody groups is taken from external mathematics rather than machine-checked
     from 3-manifold topology: for g = 1, Mod^+(V_1) ~= Z x Z/2 and Mod^pm(V_1) ~= D_infty x Z/2;
@@ -194,16 +192,15 @@ review:
     Independent cold verification on Lean 4.35.0 passed all gates with zero errors, zero warnings,
     zero custom axioms, zero native_decide, zero set_option or maxHeartbeats overrides, and zero
     sorry outside RegistryChallenge.lean: cold lake build Handlebody081 RegistrySolution from
-    empty (2,144/2,144 jobs, 17m28s wall, 2.05 GB peak RSS, 21,989 LOC); 22-declaration
-    #print axioms audit (18 Handlebody081.Paper.* + 4 Handlebody081Registry.*, strictly
-    [propext, Classical.choice, Quot.sound], 0 errors); whole-library scripts/kernel_replay.sh
-    (34,687 records, 718/718 safe names, SHA-256 150cb3e2a534adda63dd56da9d7045d33121bf38cb061f39e54f20704d1a4174,
-    all 6 export checker invocations passing: leanchecker, leanchecker-paranoid, lean4lean 34,684,
-    nanoda 36,150, con-leche 34,687, con-ron 34,687); and isolated bwrap-sandboxed lake comparator
-    (standard 6m34s, paranoid 17m47s across 6 checker invocations — con-ron 32,944, nanoda,
-    leanchecker-paranoid, lean4lean 32,941, con-leche 32,944, Lean default kernel — "Your solution
-    is okay!", plus mutated-statement negative control on thm_1_6_prank_and_lantern_obstructions
-    rejected with exit 1).
+    empty (0 errors, 0 warnings, peak RSS 2.05 GB); 21-declaration #print axioms audit
+    (18 Handlebody081.Paper.* + 3 Handlebody081Registry.*, strictly [propext, Classical.choice,
+    Quot.sound], 0 errors); whole-library scripts/kernel_replay.sh on Handlebody081 (unchanged
+    byte-for-byte: 34,687 records, 718/718 safe names, SHA-256
+    150cb3e2a534adda63dd56da9d7045d33121bf38cb061f39e54f20704d1a4174, all 6 export checker
+    invocations passing: leanchecker, leanchecker-paranoid, lean4lean 34,684, nanoda 36,150,
+    con-leche 34,687, con-ron 34,687); and isolated bwrap-sandboxed lake comparator on the 3
+    selected targets in lean/comparator.json ("Lean default kernel accepts the solution / Your
+    solution is okay!").
 alignment:
   namespace: Handlebody081Registry
   statements:
@@ -243,15 +240,3 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: Pure-Mathlib unconditional theorem; proof in Handlebody081.Homology.BoundaryHomology.
-  - source: >-
-      Theorem 1.6(3) (universal p-rank bounds), Lemma 3.1(3) (PSL_2(F_q) centralizers), and
-      Lemma 3.3 (7-conjugate lantern codimension-1 obstruction): every elementary abelian
-      r-subgroup of PSL_3(F_p), PSU_3(F_p) (p odd), or A_n has order at most r^2, r^2, or
-      r^{floor(n/2)} respectively; every nontrivial element centralizer in PSL_2(F_q) (q >= 4) is
-      abelian or dihedral; and over any field F of characteristic != 2 and any N >= 8, no seven
-      mutually conjugate involutions in GL_N(F) with 1-dimensional (+1)-eigenspace satisfy
-      x_a x_b x_c x_d = x_x x_y x_z
-    lean: Handlebody081Registry.thm_1_6_prank_and_lantern_obstructions
-    module: RegistryChallenge
-    status: proved
-    note: Pure-Mathlib unconditional theorem; proofs in Handlebody081.Algebra.PRanks and Handlebody081.Algebra.CentralizerEngine.

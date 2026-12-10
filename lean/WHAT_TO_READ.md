@@ -6,9 +6,9 @@ A concise reader's guide to the Lean `v4.35.0` formalization of *The smallest no
 
 | File | Role |
 |---|---|
-| [`RegistryChallenge.lean`](RegistryChallenge.lean) | Standalone Mathlib-only 4-theorem Comparator challenge (zero library imports, `4` deliberate `sorry` placeholders) |
+| [`RegistryChallenge.lean`](RegistryChallenge.lean) | Standalone Mathlib-only 3-theorem Comparator challenge (zero library imports, `3` deliberate `sorry` placeholders) |
 | [`RegistrySolution.lean`](RegistrySolution.lean) | Complete unconditional proofs matching `RegistryChallenge.lean` verbatim (`0` `sorry`, `0` custom axioms) |
-| [`PrintAxioms.lean`](PrintAxioms.lean) | Public `#check` and `#print axioms` verification for the 4 headline registry theorems |
+| [`PrintAxioms.lean`](PrintAxioms.lean) | Public `#check` and `#print axioms` verification for the 3 headline registry theorems |
 | [`Handlebody081/Paper/Statements.lean`](Handlebody081/Paper/Statements.lean) | All **18/18** numbered paper theorems, propositions, lemmas, and corollaries (`0` `sorry`) |
 | [`Handlebody081/Defs/Basic.lean`](Handlebody081/Defs/Basic.lean) | Core algebraic definitions (`PopescuG2`, `PSL`, `toPSL`, `SAutFg`, `minPermDeg`, `bBound`, `verlindeDim`, `IsElemAbelian`, `hermitianJ3`, `IsUnitaryJ3`) |
 | [`Handlebody081/Defs/ExternalHypotheses.lean`](Handlebody081/Defs/ExternalHypotheses.lean) | Explicit named hypothesis structures for higher-genus (`g ≥ 3`) group data/topological properties and external literature inputs (zero Lean `axiom` declarations) |
@@ -38,7 +38,7 @@ A concise reader's guide to the Lean `v4.35.0` formalization of *The smallest no
 
 ```bash
 lake build                     # builds Handlebody081 + RegistrySolution (0 errors, 0 warnings)
-lake env lean PrintAxioms.lean # #check and #print axioms for the 4 headline registry theorems
+lake env lean PrintAxioms.lean # #check and #print axioms for the 3 headline registry theorems
 bash scripts/kernel_replay.sh  # whole-library export replay across 6 checker invocations
 ```
 

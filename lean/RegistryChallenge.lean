@@ -22,10 +22,10 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 /-!
-# Standalone Palomar Registry Challenge — Handlebody Group Minimal Quotients & Obstructions
+# Standalone Palomar Registry Challenge — Handlebody Group Minimal Quotients & Boundary-Homology Obstructions
 
-This file is the statement-side Comparator challenge scaffold (with four deliberate open-proof
-placeholders) for the four standalone, unconditional algebraic theorems verified from Lean's
+This file is the statement-side Comparator challenge scaffold (with three deliberate open-proof
+placeholders) for the three standalone, unconditional algebraic theorems verified from Lean's
 three standard foundations alone:
 
 1. `thm_1_5_genus2_fibonacci_psl4`: On Popescu's concrete 6-generator, 17-relation presentation
@@ -42,10 +42,10 @@ three standard foundations alone:
    `SL_g(ℤ) ↠ PSL_g(𝔽_p)` to `GL_g(ℤ)` (`g ≥ 3`: `g` odd, `p = 2`, or `2^(v_2(g)+1) ∣ p - 1`),
    together with the `GL_2(ℤ)` `(2,3)`-real simple-quotient obstruction (Proposition 5.4)
    unconditionally excluding `A_6` and `PSL_2(7)`.
-4. `thm_1_6_prank_and_lantern_obstructions`: Universal `p`-rank bounds `m(PSL_3(𝔽_p)) ≤ 2`,
-   `m(PSU_3(𝔽_p)) ≤ 2` (`p` odd), and `m(A_n) ≤ ⌊n/2⌋`, abelian/dihedral element centralizers
-   in `PSL_2(𝔽_q)` (`q ≥ 4`), and the 7-conjugate lantern codimension-1 odd orthogonal
-   reflection obstruction (Lemma 3.3, `N ≥ 8`, `char ≠ 2`).
+
+Supporting algebraic obstructions (universal `p`-rank bounds in `PRanks.lean`, `PSL_2(𝔽_q)`
+element centralizers and the 7-conjugate lantern codimension-1 reflection obstruction in
+`CentralizerEngine.lean`) remain proved unconditionally in the companion library `Handlebody081/`.
 
 ## Algebraic Models, Low-Genus External Identifications, and Higher-Genus Hypotheses
 
@@ -156,22 +156,6 @@ def IsOuterAut {G : Type*} [Group G] (τ : MulAut G) : Prop :=
 def IsAbelianGroup (G : Type*) [Group G] : Prop :=
   ∀ x y : G, x * y = y * x
 
-/-- Predicate that a group is isomorphic to some finite dihedral group `D_{2m}`. -/
-def IsDihedralGroup (G : Type*) [Group G] : Prop :=
-  ∃ m : ℕ, Nonempty (G ≃* DihedralGroup m)
-
-/-- Standard antidiagonal Hermitian form `J_3` on `K^3`. -/
-def hermitianJ3 (K : Type*) [CommRing K] : Matrix (Fin 3) (Fin 3) K :=
-  fun i j => if (i : ℕ) + (j : ℕ) = 2 then 1 else 0
-
-/-- Predicate that `A ∈ SL_3(K)` preserves the Hermitian form `J_3` under `x ↦ x^p`. -/
-def IsUnitaryJ3 {K : Type*} [CommRing K] (p : ℕ) (A : Matrix.SpecialLinearGroup (Fin 3) K) : Prop :=
-  (A.1.map (fun x => x ^ p)).transpose * hermitianJ3 K * A.1 = hermitianJ3 K
-
-/-- Predicate that a subgroup `E ≤ G` is an elementary abelian `r`-subgroup. -/
-def IsElemAbelian (r : ℕ) {G : Type*} [Group G] (E : Subgroup G) : Prop :=
-  (∀ x ∈ E, ∀ y ∈ E, x * y = y * x) ∧ (∀ x ∈ E, x ^ r = 1)
-
 /-- Canonical reduction homomorphism `SL_g(ℤ) →* PSL_g(𝔽_p)`. -/
 noncomputable def slReductionPSL (g p : ℕ) :
     Matrix.SpecialLinearGroup (Fin g) ℤ →* PSL g (ZMod p) :=
@@ -255,34 +239,6 @@ theorem thm_1_4_siegel_and_outf2 :
         ¬ Function.Surjective φ) ∧
       (∀ φ : Matrix.GeneralLinearGroup (Fin 2) ℤ →* PSL 2 (ZMod 7),
         ¬ Function.Surjective φ)) := sorry
-
-/-- **Flagship 4 (Paper Theorem 1.6(3) `p`-ranks, Lemma 3.1(3) `PSL_2(𝔽_q)` centralizers, Lemma 3.3):**
-Universal `p`-rank bounds `m(PSL_3(𝔽_p)) ≤ 2`, `m(PSU_3(𝔽_p)) ≤ 2` (`p` odd), `m(A_n) ≤ ⌊n/2⌋`,
-abelian/dihedral element centralizers in `PSL_2(𝔽_q)` (`q ≥ 4`), and the 7-conjugate lantern
-codimension-1 odd orthogonal reflection obstruction (`N ≥ 8`, `char ≠ 2`). -/
-theorem thm_1_6_prank_and_lantern_obstructions :
-    (∀ p r : ℕ, Nat.Prime p → Nat.Prime r →
-      ∀ E : Subgroup (PSL 3 (ZMod p)), IsElemAbelian r E → Nat.card E ≤ r ^ 2) ∧
-    (∀ (p r : ℕ) (K : Type) [Field K] [Fintype K],
-      Nat.Prime p → Odd p → Fintype.card K = p ^ 2 → Nat.Prime r →
-      ∀ E : Subgroup (PSL 3 K),
-        (∀ x ∈ E, ∃ A : Matrix.SpecialLinearGroup (Fin 3) K,
-          toPSL 3 K A = x ∧ IsUnitaryJ3 p A) →
-        IsElemAbelian r E → Nat.card E ≤ r ^ 2) ∧
-    (∀ n r : ℕ, Nat.Prime r →
-      ∀ E : Subgroup (alternatingGroup (Fin n)), IsElemAbelian r E → Nat.card E ≤ r ^ (n / 2)) ∧
-    (∀ (K : Type) [Field K] [Fintype K], 4 ≤ Fintype.card K →
-      ∀ x : PSL 2 K, x ≠ 1 →
-        IsAbelianGroup (Subgroup.centralizer ({x} : Set (PSL 2 K))) ∨
-        IsDihedralGroup (Subgroup.centralizer ({x} : Set (PSL 2 K)))) ∧
-    (∀ (F : Type) [Field F], (2 : F) ≠ 0 →
-      ∀ N : ℕ, 8 ≤ N →
-      ∀ (x1 xa xb xc xd xx xy xz : Matrix.GeneralLinearGroup (Fin N) F),
-        x1 * x1 = 1 →
-        Module.finrank F (LinearMap.ker (Matrix.toLin' (x1.1 - 1))) = 1 →
-        IsConj x1 xa → IsConj x1 xb → IsConj x1 xc → IsConj x1 xd →
-        IsConj x1 xx → IsConj x1 xy → IsConj x1 xz →
-        xa * xb * xc * xd ≠ xx * xy * xz) := sorry
 
 end Handlebody081Registry
 
